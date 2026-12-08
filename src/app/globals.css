@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-subtle: #F0EDE6;
+  --text-primary: #202124;
+  --text-secondary: #777777;
+  --border: #E6E3DC;
+  --primary: #D94F45;
+  --primary-hover: #C24138;
+  --primary-soft: #FBECEB;
+  --success: #59866B;
+  --success-soft: #EBF3EE;
+  --warning: #D9A441;
+  --warning-soft: #FBF4E4;
+  --danger: #C83E37;
+  --danger-soft: #FCEAE9;
+  --ja-accent: #3F5E96;
+  --ja-soft: #EEF2F9;
+  --zh-accent: #C84B31;
+  --zh-soft: #FDF0ED;
+}
+
+.dark {
+  --bg: #0D0D0D;
+  --surface: #161616;
+  --surface-subtle: #1F1F1F;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A1A1AA;
+  --border: #262626;
+  --primary: #E05D53;
+  --primary-hover: #EC6D64;
+  --primary-soft: #2D1817;
+  --success: #6A9A7D;
+  --success-soft: #17261D;
+  --warning: #E3B354;
+  --warning-soft: #2B2312;
+  --danger: #E0564F;
+  --danger-soft: #2F1716;
+  --ja-accent: #6E8EC9;
+  --ja-soft: #192130;
+  --zh-accent: #E2694F;
+  --zh-soft: #2E1A16;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-foreground: var(--text-primary);
+  --color-muted: var(--text-secondary);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ja: var(--ja-accent);
+  --color-ja-soft: var(--ja-soft);
+  --color-zh: var(--zh-accent);
+  --color-zh-soft: var(--zh-soft);
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-jp: var(--font-noto-jp), "Noto Sans JP", sans-serif;
+  --font-sc: var(--font-noto-sc), "Noto Sans SC", sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-ja {
+  font-family: var(--font-jp);
+}
+
+.font-zh {
+  font-family: var(--font-sc);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
