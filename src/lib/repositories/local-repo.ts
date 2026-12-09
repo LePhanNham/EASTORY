@@ -4,14 +4,7 @@ import path from "node:path";
 import { scheduleFlashcardReview } from "@/engines/fsrs/scheduler";
 import { gradeLessonSubmission } from "@/engines/lesson/grader";
 import { hashPassword, verifyPassword } from "@/lib/auth/session";
-import {
-  SEED_COURSES,
-  SEED_EXERCISES,
-  SEED_GRAMMAR,
-  SEED_LESSONS,
-  SEED_UNITS,
-  SEED_VOCABULARY,
-} from "@/lib/seed/demo-data";
+import { getStaticCatalog } from "@/lib/seed/catalog-loader";
 import { computeLevelFromXp, todayIsoDate } from "@/lib/utils";
 import type {
   AnalyticsEvent,
@@ -24,6 +17,7 @@ import type {
   GoalType,
   GrammarPoint,
   JourneyCourseTree,
+  KanjiEntry,
   LanguageCode,
   LearningPreferences,
   Lesson,
@@ -57,12 +51,15 @@ interface LocalDbState {
   userLanguages: UserLanguage[];
   preferences: LearningPreferences[];
   statistics: UserStatistics[];
-  courses: Course[];
-  units: Unit[];
-  lessons: Lesson[];
-  vocabulary: VocabularyItem[];
-  grammar: GrammarPoint[];
-  exercises: Exercise[];
+  customCourses: Course[];
+  customUnits: Unit[];
+  customLessons: Lesson[];
+  customVocabulary: VocabularyItem[];
+  customExercises: Exercise[];
+  courseOverrides: Record<string, Partial<Course>>;
+  unitOverrides: Record<string, Partial<Unit>>;
+  lessonOverrides: Record<string, Partial<Lesson>>;
+  deletedCourseIds: string[];
   userProgress: Array<UserLessonProgress & { user_id: string }>;
   lessonAttempts: LessonAttempt[];
   exerciseAttempts: ExerciseAttempt[];
@@ -227,12 +224,15 @@ function createInitialDbState(): LocalDbState {
       makeStats(demoAdminId, "ja", 220, 5),
       makeStats(demoAdminId, "zh", 120, 3),
     ],
-    courses: structuredClone(SEED_COURSES),
-    units: structuredClone(SEED_UNITS),
-    lessons: structuredClone(SEED_LESSONS),
-    vocabulary: structuredClone(SEED_VOCABULARY),
-    grammar: structuredClone(SEED_GRAMMAR),
-    exercises: structuredClone(SEED_EXERCISES),
+    customCourses: [],
+    customUnits: [],
+    customLessons: [],
+    customVocabulary: [],
+    customExercises: [],
+    courseOverrides: {},
+    unitOverrides: {},
+    lessonOverrides: {},
+    deletedCourseIds: [],
     userProgress: [
       {
         user_id: demoLearnerId,
@@ -268,7 +268,31 @@ function readDb(): LocalDbState {
     return initial;
   }
   const raw = fs.readFileSync(/*turbopackIgnore: true*/ dbPath, "utf8");
-  return JSON.parse(raw) as LocalDbState;
+  const parsed = JSON.parse(raw) as Partial<LocalDbState>;
+
+  // Backwards-compatible migration for older db.json files
+  return {
+    users: parsed.users ?? [],
+    userLanguages: parsed.userLanguages ?? [],
+    preferences: parsed.preferences ?? [],
+    statistics: parsed.statistics ?? [],
+    customCourses: parsed.customCourses ?? [],
+    customUnits: parsed.customUnits ?? [],
+    customLessons: parsed.customLessons ?? [],
+    customVocabulary: parsed.customVocabulary ?? [],
+    customExercises: parsed.customExercises ?? [],
+    courseOverrides: parsed.courseOverrides ?? {},
+    unitOverrides: parsed.unitOverrides ?? {},
+    lessonOverrides: parsed.lessonOverrides ?? {},
+    deletedCourseIds: parsed.deletedCourseIds ?? [],
+    userProgress: parsed.userProgress ?? [],
+    lessonAttempts: parsed.lessonAttempts ?? [],
+    exerciseAttempts: parsed.exerciseAttempts ?? [],
+    userVocabulary: parsed.userVocabulary ?? [],
+    flashcards: parsed.flashcards ?? [],
+    reviewLogs: parsed.reviewLogs ?? [],
+    analyticsEvents: parsed.analyticsEvents ?? [],
+  };
 }
 
 function writeDb(state: LocalDbState) {
@@ -277,6 +301,40 @@ function writeDb(state: LocalDbState) {
   const tmpPath = `${dbPath}.${process.pid}.tmp`;
   fs.writeFileSync(tmpPath, JSON.stringify(state, null, 2), "utf8");
   fs.renameSync(tmpPath, dbPath);
+}
+
+function getMergedCatalog(db: LocalDbState) {
+  const base = getStaticCatalog();
+  const deletedSet = new Set(db.deletedCourseIds);
+
+  const courses = [...base.courses, ...db.customCourses]
+    .filter((c) => !deletedSet.has(c.id))
+    .map((c) => ({ ...c, ...(db.courseOverrides[c.id] ?? {}) }));
+
+  const units = [...base.units, ...db.customUnits].map((u) => ({
+    ...u,
+    ...(db.unitOverrides[u.id] ?? {}),
+  }));
+
+  const lessons = [...base.lessons, ...db.customLessons].map((l) => ({
+    ...l,
+    ...(db.lessonOverrides[l.id] ?? {}),
+  }));
+
+  const vocabulary = [...base.vocabulary, ...db.customVocabulary];
+  const exercises = [...base.exercises, ...db.customExercises];
+
+  return {
+    courses,
+    units,
+    lessons,
+    vocabulary,
+    grammar: base.grammar,
+    kanji: base.kanji,
+    exercises,
+    lessonVocabIds: base.lessonVocabIds,
+    lessonGrammarIds: base.lessonGrammarIds,
+  };
 }
 
 function stripPassword(user: StoredUserRecord): UserProfile {
@@ -434,7 +492,10 @@ export class LocalDevRepository implements EastoryRepository {
     );
     const now = new Date().toISOString();
     const record: UserLanguage = {
-      id: existingIdx >= 0 ? db.userLanguages[existingIdx].id : `ul-${crypto.randomUUID()}`,
+      id:
+        existingIdx >= 0
+          ? db.userLanguages[existingIdx].id
+          : `ul-${crypto.randomUUID()}`,
       user_id: userId,
       language_code: input.languageCode,
       current_level: input.currentLevel,
@@ -442,7 +503,8 @@ export class LocalDevRepository implements EastoryRepository {
       daily_goal_minutes: input.dailyGoalMinutes,
       placement_score: input.placementScore ?? null,
       onboarding_completed: true,
-      started_at: existingIdx >= 0 ? db.userLanguages[existingIdx].started_at : now,
+      started_at:
+        existingIdx >= 0 ? db.userLanguages[existingIdx].started_at : now,
     };
 
     if (existingIdx >= 0) {
@@ -505,12 +567,17 @@ export class LocalDevRepository implements EastoryRepository {
       db.preferences.push(prefs);
     }
 
-    if (typeof patch.show_pinyin === "boolean") prefs.show_pinyin = patch.show_pinyin;
-    if (typeof patch.show_furigana === "boolean") prefs.show_furigana = patch.show_furigana;
-    if (typeof patch.show_romaji === "boolean") prefs.show_romaji = patch.show_romaji;
+    if (typeof patch.show_pinyin === "boolean")
+      prefs.show_pinyin = patch.show_pinyin;
+    if (typeof patch.show_furigana === "boolean")
+      prefs.show_furigana = patch.show_furigana;
+    if (typeof patch.show_romaji === "boolean")
+      prefs.show_romaji = patch.show_romaji;
     if (patch.script_variant) prefs.script_variant = patch.script_variant;
-    if (typeof patch.sound_effects === "boolean") prefs.sound_effects = patch.sound_effects;
-    if (typeof patch.auto_play_audio === "boolean") prefs.auto_play_audio = patch.auto_play_audio;
+    if (typeof patch.sound_effects === "boolean")
+      prefs.sound_effects = patch.sound_effects;
+    if (typeof patch.auto_play_audio === "boolean")
+      prefs.auto_play_audio = patch.auto_play_audio;
 
     writeDb(db);
     return (await this.getUserContext(userId))!;
@@ -522,7 +589,9 @@ export class LocalDevRepository implements EastoryRepository {
     includeDrafts = false
   ): Promise<JourneyCourseTree[]> {
     const db = readDb();
-    const courses = db.courses
+    const catalog = getMergedCatalog(db);
+
+    const courses = catalog.courses
       .filter(
         (c) =>
           c.language_code === languageCode &&
@@ -530,8 +599,20 @@ export class LocalDevRepository implements EastoryRepository {
       )
       .sort((a, b) => a.order_index - b.order_index);
 
+    const exerciseCounts = new Map<string, number>();
+    for (const ex of catalog.exercises) {
+      exerciseCounts.set(ex.lesson_id, (exerciseCounts.get(ex.lesson_id) ?? 0) + 1);
+    }
+
+    const progressMap = new Map<string, UserLessonProgress>();
+    for (const p of db.userProgress) {
+      if (p.user_id === userId) {
+        progressMap.set(p.lesson_id, p);
+      }
+    }
+
     return courses.map((course) => {
-      const units = db.units
+      const units = catalog.units
         .filter(
           (u) =>
             u.course_id === course.id &&
@@ -539,11 +620,13 @@ export class LocalDevRepository implements EastoryRepository {
         )
         .sort((a, b) => a.order_index - b.order_index);
 
-      // Sequential unlock state across the whole course
-      let previousCompleted = true;
+      // Starter courses (Kana, N5, HSK1) start unlocked at Lesson 1; higher courses unlock when previous lesson/course done or explicitly unlocked
+      const isStarterCourse =
+        course.order_index <= 1;
+      let previousCompleted = isStarterCourse;
 
       const unitNodes = units.map((unit) => {
-        const lessons = db.lessons
+        const lessons = catalog.lessons
           .filter(
             (l) =>
               l.unit_id === unit.id &&
@@ -552,13 +635,7 @@ export class LocalDevRepository implements EastoryRepository {
           .sort((a, b) => a.order_index - b.order_index);
 
         const lessonNodes = lessons.map((lesson) => {
-          const stored = db.userProgress.find(
-            (p) => p.user_id === userId && p.lesson_id === lesson.id
-          );
-          const exerciseCount = db.exercises.filter(
-            (e) => e.lesson_id === lesson.id
-          ).length;
-
+          const stored = progressMap.get(lesson.id);
           let status: LessonProgressStatus = stored?.status ?? "locked";
           if (!stored) {
             status = previousCompleted ? "available" : "locked";
@@ -571,7 +648,26 @@ export class LocalDevRepository implements EastoryRepository {
 
           return {
             ...lesson,
-            exercise_count: exerciseCount,
+            exercise_count: exerciseCounts.get(lesson.id) ?? 0,
+            grammar_preview: (catalog.lessonGrammarIds.get(lesson.id) ?? [])
+              .map((gid) => catalog.grammar.find((g) => g.id === gid))
+              .filter((g): g is NonNullable<typeof g> => Boolean(g))
+              .slice(0, 3)
+              .map((g) => ({
+                pattern: g.pattern,
+                title_vi: g.title_vi,
+                register_tag: g.register_tag ?? null,
+              })),
+            vocab_preview: (catalog.lessonVocabIds.get(lesson.id) ?? [])
+              .map((vid) => catalog.vocabulary.find((v) => v.id === vid))
+              .filter((v): v is NonNullable<typeof v> => Boolean(v))
+              .slice(0, 4)
+              .map((v) => ({
+                term: v.term,
+                reading: v.reading_primary,
+                meaning_vi: v.meaning_vi,
+                han_viet: v.han_viet ?? null,
+              })),
             progress: {
               lesson_id: lesson.id,
               status,
@@ -595,11 +691,46 @@ export class LocalDevRepository implements EastoryRepository {
     });
   }
 
+  async unlockCourse(userId: string, courseId: string): Promise<string | null> {
+    const db = readDb();
+    const catalog = getMergedCatalog(db);
+    const units = catalog.units
+      .filter((u) => u.course_id === courseId && u.status === "published")
+      .sort((a, b) => a.order_index - b.order_index);
+    const firstUnit = units[0];
+    if (!firstUnit) return null;
+
+    const firstLesson = catalog.lessons
+      .filter((l) => l.unit_id === firstUnit.id && l.status === "published")
+      .sort((a, b) => a.order_index - b.order_index)[0];
+    if (!firstLesson) return null;
+
+    const existing = db.userProgress.find(
+      (p) => p.user_id === userId && p.lesson_id === firstLesson.id
+    );
+    if (!existing) {
+      db.userProgress.push({
+        user_id: userId,
+        lesson_id: firstLesson.id,
+        status: "available",
+        best_score: 0,
+        attempts_count: 0,
+        completed_at: null,
+      });
+    } else if (existing.status === "locked") {
+      existing.status = "available";
+    }
+
+    writeDb(db);
+    return firstLesson.id;
+  }
+
   async getDashboardData(
     userId: string,
     languageCode: LanguageCode
   ): Promise<DashboardPayload> {
     const db = readDb();
+    const catalog = getMergedCatalog(db);
     const stats = ensureStatsForLanguage(db, userId, languageCode);
     const userLanguage =
       db.userLanguages.find(
@@ -609,6 +740,8 @@ export class LocalDevRepository implements EastoryRepository {
     const tree = await this.getJourneyTree(userId, languageCode);
     let nextLesson: DashboardPayload["nextLesson"] = null;
     for (const course of tree) {
+      // Prefer N5/HSK1 or first in-progress/available lesson
+      if (course.id === "course-ja-0") continue;
       for (const unit of course.units) {
         for (const lesson of unit.lessons) {
           if (
@@ -628,7 +761,7 @@ export class LocalDevRepository implements EastoryRepository {
       }
       if (nextLesson) break;
     }
-    // If all completed, suggest replaying the first lesson
+
     if (!nextLesson && tree[0]?.units[0]?.lessons[0]) {
       nextLesson = {
         courseTitle: tree[0].title,
@@ -646,25 +779,27 @@ export class LocalDevRepository implements EastoryRepository {
       (f) => new Date(f.due_at).getTime() <= nowMs
     ).length;
 
-    const langVocab = db.vocabulary.filter((v) => v.language_code === languageCode);
-    const langVocabIds = new Set(langVocab.map((v) => v.id));
+    const langVocab = catalog.vocabulary.filter(
+      (v) => v.language_code === languageCode
+    );
+    const langVocabMap = new Map(langVocab.map((v) => [v.id, v]));
 
     const userVocabStates = db.userVocabulary.filter(
-      (uv) => uv.user_id === userId && langVocabIds.has(uv.vocabulary_id)
+      (uv) => uv.user_id === userId && langVocabMap.has(uv.vocabulary_id)
     );
     const learnedVocabCount =
       langFlashcards.length +
       userVocabStates.filter((uv) => uv.is_bookmarked).length;
 
     const langExerciseIds = new Set(
-      db.exercises
+      catalog.exercises
         .filter((e) => {
-          const lesson = db.lessons.find((l) => l.id === e.lesson_id);
+          const lesson = catalog.lessons.find((l) => l.id === e.lesson_id);
           const unit = lesson
-            ? db.units.find((u) => u.id === lesson.unit_id)
+            ? catalog.units.find((u) => u.id === lesson.unit_id)
             : null;
           const course = unit
-            ? db.courses.find((c) => c.id === unit.course_id)
+            ? catalog.courses.find((c) => c.id === unit.course_id)
             : null;
           return course?.language_code === languageCode;
         })
@@ -689,13 +824,10 @@ export class LocalDevRepository implements EastoryRepository {
       .slice(0, 4)
       .map(([tag, mistakes]) => ({ tag, mistakes }));
 
-    const mistakeVocabIds = userVocabStates
+    const recommendedVocab = userVocabStates
       .filter((uv) => uv.mistake_count > 0 || uv.is_difficult)
       .sort((a, b) => b.mistake_count - a.mistake_count)
-      .map((uv) => uv.vocabulary_id);
-
-    const recommendedVocab = mistakeVocabIds
-      .map((id) => langVocab.find((v) => v.id === id))
+      .map((uv) => langVocabMap.get(uv.vocabulary_id))
       .filter((v): v is VocabularyItem => Boolean(v))
       .slice(0, 4);
 
@@ -706,6 +838,76 @@ export class LocalDevRepository implements EastoryRepository {
         la.completed_at.startsWith(today) &&
         la.accuracy >= 60
     );
+
+    const userRecord = db.users.find((u) => u.id === userId);
+    const allTreeLessons = tree.flatMap((c) => c.units.flatMap((u) => u.lessons));
+    const lessonCount = allTreeLessons.length;
+    const completedLessonsCount = allTreeLessons.filter(
+      (l) => l.progress.status === "completed" || l.progress.status === "mastered"
+    ).length;
+
+    const cardIds = new Set(langFlashcards.map((f) => f.id));
+    const langReviews = db.reviewLogs.filter(
+      (r) => r.user_id === userId && cardIds.has(r.flashcard_id)
+    );
+    const totalReviews = langReviews.length;
+    const passedReviews = langReviews.filter((r) => r.rating >= 3).length;
+    const retentionRate =
+      totalReviews > 0 ? Math.round((passedReviews / totalReviews) * 100) : 0;
+
+    const savedVocabIds = new Set<string>();
+    for (const f of langFlashcards) {
+      if (f.vocabulary_id) savedVocabIds.add(f.vocabulary_id);
+    }
+    for (const uv of userVocabStates) {
+      if (uv.is_bookmarked || uv.is_difficult) savedVocabIds.add(uv.vocabulary_id);
+    }
+
+    const topicGroups = new Map<
+      string,
+      { label_vi: string; totalWords: number; savedWords: number }
+    >();
+    for (const v of langVocab) {
+      const slug = v.topic_slug ?? "communication_actions";
+      const label = v.topic_label_vi ?? "Giao tiếp & Hành động";
+      const entry = topicGroups.get(slug) ?? {
+        label_vi: label,
+        totalWords: 0,
+        savedWords: 0,
+      };
+      entry.totalWords += 1;
+      if (savedVocabIds.has(v.id)) entry.savedWords += 1;
+      topicGroups.set(slug, entry);
+    }
+    const topicCoverage = Array.from(topicGroups.entries())
+      .map(([slug, val]) => ({ slug, ...val }))
+      .sort((a, b) => b.savedWords - a.savedWords || b.totalWords - a.totalWords)
+      .slice(0, 6);
+
+    const langLessonIds = new Set(allTreeLessons.map((l) => l.id));
+    const langLessonAttempts = db.lessonAttempts.filter(
+      (la) => la.user_id === userId && langLessonIds.has(la.lesson_id)
+    );
+    const avgAccuracy =
+      langLessonAttempts.length > 0
+        ? Math.round(
+            langLessonAttempts.reduce((sum, a) => sum + a.accuracy, 0) /
+              langLessonAttempts.length
+          )
+        : 0;
+
+    const weeklyTotalMinutes = stats.weekly_minutes.reduce(
+      (sum, m) => sum + (Number(m) || 0),
+      0
+    );
+    const dailyGoal = userLanguage?.daily_goal_minutes ?? 10;
+
+    const lessonScore =
+      lessonCount > 0 ? Math.round((completedLessonsCount / lessonCount) * 100) : 0;
+    const vocabScore =
+      totalReviews > 0
+        ? Math.round(retentionRate * 0.65 + Math.min(100, learnedVocabCount * 4) * 0.35)
+        : Math.min(100, learnedVocabCount * 5);
 
     return {
       languageCode,
@@ -724,6 +926,70 @@ export class LocalDevRepository implements EastoryRepository {
         completed: completedLessonToday,
         xpReward: 25,
       },
+      telemetry: {
+        plan: userRecord?.plan ?? "free",
+        skillBalance: [
+          {
+            key: "lessons",
+            label: "Bài học",
+            score: lessonScore,
+            detail: `${completedLessonsCount}/${lessonCount} bài hoàn thành`,
+          },
+          {
+            key: "vocabulary",
+            label: "Từ vựng",
+            score: vocabScore,
+            detail: `${learnedVocabCount} từ · ${retentionRate}% nhớ`,
+          },
+          {
+            key: "story",
+            label: "Story",
+            score: 0,
+            detail: "Chưa mở chương nào",
+          },
+          {
+            key: "practice",
+            label: "Phản xạ",
+            score: avgAccuracy,
+            detail: `${avgAccuracy}% chính xác`,
+          },
+          {
+            key: "nuance",
+            label: "Ngữ khí",
+            score: 28,
+            detail: "Ngữ khí 30% · Văn hóa 25%",
+          },
+        ],
+        memoryDistribution: {
+          newCount: langFlashcards.filter((f) => f.state === 0).length,
+          learningCount: langFlashcards.filter((f) => f.state === 1).length,
+          reviewCount: langFlashcards.filter((f) => f.state === 2).length,
+          relearningCount: langFlashcards.filter((f) => f.state === 3).length,
+          totalCards: langFlashcards.length,
+          totalReviews,
+          retentionRate,
+        },
+        topicCoverage,
+        catalogTotals: {
+          vocabCount: langVocab.length,
+          grammarCount: catalog.grammar.filter(
+            (g) => g.language_code === languageCode
+          ).length,
+          kanjiCount: languageCode === "ja" ? catalog.kanji.length : 0,
+          lessonCount,
+          completedLessonsCount,
+          storyCount: 0,
+          completedStoriesCount: 0,
+          topicCount: topicGroups.size,
+        },
+        activitySummary: {
+          weeklyTotalMinutes,
+          weeklyGoalMinutes: dailyGoal * 7,
+          avgAccuracy,
+          gamesPlayed: 0,
+          examsCompleted: 0,
+        },
+      },
     };
   }
 
@@ -733,26 +999,38 @@ export class LocalDevRepository implements EastoryRepository {
     includeDrafts = false
   ): Promise<LessonDetailPayload | null> {
     const db = readDb();
-    const lesson = db.lessons.find((l) => l.id === lessonId);
+    const catalog = getMergedCatalog(db);
+
+    const lesson = catalog.lessons.find((l) => l.id === lessonId);
     if (!lesson) return null;
     if (!includeDrafts && lesson.status !== "published") return null;
 
-    const unit = db.units.find((u) => u.id === lesson.unit_id);
+    const unit = catalog.units.find((u) => u.id === lesson.unit_id);
     if (!unit) return null;
-    const course = db.courses.find((c) => c.id === unit.course_id);
+    const course = catalog.courses.find((c) => c.id === unit.course_id);
     if (!course) return null;
 
-    const exercises = db.exercises
+    const exercises = catalog.exercises
       .filter((e) => e.lesson_id === lesson.id)
       .sort((a, b) => a.order_index - b.order_index);
 
-    const vocabIds = new Set(
-      exercises.map((e) => e.vocabulary_id).filter((id): id is string => Boolean(id))
+    const vocabIdSet = new Set<string>(
+      catalog.lessonVocabIds.get(lesson.id) ?? []
     );
-    const vocabulary = db.vocabulary.filter((v) => vocabIds.has(v.id));
-    const grammar = db.grammar.filter(
-      (g) => g.language_code === course.language_code
+    for (const ex of exercises) {
+      if (ex.vocabulary_id) vocabIdSet.add(ex.vocabulary_id);
+    }
+
+    const vocabulary = catalog.vocabulary.filter((v) => vocabIdSet.has(v.id));
+
+    const linkedGrammarIds = new Set(
+      catalog.lessonGrammarIds.get(lesson.id) ?? []
     );
+    const grammar = catalog.grammar.filter(
+      (g) =>
+        linkedGrammarIds.has(g.id) ||
+        (linkedGrammarIds.size === 0 && g.language_code === course.language_code)
+    ).slice(0, 5);
 
     const stored = db.userProgress.find(
       (p) => p.user_id === userId && p.lesson_id === lesson.id
@@ -787,13 +1065,17 @@ export class LocalDevRepository implements EastoryRepository {
     durationSeconds: number
   ) {
     const db = readDb();
-    const lesson = db.lessons.find((l) => l.id === lessonId);
+    const catalog = getMergedCatalog(db);
+
+    const lesson = catalog.lessons.find((l) => l.id === lessonId);
     if (!lesson) throw new Error("LESSON_NOT_FOUND");
-    const unit = db.units.find((u) => u.id === lesson.unit_id);
-    const course = unit ? db.courses.find((c) => c.id === unit.course_id) : null;
+    const unit = catalog.units.find((u) => u.id === lesson.unit_id);
+    const course = unit
+      ? catalog.courses.find((c) => c.id === unit.course_id)
+      : null;
     if (!course) throw new Error("COURSE_NOT_FOUND");
 
-    const exercises = db.exercises
+    const exercises = catalog.exercises
       .filter((e) => e.lesson_id === lessonId)
       .sort((a, b) => a.order_index - b.order_index);
 
@@ -832,9 +1114,9 @@ export class LocalDevRepository implements EastoryRepository {
       );
     }
 
-    // Auto-add mistaken vocabulary to FSRS flashcards & increment mistake count
+    // Auto-add mistaken vocabulary to FSRS flashcards
     for (const vocabId of summary.mistakeVocabularyIds) {
-      const vocab = db.vocabulary.find((v) => v.id === vocabId);
+      const vocab = catalog.vocabulary.find((v) => v.id === vocabId);
       if (!vocab) continue;
 
       let uv = db.userVocabulary.find(
@@ -885,7 +1167,6 @@ export class LocalDevRepository implements EastoryRepository {
       }
     }
 
-    // Update user lesson progress
     let progress = db.userProgress.find(
       (p) => p.user_id === userId && p.lesson_id === lessonId
     );
@@ -932,11 +1213,11 @@ export class LocalDevRepository implements EastoryRepository {
       summary.newProgressStatus === "completed" ||
       summary.newProgressStatus === "mastered"
     ) {
-      const courseUnits = db.units
+      const courseUnits = catalog.units
         .filter((u) => u.course_id === course.id && u.status === "published")
         .sort((a, b) => a.order_index - b.order_index);
       const orderedLessons = courseUnits.flatMap((u) =>
-        db.lessons
+        catalog.lessons
           .filter((l) => l.unit_id === u.id && l.status === "published")
           .sort((a, b) => a.order_index - b.order_index)
       );
@@ -963,7 +1244,6 @@ export class LocalDevRepository implements EastoryRepository {
       }
     }
 
-    // Update statistics (XP, level, streak, weekly minutes)
     const stats = ensureStatsForLanguage(db, userId, course.language_code);
     stats.total_xp += summary.xpEarned;
     stats.level = computeLevelFromXp(stats.total_xp).level;
@@ -983,7 +1263,7 @@ export class LocalDevRepository implements EastoryRepository {
 
     const minutesAdded = Math.max(1, Math.round(durationSeconds / 60));
     stats.today_minutes += minutesAdded;
-    const dayIdx = (new Date().getDay() + 6) % 7; // Mon=0 .. Sun=6
+    const dayIdx = (new Date().getDay() + 6) % 7;
     stats.weekly_minutes[dayIdx] = (stats.weekly_minutes[dayIdx] ?? 0) + minutesAdded;
 
     recordEvent(db, userId, "lesson_completed", course.language_code, {
@@ -1000,6 +1280,101 @@ export class LocalDevRepository implements EastoryRepository {
     };
   }
 
+  async getVocabularyPage(
+    userId: string,
+    filters: {
+      languageCode: LanguageCode;
+      query?: string;
+      levelTag?: string;
+      topicSlug?: string;
+      bookmarkedOnly?: boolean;
+      page?: number;
+      limit?: number;
+    }
+  ) {
+    const db = readDb();
+    const catalog = getMergedCatalog(db);
+    const q = filters.query?.trim().toLowerCase() ?? "";
+    const page = Math.max(1, filters.page ?? 1);
+    const limit = Math.min(100, Math.max(1, filters.limit ?? 24));
+
+    const userStateMap = new Map<string, UserVocabularyState>();
+    for (const uv of db.userVocabulary) {
+      if (uv.user_id === userId) {
+        userStateMap.set(uv.vocabulary_id, uv);
+      }
+    }
+
+    const langVocab = catalog.vocabulary.filter(
+      (v) => v.language_code === filters.languageCode
+    );
+
+    const availableLevels = Array.from(new Set(langVocab.map((v) => v.level_tag)));
+    const topicCountMap = new Map<string, { slug: string; label_vi: string; count: number }>();
+    for (const v of langVocab) {
+      const slug = v.topic_slug || "communication_actions";
+      const label = v.topic_label_vi || "Giao tiếp & Hành động";
+      const prev = topicCountMap.get(slug);
+      if (prev) prev.count += 1;
+      else topicCountMap.set(slug, { slug, label_vi: label, count: 1 });
+    }
+    const availableTopics = Array.from(topicCountMap.values()).sort(
+      (a, b) => b.count - a.count
+    );
+
+    const filtered = langVocab
+      .filter((v) =>
+        filters.levelTag && filters.levelTag !== "all"
+          ? v.level_tag === filters.levelTag
+          : true
+      )
+      .filter((v) =>
+        filters.topicSlug && filters.topicSlug !== "all"
+          ? (v.topic_slug || "communication_actions") === filters.topicSlug
+          : true
+      )
+      .filter((v) => {
+        if (!q) return true;
+        return (
+          v.term.toLowerCase().includes(q) ||
+          v.reading_primary.toLowerCase().includes(q) ||
+          (v.reading_secondary?.toLowerCase().includes(q) ?? false) ||
+          (v.han_viet?.toLowerCase().includes(q) ?? false) ||
+          v.meaning_vi.toLowerCase().includes(q)
+        );
+      })
+      .filter((v) =>
+        filters.bookmarkedOnly ? Boolean(userStateMap.get(v.id)?.is_bookmarked) : true
+      );
+
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / limit));
+    const slice = filtered.slice((page - 1) * limit, page * limit).map((v) => {
+      const uv = userStateMap.get(v.id) ?? null;
+      return {
+        ...v,
+        userState: uv
+          ? {
+              vocabulary_id: uv.vocabulary_id,
+              is_bookmarked: uv.is_bookmarked,
+              is_difficult: uv.is_difficult,
+              mistake_count: uv.mistake_count,
+              notes: uv.notes,
+            }
+          : null,
+      };
+    });
+
+    return {
+      items: slice,
+      total,
+      page,
+      totalPages,
+      availableLevels,
+      availableTopics,
+    };
+  }
+
   async getVocabularyList(
     userId: string,
     filters: {
@@ -1007,47 +1382,76 @@ export class LocalDevRepository implements EastoryRepository {
       query?: string;
       levelTag?: string;
       bookmarkedOnly?: boolean;
+      page?: number;
+      limit?: number;
     }
   ) {
-    const db = readDb();
-    const q = filters.query?.trim().toLowerCase() ?? "";
+    const res = await this.getVocabularyPage(userId, {
+      ...filters,
+      limit: filters.limit ?? 30,
+    });
+    return res.items;
+  }
 
-    const items = db.vocabulary
-      .filter((v) => v.language_code === filters.languageCode)
-      .filter((v) => !filters.levelTag || v.level_tag === filters.levelTag)
-      .filter((v) => {
+  async getGrammarAndKanji(filters: {
+    languageCode: LanguageCode;
+    levelTag?: string;
+    query?: string;
+    page?: number;
+    limit?: number;
+  }): Promise<{
+    grammar: GrammarPoint[];
+    grammarTotal: number;
+    kanji: KanjiEntry[];
+    kanjiTotal: number;
+  }> {
+    const catalog = getStaticCatalog();
+    const q = filters.query?.trim().toLowerCase() ?? "";
+    const page = Math.max(1, filters.page ?? 1);
+    const limit = Math.min(60, Math.max(1, filters.limit ?? 24));
+
+    const filteredGrammar = catalog.grammar
+      .filter((g) => g.language_code === filters.languageCode)
+      .filter((g) =>
+        filters.levelTag && filters.levelTag !== "all"
+          ? g.level_tag === filters.levelTag
+          : true
+      )
+      .filter((g) => {
         if (!q) return true;
         return (
-          v.term.toLowerCase().includes(q) ||
-          v.reading_primary.toLowerCase().includes(q) ||
-          (v.reading_secondary?.toLowerCase().includes(q) ?? false) ||
-          v.meaning_vi.toLowerCase().includes(q)
+          g.pattern.toLowerCase().includes(q) ||
+          g.title_vi.toLowerCase().includes(q) ||
+          (g.reading?.toLowerCase().includes(q) ?? false) ||
+          (g.romaji?.toLowerCase().includes(q) ?? false)
         );
-      })
-      .map((v) => {
-        const userState =
-          db.userVocabulary.find(
-            (uv) => uv.user_id === userId && uv.vocabulary_id === v.id
-          ) ?? null;
-        return {
-          ...v,
-          userState: userState
-            ? {
-                vocabulary_id: userState.vocabulary_id,
-                is_bookmarked: userState.is_bookmarked,
-                is_difficult: userState.is_difficult,
-                mistake_count: userState.mistake_count,
-                notes: userState.notes,
-              }
-            : null,
-        };
       });
 
-    if (filters.bookmarkedOnly) {
-      return items.filter((item) => item.userState?.is_bookmarked);
-    }
+    const filteredKanji =
+      filters.languageCode === "ja"
+        ? catalog.kanji
+            .filter((k) =>
+              filters.levelTag && filters.levelTag !== "all"
+                ? k.level_tag === filters.levelTag
+                : true
+            )
+            .filter((k) => {
+              if (!q) return true;
+              return (
+                k.glyph.includes(q) ||
+                k.han_viet.toLowerCase().includes(q) ||
+                k.onyomi.toLowerCase().includes(q) ||
+                k.kunyomi.toLowerCase().includes(q)
+              );
+            })
+        : [];
 
-    return items;
+    return {
+      grammar: filteredGrammar.slice((page - 1) * limit, page * limit),
+      grammarTotal: filteredGrammar.length,
+      kanji: filteredKanji.slice((page - 1) * limit, page * limit),
+      kanjiTotal: filteredKanji.length,
+    };
   }
 
   async toggleVocabularyState(
@@ -1056,7 +1460,8 @@ export class LocalDevRepository implements EastoryRepository {
     action: "bookmark" | "difficult" | "add_flashcard"
   ) {
     const db = readDb();
-    const vocab = db.vocabulary.find((v) => v.id === vocabularyId);
+    const catalog = getMergedCatalog(db);
+    const vocab = catalog.vocabulary.find((v) => v.id === vocabularyId);
     if (!vocab) throw new Error("VOCAB_NOT_FOUND");
 
     let uv = db.userVocabulary.find(
@@ -1162,7 +1567,9 @@ export class LocalDevRepository implements EastoryRepository {
           f.back_meaning.toLowerCase().includes(q)
         );
       })
-      .sort((a, b) => new Date(a.due_at).getTime() - new Date(b.due_at).getTime());
+      .sort(
+        (a, b) => new Date(a.due_at).getTime() - new Date(b.due_at).getTime()
+      );
 
     const cardIds = new Set(allUserLangCards.map((c) => c.id));
     const logs = db.reviewLogs.filter(
@@ -1327,23 +1734,24 @@ export class LocalDevRepository implements EastoryRepository {
 
   async getPublicCatalog() {
     const db = readDb();
-    const publishedCourses = db.courses
+    const catalog = getMergedCatalog(db);
+    const publishedCourses = catalog.courses
       .filter((c) => c.status === "published")
       .sort((a, b) => a.order_index - b.order_index);
 
     const lessonCounts: Record<string, number> = {};
     for (const c of publishedCourses) {
       const unitIds = new Set(
-        db.units.filter((u) => u.course_id === c.id).map((u) => u.id)
+        catalog.units.filter((u) => u.course_id === c.id).map((u) => u.id)
       );
-      lessonCounts[c.id] = db.lessons.filter(
+      lessonCounts[c.id] = catalog.lessons.filter(
         (l) => unitIds.has(l.unit_id) && l.status === "published"
       ).length;
     }
 
     const vocabCounts: Record<string, number> = {
-      ja: db.vocabulary.filter((v) => v.language_code === "ja").length,
-      zh: db.vocabulary.filter((v) => v.language_code === "zh").length,
+      ja: catalog.vocabulary.filter((v) => v.language_code === "ja").length,
+      zh: catalog.vocabulary.filter((v) => v.language_code === "zh").length,
     };
 
     return { courses: publishedCourses, lessonCounts, vocabCounts };
@@ -1351,17 +1759,18 @@ export class LocalDevRepository implements EastoryRepository {
 
   async listAdminCourses() {
     const db = readDb();
-    return db.courses
+    const catalog = getMergedCatalog(db);
+    return catalog.courses
       .slice()
       .sort((a, b) => a.order_index - b.order_index)
       .map((course) => ({
         ...course,
-        units: db.units
+        units: catalog.units
           .filter((u) => u.course_id === course.id)
           .sort((a, b) => a.order_index - b.order_index)
           .map((unit) => ({
             ...unit,
-            lessons: db.lessons
+            lessons: catalog.lessons
               .filter((l) => l.unit_id === unit.id)
               .sort((a, b) => a.order_index - b.order_index),
           })),
@@ -1371,67 +1780,93 @@ export class LocalDevRepository implements EastoryRepository {
   async createCourse(input: Omit<Course, "id">): Promise<Course> {
     const db = readDb();
     const course: Course = { id: `course-${crypto.randomUUID()}`, ...input };
-    db.courses.push(course);
+    db.customCourses.push(course);
     writeDb(db);
     return course;
   }
 
   async updateCourse(id: string, patch: Partial<Course>): Promise<Course | null> {
     const db = readDb();
-    const course = db.courses.find((c) => c.id === id);
-    if (!course) return null;
-    Object.assign(course, patch);
+    const custom = db.customCourses.find((c) => c.id === id);
+    if (custom) {
+      Object.assign(custom, patch);
+      writeDb(db);
+      return custom;
+    }
+    const base = getStaticCatalog().courses.find((c) => c.id === id);
+    if (!base) return null;
+    db.courseOverrides[id] = { ...(db.courseOverrides[id] ?? {}), ...patch };
     writeDb(db);
-    return course;
+    return { ...base, ...db.courseOverrides[id] };
   }
 
   async deleteCourse(id: string): Promise<boolean> {
     const db = readDb();
-    const idx = db.courses.findIndex((c) => c.id === id);
-    if (idx < 0) return false;
-    db.courses.splice(idx, 1);
-    writeDb(db);
+    const customIdx = db.customCourses.findIndex((c) => c.id === id);
+    if (customIdx >= 0) {
+      db.customCourses.splice(customIdx, 1);
+      writeDb(db);
+      return true;
+    }
+    const base = getStaticCatalog().courses.find((c) => c.id === id);
+    if (!base) return false;
+    if (!db.deletedCourseIds.includes(id)) {
+      db.deletedCourseIds.push(id);
+      writeDb(db);
+    }
     return true;
   }
 
   async createUnit(input: Omit<Unit, "id">): Promise<Unit> {
     const db = readDb();
     const unit: Unit = { id: `unit-${crypto.randomUUID()}`, ...input };
-    db.units.push(unit);
+    db.customUnits.push(unit);
     writeDb(db);
     return unit;
   }
 
   async updateUnit(id: string, patch: Partial<Unit>): Promise<Unit | null> {
     const db = readDb();
-    const unit = db.units.find((u) => u.id === id);
-    if (!unit) return null;
-    Object.assign(unit, patch);
+    const custom = db.customUnits.find((u) => u.id === id);
+    if (custom) {
+      Object.assign(custom, patch);
+      writeDb(db);
+      return custom;
+    }
+    const base = getStaticCatalog().units.find((u) => u.id === id);
+    if (!base) return null;
+    db.unitOverrides[id] = { ...(db.unitOverrides[id] ?? {}), ...patch };
     writeDb(db);
-    return unit;
+    return { ...base, ...db.unitOverrides[id] };
   }
 
   async createLesson(input: Omit<Lesson, "id">): Promise<Lesson> {
     const db = readDb();
     const lesson: Lesson = { id: `lesson-${crypto.randomUUID()}`, ...input };
-    db.lessons.push(lesson);
+    db.customLessons.push(lesson);
     writeDb(db);
     return lesson;
   }
 
   async updateLesson(id: string, patch: Partial<Lesson>): Promise<Lesson | null> {
     const db = readDb();
-    const lesson = db.lessons.find((l) => l.id === id);
-    if (!lesson) return null;
-    Object.assign(lesson, patch);
+    const custom = db.customLessons.find((l) => l.id === id);
+    if (custom) {
+      Object.assign(custom, patch);
+      writeDb(db);
+      return custom;
+    }
+    const base = getStaticCatalog().lessons.find((l) => l.id === id);
+    if (!base) return null;
+    db.lessonOverrides[id] = { ...(db.lessonOverrides[id] ?? {}), ...patch };
     writeDb(db);
-    return lesson;
+    return { ...base, ...db.lessonOverrides[id] };
   }
 
   async createVocabulary(input: Omit<VocabularyItem, "id">): Promise<VocabularyItem> {
     const db = readDb();
     const item: VocabularyItem = { id: `vocab-${crypto.randomUUID()}`, ...input };
-    db.vocabulary.push(item);
+    db.customVocabulary.push(item);
     writeDb(db);
     return item;
   }
@@ -1444,14 +1879,15 @@ export class LocalDevRepository implements EastoryRepository {
       id: `vocab-${crypto.randomUUID()}`,
       ...item,
     }));
-    db.vocabulary.push(...created);
+    db.customVocabulary.push(...created);
     writeDb(db);
     return created;
   }
 
   async listExercisesByLesson(lessonId: string): Promise<Exercise[]> {
     const db = readDb();
-    return db.exercises
+    const catalog = getMergedCatalog(db);
+    return catalog.exercises
       .filter((e) => e.lesson_id === lessonId)
       .sort((a, b) => a.order_index - b.order_index);
   }
@@ -1459,13 +1895,14 @@ export class LocalDevRepository implements EastoryRepository {
   async createExercise(input: Omit<Exercise, "id">): Promise<Exercise> {
     const db = readDb();
     const ex: Exercise = { id: `ex-${crypto.randomUUID()}`, ...input };
-    db.exercises.push(ex);
+    db.customExercises.push(ex);
     writeDb(db);
     return ex;
   }
 
   async getAdminAnalytics(): Promise<AdminAnalyticsPayload> {
     const db = readDb();
+    const catalog = getMergedCatalog(db);
     const avgAccuracy =
       db.lessonAttempts.length > 0
         ? Math.round(
@@ -1476,10 +1913,10 @@ export class LocalDevRepository implements EastoryRepository {
 
     return {
       totalUsers: db.users.length,
-      totalCourses: db.courses.length,
-      totalLessons: db.lessons.length,
-      totalVocabulary: db.vocabulary.length,
-      totalExercises: db.exercises.length,
+      totalCourses: catalog.courses.length,
+      totalLessons: catalog.lessons.length,
+      totalVocabulary: catalog.vocabulary.length,
+      totalExercises: catalog.exercises.length,
       totalLessonAttempts: db.lessonAttempts.length,
       averageAccuracy: avgAccuracy,
       recentEvents: db.analyticsEvents.slice(0, 15),

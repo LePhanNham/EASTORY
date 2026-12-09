@@ -9,7 +9,9 @@ import type {
   Flashcard,
   FsrsRating,
   GoalType,
+  GrammarPoint,
   JourneyCourseTree,
+  KanjiEntry,
   LanguageCode,
   LearningPreferences,
   Lesson,
@@ -321,10 +323,22 @@ export class SupabaseRepository implements EastoryRepository {
     const firstUnit = tree[0]?.units[0];
     const firstLesson = firstUnit?.lessons[0];
 
+    const allTreeLessons = tree.flatMap((c) => c.units.flatMap((u) => u.lessons));
+    const lessonCount = allTreeLessons.length;
+    const completedLessonsCount = allTreeLessons.filter(
+      (l) => l.progress.status === "completed" || l.progress.status === "mastered"
+    ).length;
+    const userLang =
+      ctx?.userLanguages.find((u) => u.language_code === languageCode) ?? null;
+    const dailyGoal = userLang?.daily_goal_minutes ?? 10;
+    const weeklyTotalMinutes = stats.weekly_minutes.reduce(
+      (sum, m) => sum + (Number(m) || 0),
+      0
+    );
+
     return {
       languageCode,
-      userLanguage:
-        ctx?.userLanguages.find((u) => u.language_code === languageCode) ?? null,
+      userLanguage: userLang,
       stats,
       learnedVocabCount: flashcards.stats.total,
       dueFlashcardsCount: flashcards.stats.dueNow,
@@ -344,6 +358,56 @@ export class SupabaseRepository implements EastoryRepository {
         description: "Giữ nhịp học mỗi ngày trên Eastory.",
         completed: false,
         xpReward: 25,
+      },
+      telemetry: {
+        plan: ctx?.profile.plan ?? "free",
+        skillBalance: [
+          {
+            key: "lessons",
+            label: "Bài học",
+            score:
+              lessonCount > 0
+                ? Math.round((completedLessonsCount / lessonCount) * 100)
+                : 0,
+            detail: `${completedLessonsCount}/${lessonCount} bài hoàn thành`,
+          },
+          {
+            key: "vocabulary",
+            label: "Từ vựng",
+            score: Math.min(100, flashcards.stats.total * 4),
+            detail: `${flashcards.stats.total} từ · ${flashcards.stats.retentionRate}% nhớ`,
+          },
+          { key: "story", label: "Story", score: 0, detail: "0 chương" },
+          { key: "practice", label: "Phản xạ", score: 0, detail: "0% chính xác" },
+          { key: "nuance", label: "Ngữ khí", score: 25, detail: "Đang cập nhật" },
+        ],
+        memoryDistribution: {
+          newCount: flashcards.cards.filter((c) => c.state === 0).length,
+          learningCount: flashcards.cards.filter((c) => c.state === 1).length,
+          reviewCount: flashcards.cards.filter((c) => c.state === 2).length,
+          relearningCount: flashcards.cards.filter((c) => c.state === 3).length,
+          totalCards: flashcards.stats.total,
+          totalReviews: flashcards.stats.totalReviews,
+          retentionRate: flashcards.stats.retentionRate,
+        },
+        topicCoverage: [],
+        catalogTotals: {
+          vocabCount: 0,
+          grammarCount: 0,
+          kanjiCount: 0,
+          lessonCount,
+          completedLessonsCount,
+          storyCount: 0,
+          completedStoriesCount: 0,
+          topicCount: 10,
+        },
+        activitySummary: {
+          weeklyTotalMinutes,
+          weeklyGoalMinutes: dailyGoal * 7,
+          avgAccuracy: 0,
+          gamesPlayed: 0,
+          examsCompleted: 0,
+        },
       },
     };
   }
@@ -495,6 +559,95 @@ export class SupabaseRepository implements EastoryRepository {
             (s) => s.vocabulary_id === v.id
           ) ?? null,
       }));
+  }
+
+  async getVocabularyPage(
+    userId: string,
+    filters: {
+      languageCode: LanguageCode;
+      query?: string;
+      levelTag?: string;
+      topicSlug?: string;
+      bookmarkedOnly?: boolean;
+      page?: number;
+      limit?: number;
+    }
+  ) {
+    const items = await this.getVocabularyList(userId, filters);
+    const page = Math.max(1, filters.page ?? 1);
+    const limit = Math.min(100, Math.max(1, filters.limit ?? 24));
+    const filtered = items
+      .filter((i) => (filters.bookmarkedOnly ? i.userState?.is_bookmarked : true))
+      .filter((i) =>
+        filters.topicSlug && filters.topicSlug !== "all"
+          ? i.topic_slug === filters.topicSlug
+          : true
+      );
+    return {
+      items: filtered.slice((page - 1) * limit, page * limit),
+      total: filtered.length,
+      page,
+      totalPages: Math.max(1, Math.ceil(filtered.length / limit)),
+      availableLevels: Array.from(new Set(items.map((i) => i.level_tag))),
+      availableTopics: [],
+    };
+  }
+
+  async getGrammarAndKanji(filters: {
+    languageCode: LanguageCode;
+    levelTag?: string;
+    query?: string;
+    page?: number;
+    limit?: number;
+  }): Promise<{
+    grammar: GrammarPoint[];
+    grammarTotal: number;
+    kanji: KanjiEntry[];
+    kanjiTotal: number;
+  }> {
+    const supabase = await getClientOrThrow();
+    let gq = supabase
+      .from("grammar_points")
+      .select("*")
+      .eq("language_code", filters.languageCode);
+    if (filters.levelTag && filters.levelTag !== "all") {
+      gq = gq.eq("level_tag", filters.levelTag);
+    }
+    const { data: gRows } = await gq;
+    const grammarAll = (gRows as GrammarPoint[]) ?? [];
+    const page = Math.max(1, filters.page ?? 1);
+    const limit = Math.min(60, Math.max(1, filters.limit ?? 24));
+    return {
+      grammar: grammarAll.slice((page - 1) * limit, page * limit),
+      grammarTotal: grammarAll.length,
+      kanji: [],
+      kanjiTotal: 0,
+    };
+  }
+
+  async unlockCourse(userId: string, courseId: string): Promise<string | null> {
+    const supabase = await getClientOrThrow();
+    const { data: units } = await supabase
+      .from("units")
+      .select("*")
+      .eq("course_id", courseId)
+      .order("order_index")
+      .limit(1);
+    const firstUnit = units?.[0];
+    if (!firstUnit) return null;
+    const { data: lessons } = await supabase
+      .from("lessons")
+      .select("*")
+      .eq("unit_id", firstUnit.id)
+      .order("order_index")
+      .limit(1);
+    const firstLesson = lessons?.[0];
+    if (!firstLesson) return null;
+    await supabase.from("user_progress").upsert(
+      { user_id: userId, lesson_id: firstLesson.id, status: "available" },
+      { onConflict: "user_id,lesson_id" }
+    );
+    return firstLesson.id;
   }
 
   async toggleVocabularyState(

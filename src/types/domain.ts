@@ -106,6 +106,36 @@ export interface Course {
   order_index: number;
 }
 
+export interface UnitDialogueLine {
+  speaker: string;
+  native: string;
+  reading: string;
+  vi: string;
+  nuance_note_vi: string;
+}
+
+export interface UnitEpisodeMeta {
+  unit_id: string;
+  episode_number: number;
+  location: string;
+  characters: string[];
+  story_hook_vi: string;
+  scene_dialogue: UnitDialogueLine[];
+  cultural_spotlight: {
+    title_vi: string;
+    insight_vi: string;
+    etiquette_do: string;
+    etiquette_dont: string;
+  };
+  vietnamese_trap: {
+    trap_title_vi: string;
+    wrong_example: string;
+    right_example: string;
+    why_vi: string;
+  };
+  thematic_keywords?: string[];
+}
+
 export interface Unit {
   id: string;
   course_id: string;
@@ -114,6 +144,7 @@ export interface Unit {
   theme_slug: string;
   order_index: number;
   estimated_minutes: number;
+  episode_meta?: UnitEpisodeMeta | null;
   status: ContentStatus;
 }
 
@@ -141,6 +172,8 @@ export interface VocabularyItem {
   meaning_vi: string;
   part_of_speech: string;
   level_tag: string;
+  han_viet?: string | null;
+  pitch?: number[];
   radical?: string | null;
   stroke_count?: number | null;
   onyomi?: string | null;
@@ -148,6 +181,8 @@ export interface VocabularyItem {
   example_native?: string | null;
   example_reading?: string | null;
   example_vi?: string | null;
+  topic_slug?: string | null;
+  topic_label_vi?: string | null;
   is_demo: boolean;
 }
 
@@ -155,14 +190,32 @@ export interface GrammarPoint {
   id: string;
   language_code: LanguageCode;
   pattern: string;
+  reading?: string;
+  romaji?: string;
+  formation?: string;
   title_vi: string;
   explanation_vi: string;
+  notes_en?: string;
+  register_tag?: string | null;
+  nuance_vi?: string | null;
+  contrast_vi?: string | null;
   level_tag: string;
+  tags?: string[];
   examples: Array<{
     native: string;
     reading: string;
     vi: string;
   }>;
+}
+
+export interface KanjiEntry {
+  glyph: string;
+  level: string;
+  level_tag: string;
+  han_viet: string;
+  onyomi: string;
+  kunyomi: string;
+  stroke_count: number | null;
 }
 
 export interface ExerciseOption {
@@ -194,6 +247,7 @@ export interface Exercise {
   audio_text?: string | null;
   knowledge_tags: string[];
   vocabulary_id?: string | null;
+  challenge_tag?: string | null;
   xp_reward: number;
   order_index: number;
 }
@@ -283,6 +337,17 @@ export interface AnalyticsEvent {
 export interface JourneyLessonNode extends Lesson {
   progress: UserLessonProgress;
   exercise_count: number;
+  grammar_preview?: Array<{
+    pattern: string;
+    title_vi: string;
+    register_tag?: string | null;
+  }>;
+  vocab_preview?: Array<{
+    term: string;
+    reading: string;
+    meaning_vi: string;
+    han_viet?: string | null;
+  }>;
 }
 
 export interface JourneyUnitNode extends Unit {

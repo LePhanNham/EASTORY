@@ -18,12 +18,17 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { FuriganaText } from "@/components/learning/furigana-text";
+import { PitchAccentChart } from "@/components/learning/pitch-accent-chart";
+import { RichTheoryCard } from "@/components/learning/rich-theory-card";
+import { TonePinyinText } from "@/components/learning/tone-pinyin-text";
+import { WordDetailModal } from "@/components/learning/word-detail-modal";
 import { playFeedbackTone, speakText } from "@/engines/audio/speech";
 import { gradeExercise, type ExerciseGradeResult } from "@/engines/lesson/grader";
 import type { LessonDetailPayload } from "@/lib/repositories/types";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/stores/app-store";
-import type { Exercise } from "@/types/domain";
+import type { Exercise, VocabularyItem } from "@/types/domain";
 
 type Stage = "intro" | "practice" | "summary";
 
@@ -53,6 +58,7 @@ export function LessonPlayer({
     Record<string, ExerciseGradeResult>
   >({});
   const [showHint, setShowHint] = useState(false);
+  const [inspectVocab, setInspectVocab] = useState<VocabularyItem | null>(null);
 
   // Word ordering & Match pairs temporary states
   const [selectedLeft, setSelectedLeft] = useState<string | null>(null);
@@ -271,43 +277,161 @@ export function LessonPlayer({
               )}
             </div>
 
+            {/* Story Scene & Cultural Hook (if unit has episode_meta) */}
+            {detail.unit.episode_meta ? (
+              <div className="rounded-xl border border-primary/25 bg-primary-soft/20 p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant={lang}>
+                      Tập {detail.unit.episode_meta.episode_number}
+                    </Badge>
+                    <span className="text-xs font-semibold text-foreground">
+                      {detail.unit.episode_meta.location}
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-muted">
+                    {detail.unit.episode_meta.characters.join(" · ")}
+                  </span>
+                </div>
+                <p className="text-xs leading-relaxed text-foreground/90">
+                  {detail.unit.episode_meta.story_hook_vi}
+                </p>
+                {detail.unit.episode_meta.scene_dialogue[0] ? (
+                  <div className="rounded-lg border border-border/80 bg-surface p-3 flex items-start justify-between gap-3">
+                    <div className="space-y-1 text-xs">
+                      <span className="font-semibold text-primary">
+                        {detail.unit.episode_meta.scene_dialogue[0].speaker}:
+                      </span>{" "}
+                      <span className={cn("text-sm font-medium", isJa ? "font-ja" : "font-zh")}>
+                        {isJa ? (
+                          <FuriganaText
+                            text={detail.unit.episode_meta.scene_dialogue[0].native}
+                            showFurigana={showFurigana}
+                          />
+                        ) : (
+                          detail.unit.episode_meta.scene_dialogue[0].native
+                        )}
+                      </span>
+                      <p className="text-muted">
+                        “{detail.unit.episode_meta.scene_dialogue[0].vi}”
+                      </p>
+                    </div>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={() =>
+                        speakText(
+                          detail.unit.episode_meta!.scene_dialogue[0].native.replace(
+                            /\{([^|{}]+)\|[^{}]+\}/g,
+                            "$1"
+                          ),
+                          lang
+                        )
+                      }
+                      aria-label="Nghe câu thoại mở đầu"
+                    >
+                      <Volume2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ) : null}
+                <div className="grid gap-2 sm:grid-cols-2 text-[11px]">
+                  <div className="rounded-lg border border-border bg-surface p-2.5">
+                    <p className="font-semibold text-foreground">
+                      🏯{" "}
+                      <FuriganaText
+                        text={detail.unit.episode_meta.cultural_spotlight.title_vi}
+                        showFurigana={showFurigana}
+                        className="font-sans leading-snug"
+                      />
+                    </p>
+                    <p className="mt-0.5 text-muted">
+                      <FuriganaText
+                        text={detail.unit.episode_meta.cultural_spotlight.etiquette_do}
+                        showFurigana={showFurigana}
+                        className="font-sans leading-snug"
+                      />
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-warning/30 bg-warning-soft/30 p-2.5">
+                    <p className="font-semibold text-warning">
+                      ⚠️{" "}
+                      <FuriganaText
+                        text={detail.unit.episode_meta.vietnamese_trap.trap_title_vi}
+                        showFurigana={showFurigana}
+                        className="font-sans leading-snug"
+                      />
+                    </p>
+                    <p className="mt-0.5 text-foreground/90">
+                      <FuriganaText
+                        text={detail.unit.episode_meta.vietnamese_trap.why_vi}
+                        showFurigana={showFurigana}
+                        className="font-sans leading-snug"
+                      />
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+
             {/* Theory Summary */}
-            <div className="rounded-xl border border-border bg-surface-subtle/50 p-4 space-y-2 text-sm leading-relaxed whitespace-pre-line">
-              {detail.lesson.theory_markdown}
+            <div className="rounded-xl border border-border bg-surface-subtle/50 p-4">
+              <RichTheoryCard
+                markdown={detail.lesson.theory_markdown}
+                languageCode={lang}
+                showFurigana={showFurigana}
+              />
             </div>
 
             {/* Vocabulary Preview */}
             {detail.vocabulary.length > 0 ? (
               <div className="space-y-2">
                 <p className="text-sm font-semibold">
-                  Từ vựng trong bài ({detail.vocabulary.length})
+                  Từ vựng trong bài ({detail.vocabulary.length}) · bấm để xem nét viết & ví dụ
                 </p>
                 <div className="grid gap-2.5 sm:grid-cols-2">
                   {detail.vocabulary.map((v) => (
                     <div
                       key={v.id}
-                      className="flex items-center justify-between rounded-lg border border-border p-3"
+                      onClick={() => setInspectVocab(v)}
+                      className="flex items-start justify-between gap-2 rounded-lg border border-border bg-surface p-3 hover:border-primary/40 cursor-pointer transition-colors"
                     >
-                      <div>
-                        <p
-                          className={cn(
-                            "text-lg font-medium",
-                            isJa ? "font-ja" : "font-zh"
-                          )}
-                        >
-                          {v.term}
-                        </p>
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p
+                            className={cn(
+                              "text-lg font-medium",
+                              isJa ? "font-ja" : "font-zh"
+                            )}
+                          >
+                            {v.term}
+                          </p>
+                          {isJa && v.pitch && v.pitch.length > 0 ? (
+                            <PitchAccentChart
+                              kana={v.reading_primary}
+                              pitch={v.pitch}
+                              compact
+                            />
+                          ) : null}
+                        </div>
                         <p className="text-xs text-muted">
-                          {(isJa ? showFurigana : showPinyin)
-                            ? v.reading_primary
-                            : ""}
+                          {(isJa ? showFurigana : showPinyin) ? (
+                            isJa ? (
+                              v.reading_primary
+                            ) : (
+                              <TonePinyinText pinyin={v.reading_primary} />
+                            )
+                          ) : (
+                            ""
+                          )}
                           {isJa && showRomaji && v.reading_secondary
                             ? ` (${v.reading_secondary})`
                             : !isJa && v.reading_secondary
                               ? ` · Hán Việt: ${v.reading_secondary}`
                               : ""}
+                          {isJa && v.han_viet ? ` · Hán Việt: ${v.han_viet}` : ""}
                         </p>
-                        <p className="text-sm font-medium mt-0.5">
+                        <p className="text-sm font-medium">
                           {v.meaning_vi}
                         </p>
                       </div>
@@ -315,7 +439,10 @@ export function LessonPlayer({
                         type="button"
                         variant="ghost"
                         size="icon"
-                        onClick={() => speakText(v.term, lang)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          speakText(v.term, lang);
+                        }}
                         aria-label={`Nghe phát âm ${v.term}`}
                       >
                         <Volume2 className="h-4 w-4" />
@@ -324,6 +451,89 @@ export function LessonPlayer({
                   ))}
                 </div>
               </div>
+            ) : null}
+
+            {/* Grammar Points */}
+            {detail.grammar.length > 0 ? (
+              <div className="space-y-2">
+                <p className="text-sm font-semibold">
+                  Mẫu ngữ pháp liên quan ({detail.grammar.length})
+                </p>
+                <div className="space-y-2.5">
+                  {detail.grammar.map((g) => (
+                    <div
+                      key={g.id}
+                      className="rounded-lg border border-border bg-surface p-3.5 text-xs space-y-2"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className={cn(
+                            "text-sm font-semibold",
+                            isJa ? "font-ja text-ja" : "font-zh text-zh"
+                          )}
+                        >
+                          {g.pattern}
+                        </span>
+                        <div className="flex items-center gap-1.5">
+                          {g.register_tag ? (
+                            <Badge variant="primary" className="text-[10px]">
+                              {g.register_tag}
+                            </Badge>
+                          ) : null}
+                          <Badge variant="outline">{g.level_tag}</Badge>
+                        </div>
+                      </div>
+                      <p className="font-medium text-foreground">{g.title_vi}</p>
+                      <p className="text-muted leading-relaxed">
+                        {g.nuance_vi || g.explanation_vi}
+                      </p>
+                      {g.contrast_vi ? (
+                        <p className="rounded bg-warning-soft/40 px-2.5 py-1.5 text-[11px] text-foreground">
+                          🔍 Phân biệt: {g.contrast_vi}
+                        </p>
+                      ) : null}
+                      {g.examples[0] ? (
+                        <div className="rounded bg-surface-subtle/60 p-2.5 flex items-center justify-between gap-2">
+                          <div>
+                            <p className={cn("text-sm", isJa ? "font-ja" : "font-zh")}>
+                              {isJa ? (
+                                <FuriganaText
+                                  text={g.examples[0].native}
+                                  showFurigana={showFurigana}
+                                />
+                              ) : (
+                                g.examples[0].native
+                              )}
+                            </p>
+                            <p className="text-muted mt-0.5">{g.examples[0].vi}</p>
+                          </div>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={() =>
+                              speakText(
+                                g.examples[0].native.replace(/\{([^|{}]+)\|[^{}]+\}/g, "$1"),
+                                lang
+                              )
+                            }
+                            aria-label="Nghe câu ví dụ ngữ pháp"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" />
+                          </Button>
+                        </div>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {inspectVocab ? (
+              <WordDetailModal
+                item={inspectVocab}
+                onClose={() => setInspectVocab(null)}
+              />
             ) : null}
 
             <div className="flex items-center justify-between border-t border-border pt-4">
@@ -476,10 +686,15 @@ export function LessonPlayer({
       {/* Exercise Card */}
       <Card>
         <CardHeader className="space-y-3">
-          <div className="flex items-center justify-between">
-            <Badge variant="outline">
-              {currentExercise.exercise_type.replace("_", " ")}
-            </Badge>
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Badge variant="outline">
+                {currentExercise.exercise_type.replace("_", " ")}
+              </Badge>
+              {currentExercise.challenge_tag ? (
+                <Badge variant="primary">{currentExercise.challenge_tag}</Badge>
+              ) : null}
+            </div>
             <div className="flex items-center gap-1.5">
               {currentExercise.audio_text ? (
                 <Button
@@ -513,18 +728,29 @@ export function LessonPlayer({
           {currentExercise.prompt_native &&
           currentExercise.exercise_type !== "listen_choose" ? (
             <div className="rounded-lg border border-border bg-surface-subtle/60 px-4 py-3">
-              <p
+              <div
                 className={cn(
                   "text-2xl font-medium",
                   isJa ? "font-ja" : "font-zh"
                 )}
               >
-                {currentExercise.prompt_native}
-              </p>
+                {isJa ? (
+                  <FuriganaText
+                    text={currentExercise.prompt_native}
+                    showFurigana={showFurigana}
+                  />
+                ) : (
+                  currentExercise.prompt_native
+                )}
+              </div>
               {showReading && currentExercise.prompt_reading ? (
-                <p className="mt-1 text-sm text-muted">
-                  {currentExercise.prompt_reading}
-                </p>
+                <div className="mt-1 text-sm text-muted">
+                  {isJa ? (
+                    currentExercise.prompt_reading
+                  ) : (
+                    <TonePinyinText pinyin={currentExercise.prompt_reading} />
+                  )}
+                </div>
               ) : null}
             </div>
           ) : null}
@@ -570,11 +796,15 @@ export function LessonPlayer({
                         "border-danger bg-danger-soft/70"
                     )}
                   >
-                    <span>
-                      <span className="mr-2.5 inline-flex h-5 w-5 items-center justify-center rounded border border-border text-xs text-muted">
+                    <span className="flex items-center gap-2.5">
+                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border border-border text-xs text-muted">
                         {idx + 1}
                       </span>
-                      {opt.label}
+                      <FuriganaText
+                        text={opt.label}
+                        showFurigana={showFurigana}
+                        className="font-sans leading-relaxed"
+                      />
                     </span>
                   </button>
                 );
@@ -771,7 +1001,11 @@ export function LessonPlayer({
                       : `Chưa chính xác · Đáp án tham khảo: ${currentChecked.expectedDisplay}`}
                   </p>
                   <p className="text-xs leading-relaxed text-foreground/90">
-                    {currentExercise.explanation}
+                    <FuriganaText
+                      text={currentExercise.explanation}
+                      showFurigana={showFurigana}
+                      className="font-sans leading-relaxed"
+                    />
                   </p>
                 </div>
               </div>

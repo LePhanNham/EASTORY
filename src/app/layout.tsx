@@ -1,11 +1,40 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_JP, Noto_Sans_SC } from "next/font/google";
+import {
+  Inter,
+  JetBrains_Mono,
+  Newsreader,
+  Noto_Sans_JP,
+  Noto_Sans_SC,
+  Shippori_Mincho,
+} from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const shipporiMincho = Shippori_Mincho({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-mincho",
   display: "swap",
 });
 
@@ -37,10 +66,10 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${inter.variable} ${notoJp.variable} ${notoSc.variable}`}
+      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} ${shipporiMincho.variable} ${notoJp.variable} ${notoSc.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-background text-foreground antialiased">
+      <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-white">
         <Providers>{children}</Providers>
       </body>
     </html>

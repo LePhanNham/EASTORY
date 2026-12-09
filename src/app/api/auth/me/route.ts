@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireSession } from "@/lib/api/helpers";
-import { isSupabaseConfigured } from "@/lib/env";
+import { getStorageMode } from "@/lib/env";
 
 export async function GET() {
   const { ctx, error } = await requireSession();
@@ -8,6 +8,6 @@ export async function GET() {
 
   return NextResponse.json({
     ...ctx,
-    storageMode: isSupabaseConfigured() ? "supabase" : "local-dev",
+    storageMode: getStorageMode(),
   });
 }

@@ -2,14 +2,20 @@
 
 import {
   BookOpen,
+  ClipboardCheck,
   Compass,
+  Gamepad2,
+  GraduationCap,
+  Headphones,
+  Languages,
   Layers,
   LayoutDashboard,
   LogOut,
   Moon,
+  PenTool,
+  ScrollText,
   Settings,
   ShieldCheck,
-  Sparkles,
   Sun,
 } from "lucide-react";
 import Link from "next/link";
@@ -19,8 +25,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { isStaffRole } from "@/lib/auth/session-client";
 import type { UserSessionContext } from "@/lib/repositories/types";
+import {
+  EDITORIAL_PALETTES,
+  type EditorialPaletteId,
+} from "@/lib/theme/palettes";
 import { cn } from "@/lib/utils";
-import { useAppStore } from "@/stores/app-store";
+import { readStoredPalette, useAppStore } from "@/stores/app-store";
 import type { LanguageCode } from "@/types/domain";
 import { BrandLogo } from "./brand-logo";
 
@@ -28,15 +38,15 @@ const CORE_NAV = [
   { href: "/dashboard", label: "Tổng quan", icon: LayoutDashboard },
   { href: "/journey", label: "Lộ trình", icon: Compass },
   { href: "/vocabulary", label: "Từ vựng", icon: BookOpen },
+  { href: "/grammar", label: "Ngữ pháp & Kanji", icon: GraduationCap },
+  { href: "/writing", label: "Writing Studio", icon: PenTool },
+  { href: "/listening", label: "Nghe & Nói", icon: Headphones },
+  { href: "/story", label: "Story Mode", icon: ScrollText },
+  { href: "/games", label: "Mini Games", icon: Gamepad2 },
+  { href: "/cross-language", label: "Trung ↔ Nhật", icon: Languages },
+  { href: "/exam", label: "Luyện thi", icon: ClipboardCheck },
   { href: "/flashcards", label: "Flashcards", icon: Layers },
   { href: "/settings", label: "Cài đặt", icon: Settings },
-];
-
-const UPCOMING_NAV = [
-  { href: "/roadmap-preview?module=story", label: "Story Mode (Phase 3)" },
-  { href: "/roadmap-preview?module=writing", label: "Writing Studio (Phase 2)" },
-  { href: "/roadmap-preview?module=games", label: "Mini Games (Phase 2)" },
-  { href: "/roadmap-preview?module=ai", label: "AI Companion (Phase 3)" },
 ];
 
 export function WorkspaceShell({
@@ -45,7 +55,7 @@ export function WorkspaceShell({
   children,
 }: {
   session: UserSessionContext;
-  storageMode: "supabase" | "local-dev";
+  storageMode: "supabase" | "postgres" | "local-dev";
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -53,22 +63,23 @@ export function WorkspaceShell({
   const {
     activeLanguage,
     theme,
+    palette,
     setActiveLanguage,
-    setTheme,
+    setPalette,
     setDisplayPrefs,
   } = useAppStore();
   const [switchingLang, setSwitchingLang] = useState(false);
 
   useEffect(() => {
     setActiveLanguage(session.profile.active_language_code);
-    setTheme(session.profile.theme);
+    setPalette(readStoredPalette(session.profile.theme));
     setDisplayPrefs({
       showPinyin: session.preferences.show_pinyin,
       showFurigana: session.preferences.show_furigana,
       showRomaji: session.preferences.show_romaji,
       soundEffects: session.preferences.sound_effects,
     });
-  }, [session, setActiveLanguage, setTheme, setDisplayPrefs]);
+  }, [session, setActiveLanguage, setPalette, setDisplayPrefs]);
 
   const handleLanguageSwitch = async (lang: LanguageCode) => {
     if (lang === activeLanguage || switchingLang) return;
@@ -90,12 +101,25 @@ export function WorkspaceShell({
 
   const handleThemeToggle = async () => {
     const nextTheme = theme === "light" ? "dark" : "light";
-    setTheme(nextTheme);
+    const nextPalette: EditorialPaletteId = nextTheme === "dark" ? "sumi" : "washi";
+    setPalette(nextPalette);
     await fetch("/api/preferences", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ theme: nextTheme }),
     });
+  };
+
+  const handlePaletteSelect = async (nextPalette: EditorialPaletteId) => {
+    const meta = EDITORIAL_PALETTES.find((p) => p.id === nextPalette);
+    setPalette(nextPalette);
+    if (meta && meta.polarity !== theme) {
+      await fetch("/api/preferences", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ theme: meta.polarity }),
+      });
+    }
   };
 
   const handleLogout = async () => {
@@ -107,39 +131,44 @@ export function WorkspaceShell({
   const showAdminLink = isStaffRole(session.profile.role);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground bg-archival-grid">
       {/* Desktop Left Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border bg-surface lg:flex">
         <div className="flex h-16 items-center justify-between border-b border-border px-5">
           <BrandLogo href="/dashboard" />
-          <button
-            type="button"
-            onClick={handleThemeToggle}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted hover:text-foreground"
-            aria-label="Đổi giao diện sáng/tối"
-          >
-            {theme === "dark" ? (
-              <Sun className="h-4 w-4" />
-            ) : (
-              <Moon className="h-4 w-4" />
-            )}
-          </button>
+          <div className="flex items-center gap-2">
+            <span className="font-mincho text-[11px] tracking-widest text-muted">
+              東物語
+            </span>
+            <button
+              type="button"
+              onClick={handleThemeToggle}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-border text-muted hover:text-foreground cursor-pointer"
+              aria-label="Đổi giao diện sáng/tối"
+            >
+              {theme === "dark" ? (
+                <Sun className="h-4 w-4" />
+              ) : (
+                <Moon className="h-4 w-4" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Language Switcher */}
         <div className="border-b border-border p-4">
-          <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-muted">
-            Ngôn ngữ đang học
+          <p className="mb-2 font-mono-tech text-[10px] font-medium uppercase tracking-widest text-muted">
+            PHIÊN BẢN NGÔN NGỮ
           </p>
-          <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-surface-subtle p-1">
+          <div className="grid grid-cols-2 border border-border bg-surface-subtle p-0.5 rounded-[2px]">
             <button
               type="button"
               disabled={switchingLang}
               onClick={() => handleLanguageSwitch("ja")}
               className={cn(
-                "rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                "rounded-[2px] px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                 activeLanguage === "ja"
-                  ? "bg-surface text-ja shadow-xs border border-border"
+                  ? "bg-foreground text-surface"
                   : "text-muted hover:text-foreground"
               )}
             >
@@ -150,18 +179,46 @@ export function WorkspaceShell({
               disabled={switchingLang}
               onClick={() => handleLanguageSwitch("zh")}
               className={cn(
-                "rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                "rounded-[2px] px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                 activeLanguage === "zh"
-                  ? "bg-surface text-zh shadow-xs border border-border"
+                  ? "bg-foreground text-surface"
                   : "text-muted hover:text-foreground"
               )}
             >
               <span className="font-zh mr-1">中文</span> Trung
             </button>
           </div>
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <span className="font-mono-tech text-[10px] uppercase tracking-widest text-muted">
+              CHẤT LIỆU
+            </span>
+            <div className="flex items-center gap-1.5" role="group" aria-label="Chọn bảng màu giao diện">
+              {EDITORIAL_PALETTES.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => handlePaletteSelect(p.id)}
+                  title={`${p.labelVi} (${p.kanji})`}
+                  aria-label={`Giao diện ${p.labelVi}`}
+                  className={cn(
+                    "h-5 w-5 rounded-[2px] border transition-transform cursor-pointer flex items-center justify-center",
+                    palette === p.id
+                      ? "border-foreground scale-110 ring-1 ring-foreground"
+                      : "border-border opacity-75 hover:opacity-100"
+                  )}
+                  style={{ backgroundColor: p.swatchBg }}
+                >
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: p.swatchAccent }}
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+        <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
           {CORE_NAV.map((item) => {
             const Icon = item.icon;
             const active =
@@ -171,14 +228,14 @@ export function WorkspaceShell({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "flex items-center gap-2.5 border-l-2 px-3 py-1.5 text-sm transition-colors",
                   active
-                    ? "bg-primary-soft text-primary"
-                    : "text-muted hover:bg-surface-subtle hover:text-foreground"
+                    ? "border-primary bg-surface-subtle/80 text-foreground font-medium"
+                    : "border-transparent text-muted hover:border-border hover:bg-surface-subtle/40 hover:text-foreground"
                 )}
               >
-                <Icon className="h-4 w-4" />
-                {item.label}
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span>{item.label}</span>
               </Link>
             );
           })}
@@ -187,7 +244,7 @@ export function WorkspaceShell({
             <Link
               href="/admin"
               className={cn(
-                "mt-2 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                "mt-2 flex items-center gap-2.5 rounded-[2px] px-3 py-1.5 text-sm font-medium transition-colors",
                 pathname.startsWith("/admin")
                   ? "bg-primary-soft text-primary"
                   : "text-muted hover:bg-surface-subtle hover:text-foreground"
@@ -197,28 +254,16 @@ export function WorkspaceShell({
               Quản trị nội dung
             </Link>
           ) : null}
-
-          <div className="pt-4">
-            <p className="px-3 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted">
-              Phase 2–3 Sắp ra mắt
-            </p>
-            {UPCOMING_NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs text-muted hover:bg-surface-subtle hover:text-foreground"
-              >
-                <Sparkles className="h-3.5 w-3.5 shrink-0" />
-                <span className="truncate">{item.label}</span>
-              </Link>
-            ))}
-          </div>
         </nav>
 
         <div className="border-t border-border p-4 space-y-3">
-          {storageMode === "local-dev" ? (
+          {storageMode === "postgres" ? (
+            <Badge variant="success" className="w-full justify-center">
+              PostgreSQL 16 (Live DB)
+            </Badge>
+          ) : storageMode === "local-dev" ? (
             <Badge variant="warning" className="w-full justify-center">
-              Local Dev Mode (Demo DB)
+              Local Dev Mode (JSON)
             </Badge>
           ) : null}
           <div className="flex items-center justify-between gap-2">
@@ -293,7 +338,11 @@ export function WorkspaceShell({
 
       {/* Mobile Bottom Navigation */}
       <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-surface lg:hidden">
-        {CORE_NAV.map((item) => {
+        {CORE_NAV.filter((i) =>
+          ["/dashboard", "/journey", "/vocabulary", "/story", "/flashcards"].includes(
+            i.href
+          )
+        ).map((item) => {
           const Icon = item.icon;
           const active =
             pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -307,7 +356,7 @@ export function WorkspaceShell({
               )}
             >
               <Icon className="h-4 w-4" />
-              <span>{item.label}</span>
+              <span className="truncate">{item.label}</span>
             </Link>
           );
         })}

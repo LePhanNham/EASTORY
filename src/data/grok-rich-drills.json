@@ -1,0 +1,814 @@
+{
+  "grammar_upgrades_vi": [
+    {
+      "pattern_match": "〜わけがない",
+      "level": "N3",
+      "title_vi": "Không đời nào, không thể nào",
+      "register_tag": "Lịch sự hằng ngày",
+      "nuance_vi": "Người nói phủ định mạnh khả năng xảy ra của một việc dựa trên lý lẽ hoặc hiểu biết của mình. Dùng nhiều trong hội thoại khi bày tỏ niềm tin chắc chắn.",
+      "contrast_vi": "Khác 「〜はずがない」 ở chỗ わけがない mang cảm xúc mạnh hơn; còn 「〜わけではない」 chỉ là phủ định một phần ('không hẳn là').",
+      "example_native": "あの{真面目|まじめ}な{彼|かれ}が{嘘|うそ}をつくわけがない。",
+      "example_reading": "あのまじめなかれがうそをつくわけがない。",
+      "example_vi": "Người nghiêm túc như anh ấy không đời nào nói dối."
+    },
+    {
+      "pattern_match": "〜おかげで",
+      "level": "N3",
+      "title_vi": "Nhờ có",
+      "register_tag": "Lịch sự hằng ngày",
+      "nuance_vi": "Nêu nguyên nhân dẫn tới kết quả tốt, thường kèm lòng biết ơn. Hay dùng khi cảm ơn ai đó hoặc kể lại thành công.",
+      "contrast_vi": "Ngược với 「〜せいで」 (tại vì, đổ lỗi cho kết quả xấu). Dùng おかげで cho kết quả xấu sẽ thành mỉa mai.",
+      "example_native": "{先生|せんせい}のおかげで、{試験|しけん}に{合格|ごうかく}できました。",
+      "example_reading": "せんせいのおかげで、しけんにごうかくできました。",
+      "example_vi": "Nhờ có thầy mà em đã thi đỗ."
+    },
+    {
+      "pattern_match": "〜せいで",
+      "level": "N3",
+      "title_vi": "Tại vì, do lỗi của",
+      "register_tag": "Lịch sự hằng ngày",
+      "nuance_vi": "Nêu nguyên nhân gây ra kết quả xấu, hàm ý trách móc hoặc tiếc nuối. Có thể đổ lỗi cho người khác, hoàn cảnh hay chính mình.",
+      "contrast_vi": "Khác 「〜ために」 (chỉ nguyên nhân trung tính, văn viết) ở chỗ せいで có sắc thái đổ lỗi rõ ràng.",
+      "example_native": "{寝坊|ねぼう}したせいで、{電車|でんしゃ}に{乗|の}り{遅|おく}れた。",
+      "example_reading": "ねぼうしたせいで、でんしゃにのりおくれた。",
+      "example_vi": "Tại ngủ quên nên tôi lỡ chuyến tàu."
+    },
+    {
+      "pattern_match": "〜にしては",
+      "level": "N3",
+      "title_vi": "So với (chuẩn) thì... (bất ngờ)",
+      "register_tag": "Lịch sự hằng ngày",
+      "nuance_vi": "Đánh giá một việc khác với những gì người ta thường nghĩ về một tiêu chuẩn cụ thể. Thường dùng để khen hoặc chê một cách bất ngờ.",
+      "contrast_vi": "Gần với 「〜わりに」 nhưng にしては thường đi với một tiêu chuẩn cụ thể (lần đầu, người nước ngoài, giá rẻ); わりに đi với mức độ (tuổi tác, giá cả).",
+      "example_native": "{初|はじ}めてにしては、よくできましたね。",
+      "example_reading": "はじめてにしては、よくできましたね。",
+      "example_vi": "Lần đầu mà làm được như thế là giỏi đấy."
+    },
+    {
+      "pattern_match": "〜わりに",
+      "level": "N3",
+      "title_vi": "Tuy... nhưng (so với mức độ)",
+      "register_tag": "Lịch sự hằng ngày",
+      "nuance_vi": "Kết quả không tương xứng với mức độ được kỳ vọng từ vế trước. Hay đi với các danh từ chỉ mức độ như tuổi, giá, công sức.",
+      "contrast_vi": "So với 「〜のに」, わりに nhấn mạnh sự không tương xứng về mức độ chứ không chỉ là trái ngược.",
+      "example_native": "この{店|みせ}は{値段|ねだん}のわりに{料理|りょうり}がおいしい。",
+      "example_reading": "このみせはねだんのわりにりょうりがおいしい。",
+      "example_vi": "Quán này đồ ăn ngon so với giá tiền."
+    },
+    {
+      "pattern_match": "〜ようにする",
+      "level": "N3",
+      "title_vi": "Cố gắng (tạo thói quen)",
+      "register_tag": "Lịch sự hằng ngày",
+      "nuance_vi": "Diễn tả nỗ lực có ý thức để thực hiện hoặc tránh làm một việc. Dạng 「ようにしている」 nói về thói quen đang duy trì.",
+      "contrast_vi": "Khác 「〜ことにする」 (quyết định một lần) và 「〜ようになる」 (trạng thái tự thay đổi, không do cố gắng).",
+      "example_native": "{健康|けんこう}のために、{毎日|まいにち}{歩|ある}くようにしています。",
+      "example_reading": "けんこうのために、まいにちあるくようにしています。",
+      "example_vi": "Vì sức khỏe, tôi cố gắng đi bộ mỗi ngày."
+    },
+    {
+      "pattern_match": "〜つつある",
+      "level": "N2",
+      "title_vi": "Đang dần dần",
+      "register_tag": "Báo chí / Văn viết",
+      "nuance_vi": "Diễn tả một sự thay đổi đang tiến triển từng bước. Thường dùng trong tin tức, báo cáo về xu hướng xã hội hoặc tự nhiên.",
+      "contrast_vi": "Khác 「〜ている」 ở chỗ つつある nhấn mạnh quá trình đang thay đổi; khác 「〜一方だ」 ở chỗ không mang sắc thái lo ngại.",
+      "example_native": "{地球|ちきゅう}の{気温|きおん}は{上昇|じょうしょう}しつつある。",
+      "example_reading": "ちきゅうのきおんはじょうしょうしつつある。",
+      "example_vi": "Nhiệt độ Trái Đất đang dần tăng lên."
+    },
+    {
+      "pattern_match": "〜一方だ",
+      "level": "N2",
+      "title_vi": "Ngày càng, cứ thế mãi",
+      "register_tag": "Báo chí / Văn viết",
+      "nuance_vi": "Diễn tả xu hướng tiếp diễn một chiều, không dừng lại. Thường mang sắc thái tiêu cực hoặc lo ngại.",
+      "contrast_vi": "Khác 「〜つつある」 (trung tính, chỉ quá trình). Cũng đừng nhầm với 「〜一方で」 (mặt khác, trong khi đó).",
+      "example_native": "{最近|さいきん}、{物価|ぶっか}は{上|あ}がる{一方|いっぽう}だ。",
+      "example_reading": "さいきん、ぶっかはあがるいっぽうだ。",
+      "example_vi": "Dạo này giá cả cứ tăng mãi."
+    },
+    {
+      "pattern_match": "〜気味",
+      "level": "N3",
+      "title_vi": "Hơi có vẻ, hơi bị",
+      "register_tag": "Lịch sự hằng ngày",
+      "nuance_vi": "Chỉ trạng thái có dấu hiệu nhẹ, thường là điều không tốt như mệt, cảm, căng thẳng. Dùng nhiều khi nói về sức khỏe.",
+      "contrast_vi": "Khác 「〜がち」 (hay bị, có khuynh hướng lặp lại): 気味 là trạng thái hiện tại, がち là thói quen hoặc khuynh hướng.",
+      "example_native": "{最近|さいきん}{疲|つか}れ{気味|ぎみ}なので、{早|はや}く{寝|ね}ます。",
+      "example_reading": "さいきんつかれぎみなので、はやくねます。",
+      "example_vi": "Dạo này tôi hơi mệt nên sẽ ngủ sớm."
+    },
+    {
+      "pattern_match": "〜がち",
+      "level": "N3",
+      "title_vi": "Hay, thường hay (điều không tốt)",
+      "register_tag": "Lịch sự hằng ngày",
+      "nuance_vi": "Diễn tả khuynh hướng dễ xảy ra hoặc hay lặp lại một việc, chủ yếu là việc không mong muốn.",
+      "contrast_vi": "Khác 「〜やすい」 (dễ, trung tính, đi được cả nghĩa tốt) và 「〜気味」 (trạng thái nhẹ hiện tại).",
+      "example_native": "{冬|ふゆ}は{風邪|かぜ}をひきがちだ。",
+      "example_reading": "ふゆはかぜをひきがちだ。",
+      "example_vi": "Mùa đông tôi hay bị cảm."
+    },
+    {
+      "pattern_match": "〜にもかかわらず",
+      "level": "N3",
+      "title_vi": "Mặc dù, bất chấp",
+      "register_tag": "Công sở / Trang trọng",
+      "nuance_vi": "Nêu kết quả trái với mong đợi từ vế trước, với văn phong trang trọng. Vế sau không dùng mệnh lệnh hay yêu cầu.",
+      "contrast_vi": "Tương đương 「〜のに」 nhưng trang trọng hơn và ít cảm xúc; đừng nhầm với 「〜にかかわらず」 (bất kể).",
+      "example_native": "{雨|あめ}にもかかわらず、{多|おお}くの{人|ひと}が{集|あつ}まった。",
+      "example_reading": "あめにもかかわらず、おおくのひとがあつまった。",
+      "example_vi": "Mặc dù trời mưa, rất nhiều người đã tụ tập."
+    },
+    {
+      "pattern_match": "〜ざるを得ない",
+      "level": "N2",
+      "title_vi": "Buộc phải, không thể không",
+      "register_tag": "Công sở / Trang trọng",
+      "nuance_vi": "Diễn tả việc buộc phải làm dù không muốn, vì hoàn cảnh không cho lựa chọn khác. Riêng する chia thành 「せざるを得ない」.",
+      "contrast_vi": "Khác 「〜なければならない」 (nghĩa vụ chung) ở chỗ ざるを得ない nhấn mạnh sự miễn cưỡng.",
+      "example_native": "{電車|でんしゃ}が{止|と}まったので、{歩|ある}いて{帰|かえ}らざるを{得|え}なかった。",
+      "example_reading": "でんしゃがとまったので、あるいてかえらざるをえなかった。",
+      "example_vi": "Tàu ngừng chạy nên tôi buộc phải đi bộ về."
+    },
+    {
+      "pattern_match": "〜末に",
+      "level": "N2",
+      "title_vi": "Sau khi... cuối cùng thì",
+      "register_tag": "Công sở / Trang trọng",
+      "nuance_vi": "Diễn tả kết quả đạt được sau một quá trình dài, nhiều nỗ lực hoặc trăn trở. Kết quả có thể tốt hoặc xấu.",
+      "contrast_vi": "Khác 「〜挙句」 ở chỗ 挙句 thường dẫn tới kết quả tiêu cực, đáng tiếc.",
+      "example_native": "{何度|なんど}も{話|はな}し{合|あ}った{末|すえ}に、{計画|けいかく}が{決|き}まった。",
+      "example_reading": "なんどもはなしあったすえに、けいかくがきまった。",
+      "example_vi": "Sau nhiều lần bàn bạc, cuối cùng kế hoạch đã được quyết định."
+    },
+    {
+      "pattern_match": "〜挙句",
+      "level": "N2",
+      "title_vi": "Rốt cuộc (kết quả đáng tiếc)",
+      "register_tag": "Lịch sự hằng ngày",
+      "nuance_vi": "Sau một quá trình kéo dài, kết quả lại không như mong muốn. Thường mang sắc thái than phiền hoặc tiếc nuối.",
+      "contrast_vi": "Khác 「〜末に」 (kết quả trung tính hoặc tích cực).",
+      "example_native": "さんざん{迷|まよ}った{挙句|あげく}、{何|なに}も{買|か}わずに{帰|かえ}った。",
+      "example_reading": "さんざんまよったあげく、なにもかわずにかえった。",
+      "example_vi": "Phân vân mãi, rốt cuộc tôi chẳng mua gì mà đi về."
+    },
+    {
+      "pattern_match": "〜どころか",
+      "level": "N2",
+      "title_vi": "Đừng nói là... ngay cả",
+      "register_tag": "Lịch sự hằng ngày",
+      "nuance_vi": "Phủ nhận vế trước và đưa ra thực tế ngược hẳn hoặc ở mức cực đoan hơn. Hay dùng khi khiêm tốn hoặc than thở.",
+      "contrast_vi": "Khác 「〜ばかりか」 và 「〜のみならず」 (không chỉ... mà còn, hai vế cùng chiều).",
+      "example_native": "{貯金|ちょきん}どころか、{借金|しゃっきん}が{増|ふ}えてしまった。",
+      "example_reading": "ちょきんどころか、しゃっきんがふえてしまった。",
+      "example_vi": "Đừng nói là tiết kiệm, nợ còn tăng thêm."
+    },
+    {
+      "pattern_match": "〜に際して",
+      "level": "N2",
+      "title_vi": "Nhân dịp, khi (làm việc quan trọng)",
+      "register_tag": "Công sở / Trang trọng",
+      "nuance_vi": "Chỉ thời điểm bắt đầu một sự việc quan trọng, thường dùng trong thông báo, hướng dẫn hay phát biểu. Dạng lịch sự hơn là 「に際しまして」.",
+      "contrast_vi": "Trang trọng hơn 「〜とき」 và 「〜にあたって」 gần nghĩa nhưng thiên về chuẩn bị cho việc sắp làm.",
+      "example_native": "{入社|にゅうしゃ}に{際|さい}して、{書類|しょるい}を{提出|ていしゅつ}してください。",
+      "example_reading": "にゅうしゃにさいして、しょるいをていしゅつしてください。",
+      "example_vi": "Khi vào công ty, vui lòng nộp hồ sơ."
+    },
+    {
+      "pattern_match": "〜に伴って",
+      "level": "N2",
+      "title_vi": "Cùng với, kéo theo",
+      "register_tag": "Báo chí / Văn viết",
+      "nuance_vi": "Diễn tả một sự thay đổi kéo theo sự thay đổi khác. Dùng nhiều trong báo chí và văn bản phân tích.",
+      "contrast_vi": "Gần 「〜につれて」 nhưng に伴って trang trọng hơn và dùng được cho cả sự việc một lần, không chỉ thay đổi dần.",
+      "example_native": "{人口|じんこう}の{増加|ぞうか}に{伴|ともな}って、{住宅|じゅうたく}が{不足|ふそく}している。",
+      "example_reading": "じんこうのぞうかにともなって、じゅうたくがふそくしている。",
+      "example_vi": "Cùng với sự gia tăng dân số, nhà ở đang thiếu hụt."
+    },
+    {
+      "pattern_match": "〜を問わず",
+      "level": "N2",
+      "title_vi": "Không phân biệt, bất kể",
+      "register_tag": "Công sở / Trang trọng",
+      "nuance_vi": "Nhấn mạnh rằng một yếu tố không ảnh hưởng đến điều được nói. Hay gặp trong tin tuyển dụng, thông báo sự kiện.",
+      "contrast_vi": "Gần 「〜にかかわらず」 nhưng を問わず thường đi với danh từ có hai mặt đối lập (tuổi, giới tính, ngày đêm).",
+      "example_native": "この{大会|たいかい}は{年齢|ねんれい}を{問|と}わず、{誰|だれ}でも{参加|さんか}できます。",
+      "example_reading": "このたいかいはねんれいをとわず、だれでもさんかできます。",
+      "example_vi": "Giải đấu này ai cũng có thể tham gia, không phân biệt tuổi tác."
+    },
+    {
+      "pattern_match": "〜をめぐって",
+      "level": "N2",
+      "title_vi": "Xoay quanh (vấn đề tranh cãi)",
+      "register_tag": "Báo chí / Văn viết",
+      "nuance_vi": "Chỉ một vấn đề là trung tâm của tranh luận, đối lập hoặc tranh chấp giữa nhiều bên. Thường xuất hiện trong tin tức.",
+      "contrast_vi": "Khác 「〜について」 (về, trung tính): をめぐって luôn hàm ý có tranh cãi giữa nhiều người.",
+      "example_native": "{新|あたら}しい{空港|くうこう}の{建設|けんせつ}をめぐって、{住民|じゅうみん}の{意見|いけん}が{分|わ}かれている。",
+      "example_reading": "あたらしいくうこうのけんせつをめぐって、じゅうみんのいけんがわかれている。",
+      "example_vi": "Ý kiến người dân đang chia rẽ xoay quanh việc xây sân bay mới."
+    },
+    {
+      "pattern_match": "〜にほかならない",
+      "level": "N2",
+      "title_vi": "Chính là, không gì khác ngoài",
+      "register_tag": "Công sở / Trang trọng",
+      "nuance_vi": "Khẳng định mạnh mẽ rằng nguyên nhân hoặc bản chất chính là điều được nêu. Dùng trong phát biểu, bài luận.",
+      "contrast_vi": "Mạnh và trang trọng hơn 「〜だ」 hay 「〜に違いない」 (chắc hẳn là, chỉ suy đoán).",
+      "example_native": "{彼|かれ}が{成功|せいこう}したのは、{努力|どりょく}の{結果|けっか}にほかならない。",
+      "example_reading": "かれがせいこうしたのは、どりょくのけっかにほかならない。",
+      "example_vi": "Việc anh ấy thành công chính là kết quả của sự nỗ lực."
+    }
+  ],
+  "situational_exercises": [
+    {
+      "lesson_id": "lesson-ja-1",
+      "challenge_tag": "Đúng ngữ khí",
+      "prompt": "Buổi đầu tiên ở lớp tiếng Nhật, bạn đứng lên tự giới thiệu với cả lớp và giáo viên. Câu nào phù hợp nhất?",
+      "prompt_native": null,
+      "options": [
+        "{初|はじ}めまして。ミンです。どうぞよろしくお{願|ねが}いします。",
+        "{初|はじ}めまして。わたしはミンさんです。",
+        "おっす、ミンだよ。よろしく！"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "A là câu chào lần đầu gặp chuẩn, lịch sự. B sai vì không bao giờ tự thêm 「さん」 sau tên mình (lỗi rất hay gặp do người Việt nghĩ さん giống 'anh/chị'). C là cách nói suồng sã giữa bạn thân nam, không hợp với buổi giới thiệu trước giáo viên.",
+      "hint_vi": "Không gắn さん vào tên của chính mình."
+    },
+    {
+      "lesson_id": "lesson-ja-1",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Một người mới hỏi bạn trong phòng giáo viên: ai là giáo viên? Bạn chỉ vào thầy Tanaka để trả lời.",
+      "prompt_native": "だれが{先生|せんせい}ですか。",
+      "options": [
+        "{田中|たなか}さんは{先生|せんせい}です。",
+        "{田中|たなか}さんが{先生|せんせい}です。",
+        "{田中|たなか}さんを{先生|せんせい}です。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "Câu hỏi dùng 「だれが」 nên câu trả lời dùng 「が」 để nhấn mạnh thông tin mới: chính anh Tanaka (chứ không phải ai khác). A đúng ngữ pháp nhưng lệch trọng tâm, nghe như đang nói về chủ đề 'anh Tanaka thì...'. C sai vì 「を」 chỉ tân ngữ của động từ, không dùng với です.",
+      "hint_vi": "Hỏi bằng が thì trả lời bằng が."
+    },
+    {
+      "lesson_id": "lesson-ja-1-3",
+      "challenge_tag": "Đúng ngữ khí",
+      "prompt": "Bạn làm thêm ở quầy lễ tân và cần hỏi tên một vị khách lớn tuổi lần đầu đến.",
+      "prompt_native": null,
+      "options": [
+        "{名前|なまえ}、{何|なに}？",
+        "あなたは{何|なん}の{名前|なまえ}ですか。",
+        "すみません、お{名前|なまえ}は{何|なん}ですか。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "C lịch sự, có 「すみません」 mở đầu và 「お名前」 kính trọng (ở công việc thật còn có thể nói 「お名前を伺ってもよろしいですか」). A là kiểu nói trống không với bạn bè, thất lễ với khách. B dịch sát tiếng Việt, thành nghĩa 'Bạn là tên của cái gì?', và gọi 「あなた」 trực tiếp với khách cũng không tự nhiên.",
+      "hint_vi": "Thêm お trước 名前 khi hỏi người khác."
+    },
+    {
+      "lesson_id": "lesson-ja-2",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn chỉ vào quyển sách mà bạn cùng lớp đang cầm trên tay và hỏi đó là sách gì.",
+      "prompt_native": null,
+      "options": [
+        "それは{何|なん}の{本|ほん}ですか。",
+        "これは{何|なん}の{本|ほん}ですか。",
+        "それは{何|なに}が{本|ほん}ですか。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "Vật ở gần người nghe thì dùng 「それ」, và 'sách về cái gì' là 「何の本」. B sai vì 「これ」 chỉ vật gần người nói. C sai cấu trúc: 「何が本ですか」 không có nghĩa là 'sách gì'.",
+      "hint_vi": "Gần người nghe là それ."
+    },
+    {
+      "lesson_id": "lesson-ja-3",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn muốn nói: 'Tôi đi đến trường bằng xe máy.'",
+      "prompt_native": null,
+      "options": [
+        "バイクに{学校|がっこう}へ{行|い}きます。",
+        "バイクで{学校|がっこう}へ{行|い}きます。",
+        "バイクを{学校|がっこう}に{行|い}きます。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "Phương tiện đi lại dùng trợ từ 「で」, nơi đến dùng 「へ」 hoặc 「に」. A sai vì 「バイクに」 nghĩa là 'lên/vào xe máy' chứ không phải 'bằng xe máy'. C sai vì 「行く」 là nội động từ, không có tân ngữ với 「を」 ở đây.",
+      "hint_vi": "Phương tiện + で."
+    },
+    {
+      "lesson_id": "lesson-ja-n5-u2-2",
+      "challenge_tag": "Phản xạ tình huống",
+      "prompt": "Ở cửa hàng, bạn thấy một chiếc ô treo ở góc xa (xa cả bạn và nhân viên) và muốn hỏi giá.",
+      "prompt_native": null,
+      "options": [
+        "その{傘|かさ}はいくつですか。",
+        "あの{傘|かさ}はいくらですか。",
+        "あれ{傘|かさ}はいくらですか。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "Vật ở xa cả hai người dùng 「あの + danh từ」, hỏi giá dùng 「いくら」. A sai hai chỗ: 「その」 chỉ vật gần người nghe, còn 「いくつ」 hỏi số lượng hoặc tuổi chứ không hỏi giá. C sai vì 「あれ」 đứng một mình, không đặt ngay trước danh từ được.",
+      "hint_vi": "Hỏi giá là いくら; trước danh từ dùng あの."
+    },
+    {
+      "lesson_id": "lesson-ja-n5-u3-2",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn muốn nói: 'Mỗi sáng tôi dậy lúc 6 giờ.'",
+      "prompt_native": null,
+      "options": [
+        "{毎朝|まいあさ}に{六時|ろくじ}に{起|お}きます。",
+        "{毎朝|まいあさ}{六時|ろくじ}に{起|お}きます。",
+        "{毎朝|まいあさ}{六時|ろくじ}で{起|お}きます。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "Giờ cụ thể đi với 「に」, còn 「毎朝」 (mỗi sáng) là từ chỉ thời gian tương đối nên không dùng 「に」. A thừa 「に」 sau 毎朝, lỗi phổ biến vì người Việt nghĩ mọi từ chỉ thời gian đều cần 'vào lúc'. C sai vì 「で」 không dùng để chỉ thời điểm.",
+      "hint_vi": "毎朝, 毎日, 明日 không đi với に."
+    },
+    {
+      "lesson_id": "lesson-ja-n5-u4-1",
+      "challenge_tag": "Đúng ngữ khí",
+      "prompt": "Bạn muốn rủ một đồng nghiệp mới đi ăn trưa cùng, nhẹ nhàng và không ép buộc.",
+      "prompt_native": null,
+      "options": [
+        "いっしょに{昼|ひる}ご{飯|はん}を{食|た}べたいですか。",
+        "いっしょに{昼|ひる}ご{飯|はん}を{食|た}べろ。",
+        "いっしょに{昼|ひる}ご{飯|はん}を{食|た}べませんか。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "「〜ませんか」 là cách mời lịch sự, để người nghe dễ từ chối. A dịch từ 'Bạn có muốn ăn không?' nhưng hỏi thẳng mong muốn của người khác bằng 〜たいですか nghe thiếu tế nhị trong tiếng Nhật. B là thể mệnh lệnh, rất thô lỗ.",
+      "hint_vi": "Mời lịch sự: 〜ませんか."
+    },
+    {
+      "lesson_id": "lesson-ja-n5-u5-1",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Bạn muốn nói: 'Trong phòng học có giáo viên.'",
+      "prompt_native": null,
+      "options": [
+        "{教室|きょうしつ}に{先生|せんせい}がいます。",
+        "{教室|きょうしつ}に{先生|せんせい}があります。",
+        "{教室|きょうしつ}で{先生|せんせい}がいます。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "Người và động vật dùng 「います」, đồ vật dùng 「あります」; nơi tồn tại đi với 「に」. B sai vì dùng あります cho người. C sai vì nơi tồn tại không dùng 「で」 (で chỉ nơi diễn ra hành động).",
+      "hint_vi": "Người, con vật thì dùng います."
+    },
+    {
+      "lesson_id": "lesson-ja-n5-u5-2",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn muốn kể: 'Hôm qua trời lạnh.'",
+      "prompt_native": null,
+      "options": [
+        "{昨日|きのう}は{寒|さむ}いでした。",
+        "{昨日|きのう}は{寒|さむ}かったでした。",
+        "{昨日|きのう}は{寒|さむ}かったです。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "Tính từ đuôi い chia quá khứ bằng cách đổi い thành 「かった」 rồi thêm です. A là lỗi kinh điển do chia giống danh từ (〜でした). B bị lặp quá khứ hai lần.",
+      "hint_vi": "寒い → 寒かったです."
+    },
+    {
+      "lesson_id": "lesson-ja-n5-u6-3",
+      "challenge_tag": "Phản xạ tình huống",
+      "prompt": "Trong giờ học, phòng nóng quá và bạn muốn xin phép giáo viên để mở cửa sổ.",
+      "prompt_native": null,
+      "options": [
+        "{窓|まど}を{開|あ}けてもいいですか。",
+        "{窓|まど}を{開|あ}けたいです。",
+        "{窓|まど}を{開|あ}けてください。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "「〜てもいいですか」 là cách xin phép đúng. B chỉ nói mong muốn của mình, chưa phải xin phép, nghe hơi trẻ con với giáo viên. C lại thành nhờ giáo viên mở cửa sổ giúp bạn, sai ý định.",
+      "hint_vi": "Xin phép: 〜てもいいですか."
+    },
+    {
+      "lesson_id": "lesson-ja-n4-u1-1",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Bạn phải báo với bạn thân rằng mình đã lỡ làm mất chiếc ô bạn ấy cho mượn.",
+      "prompt_native": null,
+      "options": [
+        "{借|か}りた{傘|かさ}をなくしてしまった。ごめん！",
+        "{借|か}りた{傘|かさ}をなくしておいた。ごめん！",
+        "{借|か}りた{傘|かさ}をなくしてみた。ごめん！"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "「〜てしまう」 diễn tả việc lỡ làm, kèm cảm giác tiếc nuối, đúng với tình huống xin lỗi. B 「〜ておく」 nghĩa là làm sẵn có chủ đích, thành 'tớ đã cố ý làm mất sẵn'. C 「〜てみる」 là 'thử làm', thành 'tớ thử làm mất xem sao'.",
+      "hint_vi": "Lỡ làm, tiếc nuối: 〜てしまう."
+    },
+    {
+      "lesson_id": "lesson-ja-n4-u1-1",
+      "challenge_tag": "Đúng ngữ khí",
+      "prompt": "Bạn thân nhắn hỏi ngày mai bạn có rảnh không. Trả lời sao cho tự nhiên?",
+      "prompt_native": "{明日|あした}、ひま？",
+      "options": [
+        "はい、{明日|あした}は{暇|ひま}でございます。",
+        "うん、ひまだよ。どうして？",
+        "はい、{暇|ひま}です。どうしてですか。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "Bạn thân hỏi bằng thể thông thường thì đáp lại bằng thể thông thường như B là tự nhiên nhất. A dùng 「でございます」, là kính ngữ dành cho khách hàng, nghe như đùa hoặc rất xa cách. C đúng ngữ pháp nhưng thể lịch sự với bạn thân khiến không khí cứng nhắc, như đang giận nhau.",
+      "hint_vi": "Bạn thân dùng thể thông thường."
+    },
+    {
+      "lesson_id": "lesson-ja-n4-u1-2",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn muốn nói: 'Tôi có thể nói tiếng Nhật.'",
+      "prompt_native": null,
+      "options": [
+        "{日本語|にほんご}を{話|はな}すができます。",
+        "{日本語|にほんご}が{話|はな}せます。",
+        "{日本語|にほんご}を{話|はな}されます。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "Thể khả năng 「話せます」 (hoặc 「話すことができます」) là đúng. A thiếu 「こと」, lỗi rất phổ biến khi dịch từng chữ 'nói được'. C là thể bị động hoặc tôn kính, mang nghĩa 'được nói', không phải 'có thể nói'.",
+      "hint_vi": "Động từ + ことができる, hoặc dùng thể khả năng."
+    },
+    {
+      "lesson_id": "lesson-ja-n4-u2-2",
+      "challenge_tag": "Đúng ngữ khí",
+      "prompt": "Trong buổi họp, bạn kể với mọi người rằng trưởng phòng đã hướng dẫn bạn cách làm báo cáo.",
+      "prompt_native": null,
+      "options": [
+        "{部長|ぶちょう}が{教|おし}えてあげました。",
+        "{部長|ぶちょう}に{教|おし}えてもらったよ。",
+        "{部長|ぶちょう}に{教|おし}えていただきました。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "Nhận hành động từ người trên trong bối cảnh công sở thì dùng 「〜ていただきました」. A sai hướng: 〜てあげる là mình làm cho người khác, và nói cấp trên 'làm ơn cho' nghe kẻ cả. B đúng hướng nhưng thể thông thường với 「よ」 quá suồng sã trong cuộc họp.",
+      "hint_vi": "Nhận ơn từ cấp trên: 〜ていただく."
+    },
+    {
+      "lesson_id": "lesson-ja-n4-u2-3",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Bạn muốn kể: 'Bạn tôi đã tặng quà cho tôi.'",
+      "prompt_native": null,
+      "options": [
+        "{友達|ともだち}がプレゼントをくれました。",
+        "{友達|ともだち}がプレゼントをあげました。",
+        "{友達|ともだち}にプレゼントをくれました。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "Khi người khác cho mình, dùng 「くれる」 với người cho đi kèm 「が」. B dùng 「あげる」 thì người nghe hiểu là bạn ấy tặng cho người khác, không phải cho bạn. C sai trợ từ, 「に」 biến bạn ấy thành người nhận.",
+      "hint_vi": "Người khác cho mình thì dùng くれる."
+    },
+    {
+      "lesson_id": "lesson-ja-n4-u3-1",
+      "challenge_tag": "Phản xạ tình huống",
+      "prompt": "Bạn hẹn bạn thân và dặn: 'Đến ga thì gọi cho tớ nhé.'",
+      "prompt_native": null,
+      "options": [
+        "{駅|えき}に{着|つ}くと、{電話|でんわ}してね。",
+        "{駅|えき}に{着|つ}いたら、{電話|でんわ}してね。",
+        "{駅|えき}に{着|つ}けば、{電話|でんわ}したね。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "「〜たら」 dùng được khi vế sau là lời nhờ vả hay dặn dò, sau khi việc trước đã xảy ra. A sai vì sau 「と」 không đặt câu nhờ vả hay mệnh lệnh. C vừa dùng 「ば」 không tự nhiên với lời dặn, vừa chia 「したね」 ở quá khứ nên sai nghĩa.",
+      "hint_vi": "Sau khi... thì nhờ: dùng 〜たら."
+    },
+    {
+      "lesson_id": "lesson-ja-n4-u3-3",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Bạn nhìn thấy chiếc bánh kem trên bàn và buột miệng khen trông có vẻ ngon.",
+      "prompt_native": null,
+      "options": [
+        "このケーキ、おいしいそう！",
+        "このケーキ、おいしいらしい！",
+        "このケーキ、おいしそう！"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "Nhận xét dựa trên những gì mắt thấy thì bỏ い rồi thêm 「そう」: 「おいしそう」. A 「おいしいそう」 lại là 'nghe nói là ngon' (truyền đạt thông tin). B 「らしい」 cũng là suy đoán từ thông tin nghe được, không hợp khi bánh ở ngay trước mắt.",
+      "hint_vi": "Nhìn thấy: bỏ い + そう."
+    },
+    {
+      "lesson_id": "lesson-ja-n4-u4-1",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn muốn nói: 'Để nghe hiểu được tiếng Nhật, mỗi ngày tôi đều xem anime.'",
+      "prompt_native": null,
+      "options": [
+        "{日本語|にほんご}が{聞|き}き{取|と}れるように、{毎日|まいにち}アニメを{見|み}ています。",
+        "{日本語|にほんご}が{聞|き}き{取|と}れるために、{毎日|まいにち}アニメを{見|み}ています。",
+        "{日本語|にほんご}を{聞|き}き{取|と}れるのために、{毎日|まいにち}アニメを{見|み}ています。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "Mục đích là trạng thái hoặc khả năng (động từ thể khả năng như 聞き取れる) thì dùng 「〜ように」. B sai vì 「ために」 đi với động từ ý chí (như 合格するために). C vừa sai trợ từ 「を」, vừa thừa 「の」 trước ために.",
+      "hint_vi": "Thể khả năng + ように."
+    },
+    {
+      "lesson_id": "lesson-ja-n4-u4-3",
+      "challenge_tag": "Đúng ngữ khí",
+      "prompt": "Bạn cần nhờ trưởng phòng xem qua tài liệu trước buổi họp.",
+      "prompt_native": null,
+      "options": [
+        "{部長|ぶちょう}、この{資料|しりょう}を{見|み}て。",
+        "{部長|ぶちょう}、この{資料|しりょう}を{見|み}てくれませんか。",
+        "{部長|ぶちょう}、この{資料|しりょう}を{見|み}ていただけませんか。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "Nhờ cấp trên thì dùng 「〜ていただけませんか」 là phù hợp nhất. A là kiểu nhờ trống không, chỉ dùng với bạn thân. B lịch sự nhưng 「くれませんか」 vẫn thân mật hơn, không đủ trang trọng với trưởng phòng.",
+      "hint_vi": "Nhờ cấp trên: 〜ていただけませんか."
+    },
+    {
+      "lesson_id": "lesson-ja-n3-u1-1",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Bác sĩ hỏi về thói quen ăn uống. Bạn muốn nói: 'Hằng ngày tôi cố gắng không ăn đồ ngọt.'",
+      "prompt_native": null,
+      "options": [
+        "{毎日|まいにち}、{甘|あま}いものを{食|た}べないようにしています。",
+        "{毎日|まいにち}、{甘|あま}いものを{食|た}べないことになっています。",
+        "{毎日|まいにち}、{甘|あま}いものを{食|た}べないようになりました。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "「〜ようにしている」 diễn tả việc mình chủ động cố gắng duy trì một thói quen. 「〜ことになっている」 là quy định do người khác hoặc tổ chức đặt ra, không phải nỗ lực của bạn. 「〜ようになりました」 là trạng thái tự thay đổi dần theo thời gian, mất ý 'cố gắng'.",
+      "hint_vi": "Cố gắng duy trì: 〜ようにしている."
+    },
+    {
+      "lesson_id": "lesson-ja-n3-u1-2",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn sang Nhật được hai tuần, đồng nghiệp hỏi đã quen cuộc sống chưa. Bạn muốn nói: 'Tôi mới sang Nhật nên chưa quen.'",
+      "prompt_native": null,
+      "options": [
+        "{日本|にほん}に{来|く}るばかりなので、まだ{慣|な}れていません。",
+        "{日本|にほん}に{来|き}たばかりなので、まだ{慣|な}れていません。",
+        "{日本|にほん}に{来|き}たところなので、まだ{慣|な}れていません。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "「た形 + ばかり」 nghĩa là mới làm việc gì đó không lâu theo cảm nhận của người nói, hai tuần vẫn dùng được. Dùng thể từ điển 「来るばかり」 là sai cấu trúc. 「来たところ」 chỉ việc vừa xảy ra ngay lúc nãy, không hợp với khoảng thời gian hai tuần.",
+      "hint_vi": "Mới làm (theo cảm nhận): た形 + ばかり."
+    },
+    {
+      "lesson_id": "lesson-ja-n3-u2-1",
+      "challenge_tag": "Đúng ngữ khí",
+      "prompt": "Trưởng phòng rủ cả nhóm đi nhậu tối nay nhưng bạn có việc riêng và muốn từ chối khéo.",
+      "prompt_native": "{今日|きょう}、みんなで{飲|の}みに{行|い}かない？",
+      "options": [
+        "{行|い}きたくないので、{行|い}きません。",
+        "{今日|きょう}は{無理|むり}。またね。",
+        "すみません、{今日|きょう}はちょっと{用事|ようじ}がありまして…。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "Người Nhật từ chối cấp trên bằng lời xin lỗi, nêu lý do mơ hồ (「ちょっと用事が」) và bỏ lửng câu để giữ hòa khí. Câu nói thẳng 'vì không muốn đi nên không đi' là cách dịch thẳng tiếng Việt, nghe rất thất lễ. 「無理。またね。」 chỉ dùng được với bạn thân.",
+      "hint_vi": "Từ chối khéo: xin lỗi + lý do mơ hồ + bỏ lửng."
+    },
+    {
+      "lesson_id": "lesson-ja-n3-u2-3",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Anh Tanaka giúp bạn làm báo cáo nên bạn kịp nộp đúng hạn. Bạn muốn cảm ơn anh ấy.",
+      "prompt_native": null,
+      "options": [
+        "{田中|たなか}さんが{手伝|てつだ}ってくれたせいで、{間|ま}に{合|あ}いました。",
+        "{田中|たなか}さんが{手伝|てつだ}ってくれたおかげで、{間|ま}に{合|あ}いました。",
+        "{田中|たなか}さんが{手伝|てつだ}ってあげたおかげで、{間|ま}に{合|あ}いました。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "「おかげで」 dùng khi nguyên nhân mang lại kết quả tốt, kèm lòng biết ơn. 「せいで」 là đổ lỗi cho nguyên nhân gây kết quả xấu, dùng ở đây nghe như trách anh Tanaka. 「手伝ってあげた」 sai hướng cho nhận: thành bạn giúp anh ấy chứ không phải anh ấy giúp bạn.",
+      "hint_vi": "Kết quả tốt: おかげで; kết quả xấu: せいで."
+    },
+    {
+      "lesson_id": "lesson-ja-n3-u3-1",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn đến công ty ướt sũng và giải thích: 'Tôi bị mắc mưa trên đường đi.'",
+      "prompt_native": null,
+      "options": [
+        "{来|く}る{途中|とちゅう}で{雨|あめ}に{降|ふ}られて、びしょぬれになりました。",
+        "{来|く}る{途中|とちゅう}で{雨|あめ}が{私|わたし}を{降|ふ}って、びしょぬれになりました。",
+        "{来|く}る{途中|とちゅう}で{雨|あめ}に{降|ふ}らせて、びしょぬれになりました。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "「雨に降られる」 là bị động gián tiếp, diễn tả mình chịu ảnh hưởng xấu từ một sự việc. Câu 「雨が私を降って」 dịch từng chữ kiểu 'mưa đổ vào tôi', sai vì 降る không có tân ngữ. 「降らせて」 là thể sai khiến, thành 'bắt mưa rơi'.",
+      "hint_vi": "Bị ảnh hưởng xấu: bị động gián tiếp 〜に〜られる."
+    },
+    {
+      "lesson_id": "lesson-ja-n3-u4-1",
+      "challenge_tag": "Phản xạ tình huống",
+      "prompt": "Bạn bè đồn rằng Minh trượt kỳ thi, nhưng bạn biết Minh đã học rất chăm và tin chắc là không thể.",
+      "prompt_native": "ミンさん、{試験|しけん}に{落|お}ちたらしいよ。",
+      "options": [
+        "あんなに{勉強|べんきょう}したんだから、{落|お}ちるはずだよ。",
+        "あんなに{勉強|べんきょう}したんだから、{落|お}ちるわけだよ。",
+        "あんなに{勉強|べんきょう}したんだから、{落|お}ちるわけがないよ。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "「わけがない」 phủ định mạnh, tin chắc điều đó không thể xảy ra. 「落ちるはずだ」 lại khẳng định 'chắc chắn sẽ trượt', ngược hẳn ý bạn. 「落ちるわけだ」 là 'thảo nào trượt', dùng khi đã hiểu ra lý do, cũng sai ý.",
+      "hint_vi": "Không đời nào: わけがない."
+    },
+    {
+      "lesson_id": "lesson-ja-n3-u4-2",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Đồng nghiệp hỏi sao trông bạn mệt. Bạn muốn nói: 'Dạo này tôi hơi bị cảm.'",
+      "prompt_native": null,
+      "options": [
+        "{最近|さいきん}、ちょっと{風邪|かぜ}がちです。",
+        "{最近|さいきん}、ちょっと{風邪|かぜ}{気味|ぎみ}です。",
+        "{最近|さいきん}、ちょっと{風邪|かぜ}っぽいがちです。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "「気味」 chỉ trạng thái hơi có dấu hiệu ở thời điểm hiện tại, đúng với 'hơi bị cảm'. 「がち」 nói về khuynh hướng hay lặp lại (như 「風邪をひきがち」, dễ bị cảm), và 「風邪がちです」 không tự nhiên cho tình trạng lúc này. 「っぽいがち」 ghép sai hai mẫu.",
+      "hint_vi": "Đang hơi có dấu hiệu: 〜気味."
+    },
+    {
+      "lesson_id": "lesson-ja-n2-u1-1",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn viết báo cáo gửi công ty: 'Mặc dù đã quảng cáo nhiều nhưng doanh số không tăng.'",
+      "prompt_native": null,
+      "options": [
+        "{多|おお}くの{宣伝|せんでん}を{行|おこな}ったにもかかわらず、{売上|うりあげ}を{伸|の}ばしてください。",
+        "{多|おお}くの{宣伝|せんでん}を{行|おこな}ったにかかわらず、{売上|うりあげ}は{伸|の}びなかった。",
+        "{多|おお}くの{宣伝|せんでん}を{行|おこな}ったにもかかわらず、{売上|うりあげ}は{伸|の}びなかった。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "「にもかかわらず」 là 'mặc dù' trang trọng, vế sau là một sự thật trái với mong đợi. Phương án có 「伸ばしてください」 sai vì sau mẫu này không đặt yêu cầu hay mệnh lệnh. 「にかかわらず」 thiếu も nên thành 'bất kể', đổi hẳn nghĩa.",
+      "hint_vi": "Mặc dù (văn viết): にもかかわらず; thiếu も là 'bất kể'."
+    },
+    {
+      "lesson_id": "lesson-ja-n2-u2-1",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Bạn kể với thầy giáo một quyết định tích cực: 'Sau khi trăn trở rất lâu, cuối cùng em đã quyết định đi du học.'",
+      "prompt_native": null,
+      "options": [
+        "{悩|なや}んだ{末|すえ}に、{留学|りゅうがく}することに{決|き}めました。",
+        "{悩|なや}んだ{挙句|あげく}、{留学|りゅうがく}することに{決|き}めました。",
+        "{悩|なや}む{末|すえ}に、{留学|りゅうがく}することに{決|き}めました。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "「た形 + 末に」 diễn tả kết quả đạt được sau quá trình dài, có thể là kết quả tích cực. 「挙句」 thường dẫn đến kết quả tiêu cực hoặc đáng tiếc, nên không hợp khi bạn muốn kể một quyết định tích cực. 「悩む末に」 sai vì 末に cần đi sau thể た.",
+      "hint_vi": "Kết quả tốt sau quá trình dài: た形 + 末に."
+    },
+    {
+      "lesson_id": "lesson-ja-n2-u2-3",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Người Nhật khen bạn nói tiếng Nhật giỏi. Bạn khiêm tốn: 'Giỏi gì đâu, đến chào hỏi tôi còn chưa nói cho ra hồn.'",
+      "prompt_native": "{日本語|にほんご}がお{上手|じょうず}ですね。",
+      "options": [
+        "とんでもないです。{上手|じょうず}ばかりか、あいさつもろくにできません。",
+        "とんでもないです。{上手|じょうず}どころか、あいさつもろくにできません。",
+        "とんでもないです。{上手|じょうず}のみならず、あいさつもろくにできません。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "「どころか」 phủ nhận vế trước và đưa ra thực tế ngược hẳn ('đừng nói là A, đến B còn không'). 「ばかりか」 và 「のみならず」 đều có nghĩa 'không chỉ A mà còn B', hai vế cùng chiều, nên ghép với câu sau thành mâu thuẫn.",
+      "hint_vi": "Phủ nhận và nói điều ngược lại: どころか."
+    },
+    {
+      "lesson_id": "lesson-ja-n2-u3-3",
+      "challenge_tag": "Đúng ngữ khí",
+      "prompt": "Bạn soạn lời cảm ơn khách hàng trong thông báo khai trương cửa hàng.",
+      "prompt_native": null,
+      "options": [
+        "{開店|かいてん}のときに、みんなにありがとうね。",
+        "{開店|かいてん}に{際|さい}して、みんなにお{礼|れい}を{言|い}うよ。",
+        "{開店|かいてん}に{際|さい}しまして、{皆様|みなさま}に{心|こころ}よりお{礼|れい}{申|もう}し{上|あ}げます。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "「に際しまして」 kết hợp với khiêm nhường ngữ 「お礼申し上げます」 là văn phong thông báo trang trọng đúng chuẩn. Câu 「ありがとうね」 là thân mật, không dùng được với khách. Câu còn lại có 「に際して」 trang trọng nhưng lại kết bằng 「言うよ」 suồng sã, lệch văn phong.",
+      "hint_vi": "Thông báo trang trọng: に際しまして + khiêm nhường ngữ."
+    },
+    {
+      "lesson_id": "lesson-ja-n2-u4-1",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Bạn bình luận về giá cả với nhấn mạnh rằng nó cứ tăng mãi, không có dấu hiệu dừng lại.",
+      "prompt_native": null,
+      "options": [
+        "{最近|さいきん}、{物価|ぶっか}は{上|あ}がる{一方|いっぽう}だ。",
+        "{最近|さいきん}、{物価|ぶっか}は{上|あ}がりつつある{一方|いっぽう}だ。",
+        "{最近|さいきん}、{物価|ぶっか}は{上|あ}がった{一方|いっぽう}だ。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "「動詞辞書形 + 一方だ」 nhấn mạnh xu hướng cứ tiếp diễn một chiều, thường mang sắc thái lo ngại. Câu ghép 「つつある一方だ」 chồng hai mẫu chỉ sự thay đổi, sai cấu trúc. 「上がった一方だ」 sai vì 一方だ phải đi với thể từ điển.",
+      "hint_vi": "Cứ ngày càng (một chiều): 辞書形 + 一方だ."
+    },
+    {
+      "lesson_id": "lesson-ja-n2-u4-3",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn viết tin tuyển dụng: 'Không phân biệt tuổi tác, giới tính, ai cũng có thể ứng tuyển.'",
+      "prompt_native": null,
+      "options": [
+        "{年齢|ねんれい}・{性別|せいべつ}に{問|と}わず、どなたでも{応募|おうぼ}できます。",
+        "{年齢|ねんれい}・{性別|せいべつ}を{問|と}わなくて、どなたでも{応募|おうぼ}できます。",
+        "{年齢|ねんれい}・{性別|せいべつ}を{問|と}わず、どなたでも{応募|おうぼ}できます。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "Mẫu cố định là 「〜を問わず」 (không phân biệt). Dùng 「に問わず」 là sai trợ từ, có thể do nhầm với 「にかかわらず」. 「問わなくて」 không phải dạng dùng trong văn bản tuyển dụng và nghe vụng về.",
+      "hint_vi": "Không phân biệt: Nを問わず."
+    },
+    {
+      "lesson_id": "lesson-ja-n2-u5-1",
+      "challenge_tag": "Phản xạ tình huống",
+      "prompt": "Trưởng phòng hỏi vì sao chuyến công tác bị hủy. Bạn giải thích là do bão nên bắt buộc phải hủy.",
+      "prompt_native": "どうして{出張|しゅっちょう}を{中止|ちゅうし}したの？",
+      "options": [
+        "{台風|たいふう}のため、{中止|ちゅうし}しざるを{得|え}ませんでした。",
+        "{台風|たいふう}のため、{中止|ちゅうし}せざるを{得|え}ませんでした。",
+        "{台風|たいふう}のため、{中止|ちゅうし}したくてたまりませんでした。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "「ざるを得ない」 diễn tả việc buộc phải làm dù không muốn; riêng する chia thành 「せざるを得ない」. Dạng 「しざるを得ない」 là lỗi chia hay gặp. 「したくてたまらない」 là 'muốn hủy đến không chịu nổi', sai hoàn toàn sắc thái.",
+      "hint_vi": "する → せざるを得ない."
+    },
+    {
+      "lesson_id": "lesson-ja-n2-u5-2",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Bạn đọc bản tin: 'Quốc hội đang tranh luận gay gắt xoay quanh việc tăng thuế.'",
+      "prompt_native": null,
+      "options": [
+        "{増税|ぞうぜい}をめぐって、{国会|こっかい}で{激|はげ}しい{議論|ぎろん}が{続|つづ}いている。",
+        "{増税|ぞうぜい}をめぐって、{私|わたし}はレポートを{書|か}いた。",
+        "{増税|ぞうぜい}にめぐって、{国会|こっかい}で{激|はげ}しい{議論|ぎろん}が{続|つづ}いている。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "「をめぐって」 dùng khi nhiều bên tranh luận, đối lập xoay quanh một vấn đề, hợp với văn báo chí. Chuyện một người viết báo cáo thì dùng 「について」, không có yếu tố tranh cãi nên 「をめぐって」 không hợp. 「にめぐって」 sai trợ từ.",
+      "hint_vi": "Tranh cãi xoay quanh: Nをめぐって."
+    },
+    {
+      "lesson_id": "lesson-ja-n2-u5-3",
+      "challenge_tag": "Đúng ngữ khí",
+      "prompt": "Bạn phát biểu trong lễ tổng kết dự án, khẳng định thành công là nhờ sự hỗ trợ của mọi người.",
+      "prompt_native": null,
+      "options": [
+        "この{成功|せいこう}は、みんなが{助|たす}けてくれたからだよね。",
+        "この{成功|せいこう}は、{皆様|みなさま}のご{支援|しえん}の{賜物|たまもの}にほかなりません。",
+        "この{成功|せいこう}は、{皆様|みなさま}のご{支援|しえん}にほかならないかもしれません。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "「にほかならない」 khẳng định chắc chắn 'chính là, không gì khác', rất hợp với bài phát biểu trang trọng. Câu kết bằng 「からだよね」 thân mật, không hợp lễ tổng kết. Câu thêm 「かもしれません」 vừa khẳng định tuyệt đối vừa phỏng đoán nên mâu thuẫn.",
+      "hint_vi": "Khẳng định tuyệt đối, trang trọng: にほかならない."
+    },
+    {
+      "lesson_id": "lesson-zh-1",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn gặp bạn học mới và muốn hỏi tên.",
+      "prompt_native": null,
+      "options": [
+        "你叫什么名字吗？",
+        "你是什么名字？",
+        "你叫什么名字？"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "Câu hỏi đã có từ để hỏi 「什么」 thì không thêm 「吗」 nữa. 「你是什么名字」 dịch từng chữ 'bạn là tên gì', sai vì hỏi tên dùng động từ 「叫」 (jiào).",
+      "hint_vi": "Có 什么 thì bỏ 吗."
+    },
+    {
+      "lesson_id": "lesson-zh-1-3",
+      "challenge_tag": "Đúng ngữ khí",
+      "prompt": "Sáng nay bạn gặp thầy giáo ở cổng trường và muốn chào lễ phép.",
+      "prompt_native": null,
+      "options": [
+        "老师，您好！",
+        "老师，你好吗？",
+        "喂，老师！"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "Chào người lớn hoặc thầy cô dùng 「您」 cho lễ phép. 「你好吗？」 là câu hỏi thăm sức khỏe khi lâu không gặp, không phải câu chào hằng ngày (lỗi do dịch 'thầy khỏe không ạ'). 「喂」 dùng khi nghe điện thoại hoặc gọi người một cách sỗ sàng.",
+      "hint_vi": "Chào lễ phép: 您好."
+    },
+    {
+      "lesson_id": "lesson-zh-2",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Bạn muốn nói: 'Tôi có hai quyển sách.'",
+      "prompt_native": null,
+      "options": [
+        "我有二本书。",
+        "我有两个书。",
+        "我有两本书。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "Trước lượng từ dùng 「两」 (liǎng) chứ không dùng 「二」 (èr), và sách đi với lượng từ 「本」. 「二本书」 sai vì 二 không đứng trước lượng từ. 「两个书」 sai lượng từ.",
+      "hint_vi": "Trước lượng từ dùng 两; sách dùng 本."
+    },
+    {
+      "lesson_id": "lesson-zh-2-1",
+      "challenge_tag": "Sửa lỗi",
+      "prompt": "Bạn muốn nói: 'Tôi học tiếng Trung lúc 8 giờ tối.'",
+      "prompt_native": null,
+      "options": [
+        "我学习汉语晚上八点。",
+        "我晚上八点学习汉语。",
+        "我学习汉语在晚上八点。"
+      ],
+      "correct_index": 1,
+      "explanation_vi": "Trong tiếng Trung, trạng ngữ thời gian đứng trước động từ (thường sau chủ ngữ). Hai phương án còn lại đặt thời gian cuối câu theo thói quen tiếng Việt, và thêm 「在」 trước thời gian cũng không đúng.",
+      "hint_vi": "Thời gian đứng trước động từ."
+    },
+    {
+      "lesson_id": "lesson-zh-2-2",
+      "challenge_tag": "Phản xạ tình huống",
+      "prompt": "Bạn mới quen hỏi bạn đã từng đến Bắc Kinh chưa. Năm ngoái bạn có đi một lần.",
+      "prompt_native": "你去过北京吗？",
+      "options": [
+        "去过，我去年去过一次。",
+        "去了，我去年去了过一次。",
+        "是，我去年去北京过。"
+      ],
+      "correct_index": 0,
+      "explanation_vi": "Nói về trải nghiệm đã từng thì dùng 「过」 ngay sau động từ, và trả lời ngắn bằng chính động từ 「去过」. 「去了过」 chồng 了 và 过 sai. 「去北京过」 đặt 过 sau tân ngữ là sai vị trí, còn mở đầu bằng 「是」 cũng không tự nhiên.",
+      "hint_vi": "Đã từng: động từ + 过 + (tân ngữ)."
+    },
+    {
+      "lesson_id": "lesson-zh-3-1",
+      "challenge_tag": "Phân biệt sắc thái",
+      "prompt": "Bạn muốn nói: 'Hôm nay nóng hơn hôm qua nhiều.'",
+      "prompt_native": null,
+      "options": [
+        "今天比昨天很热。",
+        "今天热比昨天多。",
+        "今天比昨天热多了。"
+      ],
+      "correct_index": 2,
+      "explanation_vi": "Câu so sánh với 「比」 không dùng 「很」 trước tính từ; muốn nói 'hơn nhiều' thì thêm 「多了」 hoặc 「得多」 sau tính từ. 「比昨天很热」 là lỗi rất hay gặp do dịch 'rất nóng'. 「热比昨天多」 sai trật tự.",
+      "hint_vi": "A 比 B + tính từ + 多了, không dùng 很."
+    }
+  ]
+}

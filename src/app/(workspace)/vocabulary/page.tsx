@@ -14,9 +14,11 @@ export default async function VocabularyPage() {
   if (!session) redirect("/login");
 
   const lang = session.profile.active_language_code;
-  const initialItems = await repo.getVocabularyList(userId, {
+  const initialData = await repo.getVocabularyPage(userId, {
     languageCode: lang,
+    page: 1,
+    limit: 24,
   });
 
-  return <VocabularyView initialItems={initialItems} initialLanguage={lang} />;
+  return <VocabularyView initialData={initialData} initialLanguage={lang} />;
 }

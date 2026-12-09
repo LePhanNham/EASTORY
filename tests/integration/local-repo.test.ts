@@ -77,5 +77,30 @@ describe("LocalDevRepository Integration", () => {
     const reviewed = await repo.reviewFlashcard(user.id, targetCard.id, 3);
     expect(reviewed?.card.reps).toBe(1);
     expect(reviewed?.log.rating).toBe(3);
+
+    // Full Kana -> N5 -> N4 -> N3 -> N2 journey + direct unlock of N2
+    const jaCourses = await repo.getJourneyTree(user.id, "ja");
+    expect(jaCourses.length).toBeGreaterThanOrEqual(5);
+    expect(jaCourses.some((c) => c.id === "course-ja-4")).toBe(true);
+
+    const unlockedN2LessonId = await repo.unlockCourse(user.id, "course-ja-4");
+    expect(unlockedN2LessonId).toBeTruthy();
+
+    const n2VocabPage = await repo.getVocabularyPage(user.id, {
+      languageCode: "ja",
+      levelTag: "JLPT-N2-ref",
+      page: 1,
+      limit: 20,
+    });
+    expect(n2VocabPage.total).toBeGreaterThan(1000);
+
+    const n2Grammar = await repo.getGrammarAndKanji({
+      languageCode: "ja",
+      levelTag: "JLPT-N2-ref",
+      page: 1,
+      limit: 20,
+    });
+    expect(n2Grammar.grammarTotal).toBeGreaterThan(100);
+    expect(n2Grammar.kanjiTotal).toBeGreaterThan(300);
   });
 });

@@ -1,0 +1,838 @@
+{
+  "hsk_core_vi": [
+    {
+      "simplified": "我",
+      "traditional": "我",
+      "pinyin": "wǒ",
+      "tone_numbers": "wo3",
+      "han_viet": "ngã",
+      "meaning_vi": "tôi",
+      "pos": "pron",
+      "level_tag": "HSK1-ref",
+      "example_zh": "我是越南人。",
+      "example_pinyin": "Wǒ shì Yuènán rén.",
+      "example_vi": "Tôi là người Việt Nam."
+    },
+    {
+      "simplified": "你",
+      "traditional": "你",
+      "pinyin": "nǐ",
+      "tone_numbers": "ni3",
+      "han_viet": "nễ",
+      "meaning_vi": "bạn, anh, chị",
+      "pos": "pron",
+      "level_tag": "HSK1-ref",
+      "example_zh": "你叫什么名字？",
+      "example_pinyin": "Nǐ jiào shénme míngzi?",
+      "example_vi": "Bạn tên là gì?"
+    },
+    {
+      "simplified": "他",
+      "traditional": "他",
+      "pinyin": "tā",
+      "tone_numbers": "ta1",
+      "han_viet": "tha",
+      "meaning_vi": "anh ấy, ông ấy",
+      "pos": "pron",
+      "level_tag": "HSK1-ref",
+      "example_zh": "他是我的老师。",
+      "example_pinyin": "Tā shì wǒ de lǎoshī.",
+      "example_vi": "Anh ấy là thầy giáo của tôi."
+    },
+    {
+      "simplified": "是",
+      "traditional": "是",
+      "pinyin": "shì",
+      "tone_numbers": "shi4",
+      "han_viet": "thị",
+      "meaning_vi": "là",
+      "pos": "verb",
+      "level_tag": "HSK1-ref",
+      "example_zh": "这是我的手机。",
+      "example_pinyin": "Zhè shì wǒ de shǒujī.",
+      "example_vi": "Đây là điện thoại của tôi."
+    },
+    {
+      "simplified": "有",
+      "traditional": "有",
+      "pinyin": "yǒu",
+      "tone_numbers": "you3",
+      "han_viet": "hữu",
+      "meaning_vi": "có",
+      "pos": "verb",
+      "level_tag": "HSK1-ref",
+      "example_zh": "我有一个中国朋友。",
+      "example_pinyin": "Wǒ yǒu yí ge Zhōngguó péngyou.",
+      "example_vi": "Tôi có một người bạn Trung Quốc."
+    },
+    {
+      "simplified": "去",
+      "traditional": "去",
+      "pinyin": "qù",
+      "tone_numbers": "qu4",
+      "han_viet": "khứ",
+      "meaning_vi": "đi",
+      "pos": "verb",
+      "level_tag": "HSK1-ref",
+      "example_zh": "明天我去上海。",
+      "example_pinyin": "Míngtiān wǒ qù Shànghǎi.",
+      "example_vi": "Ngày mai tôi đi Thượng Hải."
+    },
+    {
+      "simplified": "来",
+      "traditional": "來",
+      "pinyin": "lái",
+      "tone_numbers": "lai2",
+      "han_viet": "lai",
+      "meaning_vi": "đến, tới",
+      "pos": "verb",
+      "level_tag": "HSK1-ref",
+      "example_zh": "你什么时候来？",
+      "example_pinyin": "Nǐ shénme shíhou lái?",
+      "example_vi": "Khi nào bạn đến?"
+    },
+    {
+      "simplified": "吃",
+      "traditional": "吃",
+      "pinyin": "chī",
+      "tone_numbers": "chi1",
+      "han_viet": "ngật",
+      "meaning_vi": "ăn",
+      "pos": "verb",
+      "level_tag": "HSK1-ref",
+      "example_zh": "我们去吃饭吧。",
+      "example_pinyin": "Wǒmen qù chī fàn ba.",
+      "example_vi": "Chúng ta đi ăn cơm nhé."
+    },
+    {
+      "simplified": "喝",
+      "traditional": "喝",
+      "pinyin": "hē",
+      "tone_numbers": "he1",
+      "han_viet": "hát",
+      "meaning_vi": "uống",
+      "pos": "verb",
+      "level_tag": "HSK1-ref",
+      "example_zh": "你想喝茶吗？",
+      "example_pinyin": "Nǐ xiǎng hē chá ma?",
+      "example_vi": "Bạn muốn uống trà không?"
+    },
+    {
+      "simplified": "看",
+      "traditional": "看",
+      "pinyin": "kàn",
+      "tone_numbers": "kan4",
+      "han_viet": "khán",
+      "meaning_vi": "xem, nhìn",
+      "pos": "verb",
+      "level_tag": "HSK1-ref",
+      "example_zh": "我喜欢看电影。",
+      "example_pinyin": "Wǒ xǐhuan kàn diànyǐng.",
+      "example_vi": "Tôi thích xem phim."
+    },
+    {
+      "simplified": "说",
+      "traditional": "說",
+      "pinyin": "shuō",
+      "tone_numbers": "shuo1",
+      "han_viet": "thuyết",
+      "meaning_vi": "nói",
+      "pos": "verb",
+      "level_tag": "HSK1-ref",
+      "example_zh": "请你说慢一点儿。",
+      "example_pinyin": "Qǐng nǐ shuō màn yìdiǎnr.",
+      "example_vi": "Bạn nói chậm một chút nhé."
+    },
+    {
+      "simplified": "买",
+      "traditional": "買",
+      "pinyin": "mǎi",
+      "tone_numbers": "mai3",
+      "han_viet": "mãi",
+      "meaning_vi": "mua",
+      "pos": "verb",
+      "level_tag": "HSK1-ref",
+      "example_zh": "我想买一张票。",
+      "example_pinyin": "Wǒ xiǎng mǎi yì zhāng piào.",
+      "example_vi": "Tôi muốn mua một vé."
+    },
+    {
+      "simplified": "钱",
+      "traditional": "錢",
+      "pinyin": "qián",
+      "tone_numbers": "qian2",
+      "han_viet": "tiền",
+      "meaning_vi": "tiền",
+      "pos": "noun",
+      "level_tag": "HSK1-ref",
+      "example_zh": "这个多少钱？",
+      "example_pinyin": "Zhège duōshao qián?",
+      "example_vi": "Cái này bao nhiêu tiền?"
+    },
+    {
+      "simplified": "多少",
+      "traditional": "多少",
+      "pinyin": "duōshao",
+      "tone_numbers": "duo1 shao5",
+      "han_viet": "đa thiểu",
+      "meaning_vi": "bao nhiêu",
+      "pos": "pron",
+      "level_tag": "HSK1-ref",
+      "example_zh": "你们班有多少学生？",
+      "example_pinyin": "Nǐmen bān yǒu duōshao xuésheng?",
+      "example_vi": "Lớp các bạn có bao nhiêu học sinh?"
+    },
+    {
+      "simplified": "朋友",
+      "traditional": "朋友",
+      "pinyin": "péngyou",
+      "tone_numbers": "peng2 you5",
+      "han_viet": "bằng hữu",
+      "meaning_vi": "bạn bè",
+      "pos": "noun",
+      "level_tag": "HSK1-ref",
+      "example_zh": "他是我的好朋友。",
+      "example_pinyin": "Tā shì wǒ de hǎo péngyou.",
+      "example_vi": "Anh ấy là bạn thân của tôi."
+    },
+    {
+      "simplified": "学生",
+      "traditional": "學生",
+      "pinyin": "xuésheng",
+      "tone_numbers": "xue2 sheng5",
+      "han_viet": "học sinh",
+      "meaning_vi": "học sinh, sinh viên",
+      "pos": "noun",
+      "level_tag": "HSK1-ref",
+      "example_zh": "我是大学生。",
+      "example_pinyin": "Wǒ shì dàxuéshēng.",
+      "example_vi": "Tôi là sinh viên đại học."
+    },
+    {
+      "simplified": "老师",
+      "traditional": "老師",
+      "pinyin": "lǎoshī",
+      "tone_numbers": "lao3 shi1",
+      "han_viet": "lão sư",
+      "meaning_vi": "giáo viên",
+      "pos": "noun",
+      "level_tag": "HSK1-ref",
+      "example_zh": "老师，我有一个问题。",
+      "example_pinyin": "Lǎoshī, wǒ yǒu yí ge wèntí.",
+      "example_vi": "Thưa thầy/cô, em có một câu hỏi."
+    },
+    {
+      "simplified": "今天",
+      "traditional": "今天",
+      "pinyin": "jīntiān",
+      "tone_numbers": "jin1 tian1",
+      "han_viet": "kim thiên",
+      "meaning_vi": "hôm nay",
+      "pos": "noun",
+      "level_tag": "HSK1-ref",
+      "example_zh": "今天天气很好。",
+      "example_pinyin": "Jīntiān tiānqì hěn hǎo.",
+      "example_vi": "Hôm nay thời tiết rất đẹp."
+    },
+    {
+      "simplified": "喜欢",
+      "traditional": "喜歡",
+      "pinyin": "xǐhuan",
+      "tone_numbers": "xi3 huan5",
+      "han_viet": "hỉ hoan",
+      "meaning_vi": "thích",
+      "pos": "verb",
+      "level_tag": "HSK1-ref",
+      "example_zh": "我喜欢中国菜。",
+      "example_pinyin": "Wǒ xǐhuan Zhōngguó cài.",
+      "example_vi": "Tôi thích món ăn Trung Quốc."
+    },
+    {
+      "simplified": "中国",
+      "traditional": "中國",
+      "pinyin": "Zhōngguó",
+      "tone_numbers": "zhong1 guo2",
+      "han_viet": "Trung Quốc",
+      "meaning_vi": "Trung Quốc",
+      "pos": "noun",
+      "level_tag": "HSK1-ref",
+      "example_zh": "我想去中国学习。",
+      "example_pinyin": "Wǒ xiǎng qù Zhōngguó xuéxí.",
+      "example_vi": "Tôi muốn sang Trung Quốc học."
+    },
+    {
+      "simplified": "工作",
+      "traditional": "工作",
+      "pinyin": "gōngzuò",
+      "tone_numbers": "gong1 zuo4",
+      "han_viet": "công tác",
+      "meaning_vi": "làm việc; công việc",
+      "pos": "verb/noun",
+      "level_tag": "HSK2-ref",
+      "example_zh": "你在哪儿工作？",
+      "example_pinyin": "Nǐ zài nǎr gōngzuò?",
+      "example_vi": "Bạn làm việc ở đâu?"
+    },
+    {
+      "simplified": "时间",
+      "traditional": "時間",
+      "pinyin": "shíjiān",
+      "tone_numbers": "shi2 jian1",
+      "han_viet": "thời gian",
+      "meaning_vi": "thời gian",
+      "pos": "noun",
+      "level_tag": "HSK2-ref",
+      "example_zh": "你明天有时间吗？",
+      "example_pinyin": "Nǐ míngtiān yǒu shíjiān ma?",
+      "example_vi": "Ngày mai bạn có thời gian không?"
+    },
+    {
+      "simplified": "知道",
+      "traditional": "知道",
+      "pinyin": "zhīdào",
+      "tone_numbers": "zhi1 dao4",
+      "han_viet": "tri đạo",
+      "meaning_vi": "biết",
+      "pos": "verb",
+      "level_tag": "HSK2-ref",
+      "example_zh": "我不知道他的电话。",
+      "example_pinyin": "Wǒ bù zhīdào tā de diànhuà.",
+      "example_vi": "Tôi không biết số điện thoại của anh ấy."
+    },
+    {
+      "simplified": "觉得",
+      "traditional": "覺得",
+      "pinyin": "juéde",
+      "tone_numbers": "jue2 de5",
+      "han_viet": "giác đắc",
+      "meaning_vi": "cảm thấy, thấy rằng",
+      "pos": "verb",
+      "level_tag": "HSK2-ref",
+      "example_zh": "我觉得这个很便宜。",
+      "example_pinyin": "Wǒ juéde zhège hěn piányi.",
+      "example_vi": "Tôi thấy cái này rất rẻ."
+    },
+    {
+      "simplified": "准备",
+      "traditional": "準備",
+      "pinyin": "zhǔnbèi",
+      "tone_numbers": "zhun3 bei4",
+      "han_viet": "chuẩn bị",
+      "meaning_vi": "chuẩn bị",
+      "pos": "verb",
+      "level_tag": "HSK2-ref",
+      "example_zh": "你准备好了吗？",
+      "example_pinyin": "Nǐ zhǔnbèi hǎo le ma?",
+      "example_vi": "Bạn chuẩn bị xong chưa?"
+    },
+    {
+      "simplified": "便宜",
+      "traditional": "便宜",
+      "pinyin": "piányi",
+      "tone_numbers": "pian2 yi5",
+      "han_viet": "tiện nghi",
+      "meaning_vi": "rẻ",
+      "pos": "adj",
+      "level_tag": "HSK2-ref",
+      "example_zh": "坐地铁很便宜。",
+      "example_pinyin": "Zuò dìtiě hěn piányi.",
+      "example_vi": "Đi tàu điện ngầm rất rẻ."
+    },
+    {
+      "simplified": "旁边",
+      "traditional": "旁邊",
+      "pinyin": "pángbiān",
+      "tone_numbers": "pang2 bian1",
+      "han_viet": "bàng biên",
+      "meaning_vi": "bên cạnh",
+      "pos": "noun",
+      "level_tag": "HSK2-ref",
+      "example_zh": "银行在超市旁边。",
+      "example_pinyin": "Yínháng zài chāoshì pángbiān.",
+      "example_vi": "Ngân hàng ở bên cạnh siêu thị."
+    },
+    {
+      "simplified": "右边",
+      "traditional": "右邊",
+      "pinyin": "yòubian",
+      "tone_numbers": "you4 bian5",
+      "han_viet": "hữu biên",
+      "meaning_vi": "bên phải",
+      "pos": "noun",
+      "level_tag": "HSK2-ref",
+      "example_zh": "出口在你的右边。",
+      "example_pinyin": "Chūkǒu zài nǐ de yòubian.",
+      "example_vi": "Lối ra ở bên phải bạn."
+    },
+    {
+      "simplified": "机场",
+      "traditional": "機場",
+      "pinyin": "jīchǎng",
+      "tone_numbers": "ji1 chang3",
+      "han_viet": "cơ trường",
+      "meaning_vi": "sân bay",
+      "pos": "noun",
+      "level_tag": "HSK2-ref",
+      "example_zh": "去机场要多长时间？",
+      "example_pinyin": "Qù jīchǎng yào duō cháng shíjiān?",
+      "example_vi": "Đi ra sân bay mất bao lâu?"
+    },
+    {
+      "simplified": "帮助",
+      "traditional": "幫助",
+      "pinyin": "bāngzhù",
+      "tone_numbers": "bang1 zhu4",
+      "han_viet": "bang trợ",
+      "meaning_vi": "giúp đỡ",
+      "pos": "verb",
+      "level_tag": "HSK2-ref",
+      "example_zh": "谢谢你的帮助。",
+      "example_pinyin": "Xièxie nǐ de bāngzhù.",
+      "example_vi": "Cảm ơn sự giúp đỡ của bạn."
+    },
+    {
+      "simplified": "地铁",
+      "traditional": "地鐵",
+      "pinyin": "dìtiě",
+      "tone_numbers": "di4 tie3",
+      "han_viet": "địa thiết",
+      "meaning_vi": "tàu điện ngầm",
+      "pos": "noun",
+      "level_tag": "HSK3-ref",
+      "example_zh": "我每天坐地铁上班。",
+      "example_pinyin": "Wǒ měi tiān zuò dìtiě shàngbān.",
+      "example_vi": "Hằng ngày tôi đi tàu điện ngầm đi làm."
+    },
+    {
+      "simplified": "站",
+      "traditional": "站",
+      "pinyin": "zhàn",
+      "tone_numbers": "zhan4",
+      "han_viet": "trạm",
+      "meaning_vi": "ga, bến, trạm",
+      "pos": "noun",
+      "level_tag": "HSK3-ref",
+      "example_zh": "下一站是人民广场。",
+      "example_pinyin": "Xià yí zhàn shì Rénmín Guǎngchǎng.",
+      "example_vi": "Ga tiếp theo là Quảng trường Nhân Dân."
+    },
+    {
+      "simplified": "换",
+      "traditional": "換",
+      "pinyin": "huàn",
+      "tone_numbers": "huan4",
+      "han_viet": "hoán",
+      "meaning_vi": "đổi, chuyển",
+      "pos": "verb",
+      "level_tag": "HSK3-ref",
+      "example_zh": "我们要在这儿换二号线。",
+      "example_pinyin": "Wǒmen yào zài zhèr huàn èr hào xiàn.",
+      "example_vi": "Chúng ta phải đổi sang tuyến số 2 ở đây."
+    },
+    {
+      "simplified": "附近",
+      "traditional": "附近",
+      "pinyin": "fùjìn",
+      "tone_numbers": "fu4 jin4",
+      "han_viet": "phụ cận",
+      "meaning_vi": "gần đây, lân cận",
+      "pos": "noun",
+      "level_tag": "HSK3-ref",
+      "example_zh": "附近有地铁站吗？",
+      "example_pinyin": "Fùjìn yǒu dìtiě zhàn ma?",
+      "example_vi": "Gần đây có ga tàu điện ngầm không?"
+    },
+    {
+      "simplified": "地图",
+      "traditional": "地圖",
+      "pinyin": "dìtú",
+      "tone_numbers": "di4 tu2",
+      "han_viet": "địa đồ",
+      "meaning_vi": "bản đồ",
+      "pos": "noun",
+      "level_tag": "HSK3-ref",
+      "example_zh": "我用手机看地图。",
+      "example_pinyin": "Wǒ yòng shǒujī kàn dìtú.",
+      "example_vi": "Tôi xem bản đồ bằng điện thoại."
+    },
+    {
+      "simplified": "方便",
+      "traditional": "方便",
+      "pinyin": "fāngbiàn",
+      "tone_numbers": "fang1 bian4",
+      "han_viet": "phương tiện",
+      "meaning_vi": "tiện lợi",
+      "pos": "adj",
+      "level_tag": "HSK3-ref",
+      "example_zh": "这里交通很方便。",
+      "example_pinyin": "Zhèlǐ jiāotōng hěn fāngbiàn.",
+      "example_vi": "Giao thông ở đây rất tiện."
+    },
+    {
+      "simplified": "经理",
+      "traditional": "經理",
+      "pinyin": "jīnglǐ",
+      "tone_numbers": "jing1 li3",
+      "han_viet": "kinh lý",
+      "meaning_vi": "giám đốc, quản lý",
+      "pos": "noun",
+      "level_tag": "HSK3-ref",
+      "example_zh": "经理明天要见你。",
+      "example_pinyin": "Jīnglǐ míngtiān yào jiàn nǐ.",
+      "example_vi": "Ngày mai quản lý muốn gặp bạn."
+    },
+    {
+      "simplified": "检查",
+      "traditional": "檢查",
+      "pinyin": "jiǎnchá",
+      "tone_numbers": "jian3 cha2",
+      "han_viet": "kiểm tra",
+      "meaning_vi": "kiểm tra",
+      "pos": "verb",
+      "level_tag": "HSK3-ref",
+      "example_zh": "进站要检查包。",
+      "example_pinyin": "Jìn zhàn yào jiǎnchá bāo.",
+      "example_vi": "Vào ga phải kiểm tra túi."
+    },
+    {
+      "simplified": "着急",
+      "traditional": "著急",
+      "pinyin": "zháojí",
+      "tone_numbers": "zhao2 ji2",
+      "han_viet": "trước cấp",
+      "meaning_vi": "lo lắng, sốt ruột, vội",
+      "pos": "adj",
+      "level_tag": "HSK3-ref",
+      "example_zh": "别着急，还有时间。",
+      "example_pinyin": "Bié zháojí, hái yǒu shíjiān.",
+      "example_vi": "Đừng vội, vẫn còn thời gian."
+    },
+    {
+      "simplified": "一直",
+      "traditional": "一直",
+      "pinyin": "yìzhí",
+      "tone_numbers": "yi4 zhi2",
+      "han_viet": "nhất trực",
+      "meaning_vi": "thẳng; luôn luôn",
+      "pos": "adv",
+      "level_tag": "HSK3-ref",
+      "example_zh": "一直往前走就到了。",
+      "example_pinyin": "Yìzhí wǎng qián zǒu jiù dào le.",
+      "example_vi": "Cứ đi thẳng về phía trước là tới."
+    }
+  ],
+  "story_chapters": [
+    {
+      "chapter_id": "ja_tokyo_baito_interview",
+      "language": "ja",
+      "level": "JLPT N4-N3",
+      "title_vi": "Phỏng vấn làm thêm ở quán cà phê tại Tokyo",
+      "setting_vi": "Bạn là du học sinh Việt Nam tên Nguyễn, đến phỏng vấn làm thêm (アルバイト) lúc 3 giờ chiều.",
+      "start_node": "n1",
+      "nodes": [
+        {
+          "node_id": "n1",
+          "speaker": "店長 (quản lý cửa hàng)",
+          "line": "いらっしゃいませ。アルバイトの面接の方ですか？",
+          "reading": "いらっしゃいませ。アルバイトの めんせつの かたですか？",
+          "translation_vi": "Xin chào quý khách. Bạn là người đến phỏng vấn làm thêm phải không?",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "はい、三時から面接のグエンと申します。よろしくお願いいたします。",
+              "reading": "はい、さんじから めんせつの グエンと もうします。よろしく おねがい いたします。",
+              "translation_vi": "Vâng, tôi là Nguyễn, có lịch phỏng vấn lúc 3 giờ. Rất mong được giúp đỡ.",
+              "next_node": "n2",
+              "score": 2,
+              "feedback_vi": "Rất tốt! Dùng khiêm nhường ngữ 申します và いたします tạo ấn tượng lịch sự ngay từ đầu."
+            },
+            {
+              "choice_id": "b",
+              "text": "うん、そうだよ。",
+              "reading": "うん、そうだよ。",
+              "translation_vi": "Ừ, đúng rồi.",
+              "next_node": "n2",
+              "score": 0,
+              "feedback_vi": "Quá thân mật. Trong phỏng vấn luôn dùng thể lịch sự です/ます, tránh うん và だよ."
+            },
+            {
+              "choice_id": "c",
+              "text": "はい、えっと…バイトしたいです。",
+              "reading": "はい、えっと…バイトしたいです。",
+              "translation_vi": "Vâng, ừm... tôi muốn làm thêm.",
+              "next_node": "n2",
+              "score": 1,
+              "feedback_vi": "Chấp nhận được nhưng nên nói tên và giờ hẹn. バイト là cách nói tắt, khi phỏng vấn nên dùng アルバイト."
+            }
+          ]
+        },
+        {
+          "node_id": "n2",
+          "speaker": "店長",
+          "line": "では、どうしてこの店で働きたいと思ったんですか？",
+          "reading": "では、どうして この みせで はたらきたいと おもったんですか？",
+          "translation_vi": "Vậy, vì sao bạn muốn làm việc ở cửa hàng này?",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "日本語を使って、接客の経験をしたいと思ったからです。",
+              "reading": "にほんごを つかって、せっきゃくの けいけんを したいと おもったからです。",
+              "translation_vi": "Vì tôi muốn dùng tiếng Nhật để có kinh nghiệm phục vụ khách.",
+              "next_node": "n3",
+              "score": 2,
+              "feedback_vi": "Câu trả lời lý tưởng: cho thấy động lực học hỏi và phù hợp với công việc tiếp khách."
+            },
+            {
+              "choice_id": "b",
+              "text": "時給が高いからです。",
+              "reading": "じきゅうが たかいからです。",
+              "translation_vi": "Vì lương theo giờ cao.",
+              "next_node": "n3",
+              "score": 0,
+              "feedback_vi": "Thật thà nhưng dễ gây ấn tượng xấu. Nên nhấn mạnh điều bạn muốn học hoặc đóng góp."
+            },
+            {
+              "choice_id": "c",
+              "text": "家から近くて、通いやすいからです。",
+              "reading": "いえから ちかくて、かよいやすいからです。",
+              "translation_vi": "Vì gần nhà, dễ đi lại.",
+              "next_node": "n3",
+              "score": 1,
+              "feedback_vi": "Lý do hợp lý (ít trễ giờ), nhưng nên thêm một lý do về công việc. Chú ý mẫu 〜やすい: dễ làm gì."
+            }
+          ]
+        },
+        {
+          "node_id": "n3",
+          "speaker": "店長",
+          "line": "週に何日ぐらい入れますか？留学生は週28時間までですよね。",
+          "reading": "しゅうに なんにちぐらい はいれますか？りゅうがくせいは しゅう にじゅうはちじかんまで ですよね。",
+          "translation_vi": "Một tuần bạn làm được khoảng mấy ngày? Du học sinh được làm tối đa 28 tiếng/tuần nhỉ.",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "週に4日、1日5時間ぐらい入れます。",
+              "reading": "しゅうに よっか、いちにち ごじかんぐらい はいれます。",
+              "translation_vi": "Tôi làm được 4 ngày/tuần, khoảng 5 tiếng/ngày.",
+              "next_node": "n4",
+              "score": 2,
+              "feedback_vi": "Hoàn hảo: 20 tiếng/tuần, trong giới hạn 28 tiếng. 入れる (はいれる) ở đây nghĩa là 'vào ca được'."
+            },
+            {
+              "choice_id": "b",
+              "text": "毎日8時間働けます！",
+              "reading": "まいにち はちじかん はたらけます！",
+              "translation_vi": "Tôi làm được 8 tiếng mỗi ngày!",
+              "next_node": "n4",
+              "score": 0,
+              "feedback_vi": "56 tiếng/tuần vượt giới hạn 28 tiếng của visa du học, có thể bị xử lý vi phạm. Hãy nắm rõ quy định."
+            },
+            {
+              "choice_id": "c",
+              "text": "授業がない土日なら、大丈夫です。",
+              "reading": "じゅぎょうが ない どにちなら、だいじょうぶです。",
+              "translation_vi": "Nếu là thứ Bảy, Chủ nhật không có tiết học thì tôi làm được.",
+              "next_node": "n4",
+              "score": 1,
+              "feedback_vi": "Ổn và rõ ràng. Nếu nói thêm số giờ cụ thể thì quản lý dễ xếp ca hơn."
+            }
+          ]
+        },
+        {
+          "node_id": "n4",
+          "speaker": "店長",
+          "line": "最後に、何か質問はありますか？",
+          "reading": "さいごに、なにか しつもんは ありますか？",
+          "translation_vi": "Cuối cùng, bạn có câu hỏi gì không?",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "研修はどのくらいの期間ありますか？",
+              "reading": "けんしゅうは どのくらいの きかん ありますか？",
+              "translation_vi": "Thời gian đào tạo khoảng bao lâu ạ?",
+              "next_node": "end",
+              "score": 2,
+              "feedback_vi": "Câu hỏi rất tốt, thể hiện bạn nghiêm túc với công việc."
+            },
+            {
+              "choice_id": "b",
+              "text": "特にありません。",
+              "reading": "とくに ありません。",
+              "translation_vi": "Tôi không có câu hỏi gì đặc biệt.",
+              "next_node": "end",
+              "score": 1,
+              "feedback_vi": "Không sai, nhưng hỏi một câu ngắn sẽ cho thấy bạn quan tâm hơn."
+            },
+            {
+              "choice_id": "c",
+              "text": "まかないはありますか？",
+              "reading": "まかないは ありますか？",
+              "translation_vi": "Có bữa ăn cho nhân viên không ạ?",
+              "next_node": "end",
+              "score": 1,
+              "feedback_vi": "Câu hỏi thực tế và hay gặp ở quán ăn. Nên hỏi sau một câu về công việc để không bị nghĩ là chỉ quan tâm quyền lợi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "zh_shanghai_metro_directions",
+      "language": "zh",
+      "level": "HSK2-3",
+      "title_vi": "Đi tàu điện ngầm và hỏi đường ở Thượng Hải",
+      "setting_vi": "Bạn đang ở ga Quảng trường Nhân Dân (人民广场) và muốn đến Bến Thượng Hải (外滩).",
+      "start_node": "n1",
+      "nodes": [
+        {
+          "node_id": "n1",
+          "speaker": "地铁工作人员 (nhân viên ga)",
+          "line": "你好，有什么可以帮你的吗？",
+          "reading": "Nǐ hǎo, yǒu shénme kěyǐ bāng nǐ de ma?",
+          "translation_vi": "Xin chào, tôi có thể giúp gì cho bạn?",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "你好，请问去外滩怎么走？坐几号线？",
+              "reading": "Nǐ hǎo, qǐngwèn qù Wàitān zěnme zǒu? Zuò jǐ hào xiàn?",
+              "translation_vi": "Xin chào, cho hỏi đến Bến Thượng Hải đi thế nào? Đi tuyến số mấy?",
+              "next_node": "n2",
+              "score": 2,
+              "feedback_vi": "Tuyệt vời! 请问 rất lịch sự, và hỏi luôn số tuyến giúp nhận câu trả lời cụ thể."
+            },
+            {
+              "choice_id": "b",
+              "text": "外滩！外滩！",
+              "reading": "Wàitān! Wàitān!",
+              "translation_vi": "Bến Thượng Hải! Bến Thượng Hải!",
+              "next_node": "n2",
+              "score": 0,
+              "feedback_vi": "Người nghe hiểu ý nhưng thiếu lịch sự. Hãy mở đầu bằng 请问 và dùng mẫu 去…怎么走？"
+            },
+            {
+              "choice_id": "c",
+              "text": "我想买一张地铁票，在哪儿买？",
+              "reading": "Wǒ xiǎng mǎi yì zhāng dìtiě piào, zài nǎr mǎi?",
+              "translation_vi": "Tôi muốn mua một vé tàu điện ngầm, mua ở đâu?",
+              "next_node": "n2",
+              "score": 1,
+              "feedback_vi": "Câu đúng ngữ pháp. Nhưng nên nói điểm đến trước để nhân viên chỉ đúng tuyến và giá vé."
+            }
+          ]
+        },
+        {
+          "node_id": "n2",
+          "speaker": "地铁工作人员",
+          "line": "你坐二号线到南京东路站，然后走十分钟就到了。",
+          "reading": "Nǐ zuò èr hào xiàn dào Nánjīng Dōng Lù zhàn, ránhòu zǒu shí fēnzhōng jiù dào le.",
+          "translation_vi": "Bạn đi tuyến số 2 đến ga Nam Kinh Đông, sau đó đi bộ 10 phút là tới.",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "要换车吗？",
+              "reading": "Yào huàn chē ma?",
+              "translation_vi": "Có phải đổi tàu không?",
+              "next_node": "n3",
+              "score": 2,
+              "feedback_vi": "Câu hỏi quan trọng khi đi tàu điện ngầm. 换车 = đổi tàu/đổi tuyến.",
+              "npc_reply": "不用换车，坐两站就到。"
+            },
+            {
+              "choice_id": "b",
+              "text": "南京东路站离外滩远不远？",
+              "reading": "Nánjīng Dōng Lù zhàn lí Wàitān yuǎn bu yuǎn?",
+              "translation_vi": "Ga Nam Kinh Đông có xa Bến Thượng Hải không?",
+              "next_node": "n3",
+              "score": 1,
+              "feedback_vi": "Đúng mẫu A离B远不远, nhưng nhân viên vừa nói 'đi 10 phút', hãy nghe kỹ trước khi hỏi lại.",
+              "npc_reply": "不远，走十分钟左右。"
+            },
+            {
+              "choice_id": "c",
+              "text": "我可以用手机付钱吗？",
+              "reading": "Wǒ kěyǐ yòng shǒujī fù qián ma?",
+              "translation_vi": "Tôi trả tiền bằng điện thoại được không?",
+              "next_node": "n3",
+              "score": 2,
+              "feedback_vi": "Rất thực tế! Ở Thượng Hải có thể quét mã vào ga bằng điện thoại.",
+              "npc_reply": "可以，用手机扫码进站，很方便。"
+            }
+          ]
+        },
+        {
+          "node_id": "n3",
+          "speaker": "路人 (người đi đường)",
+          "line": "你是不是找不到路？",
+          "reading": "Nǐ shì bu shì zhǎo bu dào lù?",
+          "translation_vi": "Có phải bạn không tìm được đường không?",
+          "context_vi": "Bạn đã đến ga Nam Kinh Đông và đang đứng ở khu vực lối ra.",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "是的，请问外滩在哪边？",
+              "reading": "Shì de, qǐngwèn Wàitān zài nǎ biān?",
+              "translation_vi": "Vâng, cho hỏi Bến Thượng Hải ở phía nào?",
+              "next_node": "n4",
+              "score": 2,
+              "feedback_vi": "Ngắn gọn, lịch sự và hỏi đúng trọng tâm."
+            },
+            {
+              "choice_id": "b",
+              "text": "我不知道这是哪儿。",
+              "reading": "Wǒ bù zhīdào zhè shì nǎr.",
+              "translation_vi": "Tôi không biết đây là đâu.",
+              "next_node": "n4",
+              "score": 1,
+              "feedback_vi": "Đúng ngữ pháp nhưng chưa nói bạn muốn đi đâu. Hãy nêu điểm đến để người ta chỉ đường."
+            },
+            {
+              "choice_id": "c",
+              "text": "请问附近有地图吗？",
+              "reading": "Qǐngwèn fùjìn yǒu dìtú ma?",
+              "translation_vi": "Cho hỏi gần đây có bản đồ không?",
+              "next_node": "n4",
+              "score": 1,
+              "feedback_vi": "Câu hay với từ 附近 và 地图, nhưng hỏi thẳng đường sẽ nhanh hơn."
+            }
+          ]
+        },
+        {
+          "node_id": "n4",
+          "speaker": "路人",
+          "line": "你从二号口出去，一直往前走，到路口往右边走，就能看到外滩了。",
+          "reading": "Nǐ cóng èr hào kǒu chūqu, yìzhí wǎng qián zǒu, dào lùkǒu wǎng yòubian zǒu, jiù néng kàndào Wàitān le.",
+          "translation_vi": "Bạn ra cửa số 2, đi thẳng về phía trước, đến ngã tư thì rẽ phải là thấy Bến Thượng Hải.",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "从二号口出去，一直走，然后往右，对吗？谢谢您！",
+              "reading": "Cóng èr hào kǒu chūqu, yìzhí zǒu, ránhòu wǎng yòu, duì ma? Xièxie nín!",
+              "translation_vi": "Ra cửa số 2, đi thẳng, rồi rẽ phải, đúng không ạ? Cảm ơn ông/bà!",
+              "next_node": "end",
+              "score": 2,
+              "feedback_vi": "Xuất sắc! Nhắc lại chỉ dẫn để xác nhận là kỹ năng rất quan trọng khi hỏi đường."
+            },
+            {
+              "choice_id": "b",
+              "text": "太远了吧？我很着急！",
+              "reading": "Tài yuǎn le ba? Wǒ hěn zháojí!",
+              "translation_vi": "Xa quá vậy? Tôi đang vội lắm!",
+              "next_node": "end",
+              "score": 0,
+              "feedback_vi": "Người ta đang giúp bạn, câu này nghe hơi khó chịu. Hãy cảm ơn trước, nếu vội có thể hỏi 可以打车吗？"
+            },
+            {
+              "choice_id": "c",
+              "text": "不好意思，您能说慢一点儿吗？",
+              "reading": "Bù hǎoyìsi, nín néng shuō màn yìdiǎnr ma?",
+              "translation_vi": "Xin lỗi, ông/bà nói chậm một chút được không ạ?",
+              "next_node": "n4",
+              "score": 1,
+              "feedback_vi": "Rất hữu ích khi chưa nghe kịp. Người đi đường sẽ nói lại chỉ dẫn."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

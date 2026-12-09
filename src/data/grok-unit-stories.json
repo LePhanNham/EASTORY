@@ -1,0 +1,1369 @@
+{
+  "units": [
+    {
+      "unit_id": "unit-ja-1",
+      "episode_number": 4,
+      "location": "Lớp học trường Nhật ngữ ở Shinjuku, Tokyo",
+      "characters": [
+        "Minh",
+        "Kenji"
+      ],
+      "story_hook_vi": "Ngày đầu tiên ở trường tiếng Nhật tại Shinjuku, Minh lỡ ngồi nhầm vào chỗ của Kenji, một trợ giảng người Nhật. Thay vì ngượng ngùng bỏ đi, Minh quyết định chào hỏi và tự giới thiệu thật chuẩn.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "はじめまして。{私|わたし}はミンです。ベトナムから{来|き}ました。",
+          "reading": "はじめまして。わたしはミンです。ベトナムからきました。",
+          "vi": "Rất vui được gặp bạn. Tôi là Minh. Tôi đến từ Việt Nam.",
+          "nuance_note_vi": "はじめまして chỉ dùng trong lần gặp đầu tiên; 〜から来ました là cách nói tự nhiên về nơi mình đến khi tự giới thiệu."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "はじめまして、{山田|やまだ}{健二|けんじ}です。{大学生|だいがくせい}です。",
+          "reading": "はじめまして、やまだけんじです。だいがくせいです。",
+          "vi": "Rất vui được gặp, tôi là Yamada Kenji. Tôi là sinh viên đại học.",
+          "nuance_note_vi": "Người Nhật nói họ trước tên; khi tự giới thiệu thường lược bỏ 私は vì chủ ngữ đã rõ."
+        },
+        {
+          "speaker": "Minh",
+          "native": "どうぞよろしくお{願|ねが}いします。",
+          "reading": "どうぞよろしくおねがいします。",
+          "vi": "Rất mong được bạn giúp đỡ.",
+          "nuance_note_vi": "Câu chốt gần như bắt buộc khi tự giới thiệu, thể hiện mong muốn có quan hệ tốt; tiếng Việt không có câu tương đương hoàn toàn."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Cúi chào khi tự giới thiệu (お{辞儀|じぎ})",
+        "insight_vi": "Ở Nhật, lời tự giới thiệu thường đi kèm cái cúi chào nhẹ khoảng 15–30 độ; bắt tay ít phổ biến hơn, nhất là trong lần gặp đầu.",
+        "etiquette_do": "Cúi chào nhẹ khi nói よろしくお願いします và gọi người khác bằng họ + さん.",
+        "etiquette_dont": "Đừng tự thêm さん vào tên của chính mình."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Tự gọi mình là 'さん'",
+        "wrong_example": "{私|わたし}はミンさんです。",
+        "right_example": "{私|わたし}はミンです。",
+        "why_vi": "Người Việt quen thêm 'anh/chị' khi xưng hô nên dễ gắn さん cho cả bản thân; さん là kính ngữ chỉ dùng cho người khác."
+      },
+      "thematic_keywords": [
+        "はじめまして",
+        "{私|わたし}",
+        "{名前|なまえ}",
+        "{国|くに}",
+        "よろしくお{願|ねが}いします"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-2",
+      "episode_number": 5,
+      "location": "Quầy đồ lưu niệm trên phố Nakamise, Asakusa, Tokyo",
+      "characters": [
+        "Minh",
+        "Kenji"
+      ],
+      "story_hook_vi": "Kenji dẫn Minh dạo Asakusa và cả hai dừng lại ở một quầy lưu niệm đầy những món lạ mắt. Minh muốn mua quà cho mẹ nhưng không biết tên món nào, đành phải chỉ tay và hỏi.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "すみません、これは{何|なん}ですか。",
+          "reading": "すみません、これはなんですか。",
+          "vi": "Xin lỗi, cái này là gì vậy?",
+          "nuance_note_vi": "これ chỉ vật ở gần người nói; すみません ở đây nghĩa là 'cho tôi hỏi', không phải xin lỗi vì mắc lỗi."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "それは{扇子|せんす}ですよ。あれは{招|まね}き{猫|ねこ}です。",
+          "reading": "それはせんすですよ。あれはまねきねこです。",
+          "vi": "Cái đó là quạt xếp đấy. Còn cái kia là mèo vẫy tay.",
+          "nuance_note_vi": "それ chỉ vật gần người nghe, あれ chỉ vật xa cả hai người; よ cuối câu báo cho người nghe một thông tin mới."
+        },
+        {
+          "speaker": "Minh",
+          "native": "じゃあ、あの{猫|ねこ}をください。",
+          "reading": "じゃあ、あのねこをください。",
+          "vi": "Vậy cho tôi con mèo kia.",
+          "nuance_note_vi": "あの phải đứng trước danh từ (あの猫), còn あれ đứng một mình; 〜をください là cách mua hoặc gọi món lịch sự cơ bản."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Mèo may mắn {招|まね}き{猫|ねこ}",
+        "insight_vi": "Mèo giơ tay trái được cho là mời khách, giơ tay phải mời tiền tài; nhiều cửa hàng đặt mèo ở lối vào để cầu buôn bán thuận lợi.",
+        "etiquette_do": "Mở lời bằng すみません trước khi hỏi tên hoặc giá món hàng.",
+        "etiquette_dont": "Đừng mặc cả trong cửa hàng ở Nhật, giá niêm yết là giá bán."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Nhầm それ và あれ theo kiểu 'cái đó/cái kia'",
+        "wrong_example": "（Chỉ vật ở xa cả hai người）それは{何|なん}ですか。",
+        "right_example": "あれは{何|なん}ですか。",
+        "why_vi": "Trong tiếng Việt, 'đó' và 'kia' hay dùng lẫn lộn; tiếng Nhật phân biệt rõ: それ là vật gần người nghe, あれ là vật xa cả hai."
+      },
+      "thematic_keywords": [
+        "これ",
+        "それ",
+        "あれ",
+        "{何|なん}",
+        "ください"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n5-3",
+      "episode_number": 6,
+      "location": "Trước cửa soát vé ga Osaka",
+      "characters": [
+        "Minh",
+        "駅員",
+        "Kenji"
+      ],
+      "story_hook_vi": "Minh xuống tàu ở ga Osaka để gặp Kenji nhưng điện thoại hết pin đúng lúc cần xem bản đồ nhất. Giữa dòng người tấp nập, Minh phải hỏi đường ra cửa Bắc bằng tiếng Nhật.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "すみません、{北口|きたぐち}はどこですか。",
+          "reading": "すみません、きたぐちはどこですか。",
+          "vi": "Xin lỗi, cửa Bắc ở đâu ạ?",
+          "nuance_note_vi": "〜はどこですか là mẫu hỏi vị trí cơ bản, lịch sự, dùng được với mọi người lạ."
+        },
+        {
+          "speaker": "駅員",
+          "native": "{北口|きたぐち}はあそこです。エスカレーターの{右|みぎ}にありますよ。",
+          "reading": "きたぐちはあそこです。エスカレーターのみぎにありますよ。",
+          "vi": "Cửa Bắc ở đằng kia. Nó nằm bên phải thang cuốn đấy.",
+          "nuance_note_vi": "あそこ là 'chỗ kia', xa cả hai người; 〜にあります dùng cho đồ vật và địa điểm."
+        },
+        {
+          "speaker": "Minh",
+          "native": "ありがとうございます。{助|たす}かりました。",
+          "reading": "ありがとうございます。たすかりました。",
+          "vi": "Cảm ơn anh. Anh giúp tôi nhiều lắm.",
+          "nuance_note_vi": "助かりました (nghĩa đen là 'tôi đã được cứu') là cách cảm ơn tự nhiên khi được giúp một việc cụ thể."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Cửa ra ở ga tàu Nhật",
+        "insight_vi": "Ga lớn như Osaka có rất nhiều lối ra được đặt tên theo hướng (北口, 南口, 中央口); người Nhật hẹn gặp thường nói rõ cửa ra để khỏi lạc nhau.",
+        "etiquette_do": "Ở Osaka, đứng bên phải thang cuốn để chừa lối bên trái cho người đi vội (ở Tokyo thì ngược lại).",
+        "etiquette_dont": "Đừng nói chuyện điện thoại to tiếng trên tàu hay trong ga."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Dùng あります cho người",
+        "wrong_example": "{駅員|えきいん}さんはあそこにあります。",
+        "right_example": "{駅員|えきいん}さんはあそこにいます。",
+        "why_vi": "Tiếng Việt chỉ có một chữ 'ở'; tiếng Nhật dùng います cho người và động vật, あります cho đồ vật và địa điểm."
+      },
+      "thematic_keywords": [
+        "どこ",
+        "あそこ",
+        "{右|みぎ}",
+        "{左|ひだり}",
+        "{出口|でぐち}"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n5-4",
+      "episode_number": 7,
+      "location": "Bếp chung của một share house trong nhà cổ machiya ở Kyoto",
+      "characters": [
+        "Minh",
+        "Kenji"
+      ],
+      "story_hook_vi": "Minh vừa chuyển vào một share house trong căn nhà cổ ở Kyoto, nơi Kenji cũng đang ở. Sáng đầu tiên, cả nhà chỉ có một phòng tắm mà ai cũng dậy cùng giờ, nên hai người phải thống nhất lịch sinh hoạt.",
+      "scene_dialogue": [
+        {
+          "speaker": "Kenji",
+          "native": "ミンさんは{毎朝|まいあさ}{何時|なんじ}に{起|お}きますか。",
+          "reading": "ミンさんはまいあさなんじにおきますか。",
+          "vi": "Minh mỗi sáng mấy giờ dậy?",
+          "nuance_note_vi": "Thể ます lịch sự cũng dùng cho thói quen lặp lại; に đánh dấu thời điểm cụ thể."
+        },
+        {
+          "speaker": "Minh",
+          "native": "{六時半|ろくじはん}に{起|お}きます。{七時|しちじ}にシャワーを{浴|あ}びます。",
+          "reading": "ろくじはんにおきます。しちじにシャワーをあびます。",
+          "vi": "Tôi dậy lúc sáu rưỡi. Bảy giờ tôi tắm vòi sen.",
+          "nuance_note_vi": "七時 thường đọc là しちじ; シャワーを浴びる là cụm cố định nghĩa là 'tắm vòi sen'."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "じゃあ、{僕|ぼく}は{七時半|しちじはん}に{使|つか}いますね。",
+          "reading": "じゃあ、ぼくはしちじはんにつかいますね。",
+          "vi": "Vậy tôi sẽ dùng lúc bảy rưỡi nhé.",
+          "nuance_note_vi": "僕 là cách xưng 'tôi' của nam giới, thân mật hơn 私; ね cuối câu để tìm sự đồng ý."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Quy tắc phòng tắm chung",
+        "insight_vi": "Nhiều người Nhật ngâm bồn vào buổi tối để thư giãn; trong nhà chung, nước bồn thường được dùng chung nên mọi người phải tắm sạch trước khi ngâm.",
+        "etiquette_do": "Tắm rửa sạch bên ngoài bồn rồi mới ngâm, và báo trước giờ dùng phòng tắm cho bạn cùng nhà.",
+        "etiquette_dont": "Đừng xả hết nước bồn hay để tóc lại khi vẫn còn người dùng sau."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Gắn に sai chỗ khi nói thời gian",
+        "wrong_example": "{毎朝|まいあさ}に{六時|ろくじ}{起|お}きます。",
+        "right_example": "{毎朝|まいあさ}{六時|ろくじ}に{起|お}きます。",
+        "why_vi": "Tiếng Việt không có trợ từ nên người học hay bỏ hoặc đặt nhầm に; giờ cụ thể cần に, còn từ thời gian tương đối như 毎朝 hay 今日 thì không."
+      },
+      "thematic_keywords": [
+        "{何時|なんじ}",
+        "{起|お}きます",
+        "{寝|ね}ます",
+        "{毎朝|まいあさ}",
+        "〜{半|はん}"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n5-5",
+      "episode_number": 8,
+      "location": "Cửa hàng điện máy ở Akihabara, Tokyo",
+      "characters": [
+        "Minh",
+        "店員",
+        "Kenji"
+      ],
+      "story_hook_vi": "Minh muốn mua tai nghe ở Akihabara và tự tin rằng mình đã thuộc lòng số đếm tiếng Nhật. Nhưng khi nhân viên đọc giá 'sanzen happyaku en', Minh suýt đưa nhầm tiền.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "すみません、このイヤホンはいくらですか。",
+          "reading": "すみません、このイヤホンはいくらですか。",
+          "vi": "Xin lỗi, tai nghe này bao nhiêu tiền?",
+          "nuance_note_vi": "いくら dùng để hỏi giá; この + danh từ chỉ món đồ ở gần người nói."
+        },
+        {
+          "speaker": "店員",
+          "native": "{三千八百円|さんぜんはっぴゃくえん}です。{税込|ぜいこ}みですよ。",
+          "reading": "さんぜんはっぴゃくえんです。ぜいこみですよ。",
+          "vi": "3.800 yên ạ. Giá đã gồm thuế rồi.",
+          "nuance_note_vi": "Chú ý biến âm: 三千 đọc さんぜん, 八百 đọc はっぴゃく; 税込み là giá đã gồm thuế tiêu dùng."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "{安|やす}いですね。ミンさん、これにしましょう。",
+          "reading": "やすいですね。ミンさん、これにしましょう。",
+          "vi": "Rẻ nhỉ. Minh, chọn cái này đi.",
+          "nuance_note_vi": "〜にします nghĩa là 'chọn, quyết định lấy'; 〜ましょう là rủ người kia cùng làm."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Giá gồm thuế ({税込|ぜいこ}み) và miễn thuế",
+        "insight_vi": "Nhật áp thuế tiêu dùng 10%, nên bảng giá có thể ghi cả giá trước thuế (税抜) lẫn sau thuế (税込); nhiều cửa hàng điện máy có quầy miễn thuế cho khách du lịch ngắn hạn mang hộ chiếu.",
+        "etiquette_do": "Đặt tiền vào khay nhỏ trên quầy thay vì đưa thẳng vào tay nhân viên.",
+        "etiquette_dont": "Đừng để lại tiền boa, vì Nhật không có văn hoá tip."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Đọc số mà bỏ qua biến âm",
+        "wrong_example": "さんせんはちひゃくえん",
+        "right_example": "{三千八百円|さんぜんはっぴゃくえん}",
+        "why_vi": "Người Việt quen ghép số đều đặn như 'ba nghìn tám trăm'; tiếng Nhật có biến âm: 300 là さんびゃく, 600 là ろっぴゃく, 800 là はっぴゃく, 3000 là さんぜん, 8000 là はっせん."
+      },
+      "thematic_keywords": [
+        "いくら",
+        "{円|えん}",
+        "{安|やす}い",
+        "{高|たか}い",
+        "{税込|ぜいこ}み"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n5-6",
+      "episode_number": 9,
+      "location": "Quán cà phê quen ở Shibuya, Tokyo, sáng thứ Hai",
+      "characters": [
+        "Minh",
+        "Kenji"
+      ],
+      "story_hook_vi": "Sáng thứ Hai, Kenji thấy Minh mang theo cả xấp ảnh núi Phú Sĩ đến quán cà phê quen ở Shibuya. Hóa ra cuối tuần qua Minh đã một mình đi Hakone và giờ đang háo hức kể lại bằng tiếng Nhật.",
+      "scene_dialogue": [
+        {
+          "speaker": "Kenji",
+          "native": "{週末|しゅうまつ}は{何|なに}をしましたか。",
+          "reading": "しゅうまつはなにをしましたか。",
+          "vi": "Cuối tuần bạn đã làm gì?",
+          "nuance_note_vi": "しました là thể quá khứ lịch sự của します; 何を đọc là なにを."
+        },
+        {
+          "speaker": "Minh",
+          "native": "{箱根|はこね}へ{行|い}きました。{温泉|おんせん}に{入|はい}りました。",
+          "reading": "はこねへいきました。おんせんにはいりました。",
+          "vi": "Tôi đã đi Hakone. Tôi đã ngâm suối nước nóng.",
+          "nuance_note_vi": "へ chỉ hướng đi và đọc là え; 温泉に入る nghĩa là 'ngâm suối nước nóng', không dùng 浴びる."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "いいですね。{富士山|ふじさん}は{見|み}えましたか。",
+          "reading": "いいですね。ふじさんはみえましたか。",
+          "vi": "Hay quá nhỉ. Bạn có nhìn thấy núi Phú Sĩ không?",
+          "nuance_note_vi": "見えます là 'nhìn thấy được' (cảnh tự hiện ra trước mắt), khác với 見ます là chủ động nhìn hoặc xem."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Phép tắc khi tắm {温泉|おんせん}",
+        "insight_vi": "Onsen là nét văn hoá thư giãn quan trọng của Nhật; khách tắm không mặc đồ, phải tắm sạch trước khi vào bồn và giữ yên lặng, và một số nơi còn hạn chế người có hình xăm.",
+        "etiquette_do": "Tắm rửa sạch ở khu vòi sen trước, để khăn nhỏ trên đầu hoặc bên ngoài bồn.",
+        "etiquette_dont": "Đừng nhúng khăn vào bồn nước nóng hay mặc đồ bơi vào onsen truyền thống."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Chỉ dùng từ thời gian mà quên chia quá khứ",
+        "wrong_example": "{昨日|きのう}、{箱根|はこね}へ{行|い}きます。",
+        "right_example": "{昨日|きのう}、{箱根|はこね}へ{行|い}きました。",
+        "why_vi": "Tiếng Việt không chia động từ nên chỉ cần nói 'hôm qua' là đủ; tiếng Nhật bắt buộc đổi ます thành ました cho việc đã xảy ra."
+      },
+      "thematic_keywords": [
+        "{週末|しゅうまつ}",
+        "{行|い}きました",
+        "{昨日|きのう}",
+        "{温泉|おんせん}",
+        "{楽|たの}しかった"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-kana-1",
+      "episode_number": 1,
+      "location": "Cửa hàng tiện lợi dưới ký túc xá ở Tokyo, buổi sáng",
+      "characters": [
+        "Minh",
+        "Kenji"
+      ],
+      "story_hook_vi": "Sáng đầu tiên ở Tokyo, Minh ghé cửa hàng tiện lợi dưới ký túc xá và bất ngờ gặp Kenji, người bạn quen qua mạng. Mới thuộc bảng hiragana, Minh quyết tâm chào bằng tiếng Nhật thay vì tiếng Anh.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "おはようございます！",
+          "reading": "おはようございます！",
+          "vi": "Chào buổi sáng!",
+          "nuance_note_vi": "Đây là dạng lịch sự đầy đủ; với bạn thân có thể nói gọn おはよう. Thường chỉ dùng đến khoảng 10–11 giờ sáng."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "おはよう、ミンさん！げんき？",
+          "reading": "おはよう、ミンさん！げんき？",
+          "vi": "Chào buổi sáng, Minh! Khoẻ không?",
+          "nuance_note_vi": "げんき？ là câu hỏi thăm thân mật giữa bạn bè; với người lớn tuổi nên nói おげんきですか."
+        },
+        {
+          "speaker": "Minh",
+          "native": "はい、げんきです。ありがとう！",
+          "reading": "はい、げんきです。ありがとう！",
+          "vi": "Ừ, mình khoẻ. Cảm ơn nhé!",
+          "nuance_note_vi": "はい là 'vâng/ừ' để xác nhận; ありがとう là dạng thân mật, dạng lịch sự hơn là ありがとうございます."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Lời chào theo thời điểm trong ngày",
+        "insight_vi": "Tiếng Nhật có lời chào riêng cho từng lúc: おはようございます (sáng), こんにちは (trưa đến chiều), こんばんは (tối). Ở nơi làm việc, おはようございます còn dùng làm lời chào đầu ca bất kể mấy giờ.",
+        "etiquette_do": "Chào kèm cúi đầu nhẹ và nhìn người đối diện một chút.",
+        "etiquette_dont": "Đừng dùng さようなら khi chia tay bạn bè hằng ngày vì nó mang sắc thái xa cách lâu; hãy dùng じゃあね hoặc またね."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Dùng こんにちは cho mọi lúc như 'xin chào'",
+        "wrong_example": "（7 giờ sáng gặp hàng xóm）こんにちは。",
+        "right_example": "おはようございます。",
+        "why_vi": "Tiếng Việt 'xin chào' dùng cả ngày nên người Việt hay dùng こんにちは cho mọi lời chào; thật ra こんにちは chỉ hợp từ trưa đến chiều."
+      },
+      "thematic_keywords": [
+        "おはよう",
+        "こんにちは",
+        "こんばんは",
+        "ありがとう",
+        "げんき"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-kana-2",
+      "episode_number": 2,
+      "location": "Cửa hàng tiện lợi gần ga Ikebukuro, giờ ăn trưa",
+      "characters": [
+        "Minh",
+        "Kenji",
+        "店員"
+      ],
+      "story_hook_vi": "Giờ nghỉ trưa, Minh đứng trước kệ cơm nắm ở cửa hàng tiện lợi mà nhãn nào cũng toàn chữ hiragana. Kenji thách Minh tự đọc nhãn và tự thanh toán mà không nhờ ai giúp.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "これ、さけ？うめ？",
+          "reading": "これ、さけ？うめ？",
+          "vi": "Cái này là cá hồi à? Hay mơ muối?",
+          "nuance_note_vi": "Khi nói thân mật có thể bỏ です và lên giọng cuối câu để hỏi; さけ (cá hồi) cùng âm với rượu sake, phân biệt nhờ ngữ cảnh."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "それはうめだよ。すっぱいよ！",
+          "reading": "それはうめだよ。すっぱいよ！",
+          "vi": "Cái đó là mơ muối đấy. Chua lắm!",
+          "nuance_note_vi": "だよ là dạng thân mật của ですよ; すっぱい nghĩa là chua."
+        },
+        {
+          "speaker": "店員",
+          "native": "あたためますか。",
+          "reading": "あたためますか。",
+          "vi": "Anh có muốn hâm nóng không ạ?",
+          "nuance_note_vi": "Câu nhân viên konbini rất hay hỏi khi bạn mua đồ ăn; đáp はい、おねがいします nếu muốn, hoặc いいえ、だいじょうぶです nếu không."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Cơm nắm konbini và cách mở gói 1-2-3",
+        "insight_vi": "Cơm nắm ở konbini được gói sao cho rong biển tách khỏi cơm để giữ giòn; trên bao bì có in số 1, 2, 3 chỉ thứ tự kéo.",
+        "etiquette_do": "Kéo dải giữa (số 1) trước, rồi kéo lần lượt hai góc (số 2 và 3).",
+        "etiquette_dont": "Đừng vừa đi vừa ăn trên phố đông người; người Nhật thường ăn tại chỗ hoặc mang về."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Trả lời いいです khi muốn đồng ý",
+        "wrong_example": "（Muốn được hâm nóng）いいです。",
+        "right_example": "はい、おねがいします。",
+        "why_vi": "Người Việt hay dịch 'được ạ' thành いいです, nhưng khi trả lời một lời mời, いいです thường bị hiểu là 'thôi, khỏi cần'."
+      },
+      "thematic_keywords": [
+        "おにぎり",
+        "うめ",
+        "さけ",
+        "おねがいします",
+        "あたためます"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-kana-3",
+      "episode_number": 3,
+      "location": "Quán cà phê nổi tiếng ở Harajuku, Tokyo",
+      "characters": [
+        "Minh",
+        "Kenji",
+        "店員"
+      ],
+      "story_hook_vi": "Kenji rủ Minh vào một quán cà phê nổi tiếng ở Harajuku, nơi thực đơn viết toàn chữ katakana. Minh phát hiện rất nhiều từ nghe giống tiếng Anh nhưng phát âm lại khác hẳn.",
+      "scene_dialogue": [
+        {
+          "speaker": "店員",
+          "native": "いらっしゃいませ。ごちゅうもんは？",
+          "reading": "いらっしゃいませ。ごちゅうもんは？",
+          "vi": "Xin chào quý khách. Quý khách gọi món gì ạ?",
+          "nuance_note_vi": "いらっしゃいませ là lời chào khách của nhân viên; khách không cần đáp lại bằng câu tương tự."
+        },
+        {
+          "speaker": "Minh",
+          "native": "アイスコーヒーとチーズケーキ、おねがいします。",
+          "reading": "アイスコーヒーとチーズケーキ、おねがいします。",
+          "vi": "Cho tôi cà phê đá và bánh phô mai.",
+          "nuance_note_vi": "Từ mượn được viết bằng katakana; dấu trường âm ー kéo dài nguyên âm đứng trước, như コーヒー (kōhī)."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "ぼくはカフェラテ。ホットで！",
+          "reading": "ぼくはカフェラテ。ホットで！",
+          "vi": "Còn mình lấy latte. Nóng nhé!",
+          "nuance_note_vi": "ホット và アイス là cách chọn đồ uống nóng hay đá; で ở đây nghĩa là 'theo kiểu'."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Gọi đồ ở quán cà phê Nhật",
+        "insight_vi": "Ở nhiều quán cà phê tự phục vụ tại Nhật, khách thường để đồ giữ chỗ trước rồi mới đi gọi món; quán ngồi tại bàn thường mang ra nước lọc miễn phí và khăn ướt おしぼり.",
+        "etiquette_do": "Nói rõ ホット hoặc アイス khi gọi đồ uống, và trả khay về chỗ sau khi dùng ở quán tự phục vụ.",
+        "etiquette_dont": "Đừng ngồi quá lâu chiếm bàn khi quán đang đông vào giờ cao điểm."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Phát âm từ mượn theo kiểu tiếng Anh",
+        "wrong_example": "コフィー、ください。",
+        "right_example": "コーヒー、ください。",
+        "why_vi": "Người Việt quen đọc theo tiếng Anh, nhưng từ mượn trong tiếng Nhật đã được 'Nhật hoá' với trường âm và âm tiết mở; đọc kiểu tiếng Anh người Nhật có thể không hiểu."
+      },
+      "thematic_keywords": [
+        "コーヒー",
+        "ケーキ",
+        "ホット",
+        "アイス",
+        "メニュー"
+      ]
+    },
+    {
+      "unit_id": "unit-zh-1",
+      "episode_number": 1,
+      "location": "Quán trà nhỏ trong một con hẻm hutong ở Bắc Kinh",
+      "characters": [
+        "Minh",
+        "小林"
+      ],
+      "story_hook_vi": "Mới đến Bắc Kinh, Minh lạc vào một con hutong và dừng chân ở quán trà nhỏ do Tiểu Lâm, một sinh viên làm thêm, trông coi. Minh muốn chào hỏi bằng tiếng Trung nhưng lo mình đọc sai thanh điệu.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "你好！",
+          "reading": "Nǐ hǎo!",
+          "vi": "Xin chào!",
+          "nuance_note_vi": "Hai thanh 3 đứng liền nhau thì thanh đầu đọc thành thanh 2: viết nǐ hǎo nhưng đọc gần như ní hǎo."
+        },
+        {
+          "speaker": "小林",
+          "native": "你好！欢迎光临！",
+          "reading": "Nǐ hǎo! Huānyíng guānglín!",
+          "vi": "Xin chào! Hoan nghênh quý khách!",
+          "nuance_note_vi": "欢迎光临 là câu chào khách rất phổ biến ở cửa hàng, giống 'kính chào quý khách'."
+        },
+        {
+          "speaker": "Minh",
+          "native": "谢谢！你的茶很香。",
+          "reading": "Xièxie! Nǐ de chá hěn xiāng.",
+          "vi": "Cảm ơn! Trà của bạn thơm quá.",
+          "nuance_note_vi": "Chữ thứ hai của 谢谢 đọc thanh nhẹ; 很 đứng trước tính từ thường chỉ để nối câu, không mang nghĩa 'rất' mạnh."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Mời trà và gõ ngón tay cảm ơn",
+        "insight_vi": "Trà là cách tiếp khách phổ biến ở Trung Quốc; khi được rót trà, nhiều người (nhất là ở miền Nam) gõ nhẹ hai ngón tay lên bàn thay lời cảm ơn.",
+        "etiquette_do": "Đỡ chén trà bằng hai tay khi người lớn tuổi rót cho mình.",
+        "etiquette_dont": "Đừng chỉ rót đầy chén mình mà bỏ qua chén người khác đang vơi."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Đọc 你好 cứng từng chữ, quên biến điệu",
+        "wrong_example": "你好（đọc đủ hai thanh 3: nǐ + hǎo）",
+        "right_example": "你好（đọc thực tế: ní hǎo）",
+        "why_vi": "Tiếng Việt có 6 thanh nhưng không đổi thanh theo âm phía sau, nên người Việt hay đọc cứng từng chữ; tiếng Trung có quy tắc thanh 3 + thanh 3 thì thanh đầu đổi thành thanh 2."
+      },
+      "thematic_keywords": [
+        "{你好|nǐ hǎo}",
+        "{谢谢|xièxie}",
+        "{欢迎|huānyíng}",
+        "{茶|chá}",
+        "{声调|shēngdiào}"
+      ]
+    },
+    {
+      "unit_id": "unit-zh-2",
+      "episode_number": 2,
+      "location": "Lớp tiếng Trung buổi đầu tại Đại học Ngôn ngữ Bắc Kinh",
+      "characters": [
+        "Minh",
+        "王老师"
+      ],
+      "story_hook_vi": "Buổi học đầu tiên ở Đại học Ngôn ngữ Bắc Kinh, thầy Vương yêu cầu từng sinh viên đứng lên tự giới thiệu. Minh hồi hộp vì không biết tên tiếng Việt của mình đọc sang tiếng Trung thế nào.",
+      "scene_dialogue": [
+        {
+          "speaker": "王老师",
+          "native": "你叫什么名字？",
+          "reading": "Nǐ jiào shénme míngzi?",
+          "vi": "Em tên là gì?",
+          "nuance_note_vi": "叫 nghĩa là 'được gọi là'; câu hỏi đã có 什么 thì không thêm 吗 ở cuối."
+        },
+        {
+          "speaker": "Minh",
+          "native": "我叫阮文明，我是越南人。",
+          "reading": "Wǒ jiào Ruǎn Wénmíng, wǒ shì Yuènán rén.",
+          "vi": "Em tên là Nguyễn Văn Minh, em là người Việt Nam.",
+          "nuance_note_vi": "Tên Việt gốc Hán thường chuyển được sang chữ Hán: Nguyễn là 阮 Ruǎn, Văn là 文 Wén, Minh là 明 Míng."
+        },
+        {
+          "speaker": "王老师",
+          "native": "很高兴认识你！",
+          "reading": "Hěn gāoxìng rènshi nǐ!",
+          "vi": "Rất vui được làm quen với em!",
+          "nuance_note_vi": "很高兴认识你 dùng khi mới quen ai đó; chữ thứ hai của 认识 đọc thanh nhẹ."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Gọi thầy cô bằng họ + 老师",
+        "insight_vi": "Ở Trung Quốc, học trò gọi giáo viên bằng họ + 老师 (như 王老师) chứ không gọi tên riêng; 老师 còn dùng để gọi người có chuyên môn mà mình tôn trọng.",
+        "etiquette_do": "Dùng 您 (nín) thay cho 你 khi nói với thầy cô hoặc người lớn tuổi để thể hiện tôn trọng.",
+        "etiquette_dont": "Đừng gọi thầy cô bằng tên riêng hay xưng hô suồng sã trong lớp."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Chèn 是 vào trước tính từ",
+        "wrong_example": "我是很高兴。",
+        "right_example": "我很高兴。",
+        "why_vi": "Người Việt coi 是 như 'là' nên chèn vào câu tính từ, thành 'tôi là vui'; tiếng Trung dùng 很 + tính từ, còn 是 chỉ nối danh từ với danh từ."
+      },
+      "thematic_keywords": [
+        "{名字|míngzi}",
+        "{叫|jiào}",
+        "{是|shì}",
+        "{越南人|Yuènán rén}",
+        "{认识|rènshi}"
+      ]
+    },
+    {
+      "unit_id": "unit-zh-2-1",
+      "episode_number": 3,
+      "location": "Tiệm trà sữa trên phố đi bộ Nam Kinh, Thượng Hải",
+      "characters": [
+        "Minh",
+        "小林",
+        "店员"
+      ],
+      "story_hook_vi": "Cuối tuần, Tiểu Lâm dẫn Minh dạo phố Nam Kinh ở Thượng Hải và cả hai ghé một tiệm trà sữa đang xếp hàng dài. Đến lượt mình, Minh phải tự gọi đồ, chọn mức đường và lượng đá hoàn toàn bằng tiếng Trung.",
+      "scene_dialogue": [
+        {
+          "speaker": "店员",
+          "native": "你好，要喝什么？",
+          "reading": "Nǐ hǎo, yào hē shénme?",
+          "vi": "Xin chào, bạn muốn uống gì?",
+          "nuance_note_vi": "要 + động từ nghĩa là 'muốn làm gì'; kiểu hỏi ngắn gọn này rất hay gặp ở quầy."
+        },
+        {
+          "speaker": "Minh",
+          "native": "我要两杯奶茶，少冰，半糖。",
+          "reading": "Wǒ yào liǎng bēi nǎichá, shǎo bīng, bàn táng.",
+          "vi": "Cho tôi hai ly trà sữa, ít đá, nửa đường.",
+          "nuance_note_vi": "Dùng 两 (không dùng 二) trước lượng từ; 杯 là lượng từ cho ly, cốc."
+        },
+        {
+          "speaker": "小林",
+          "native": "我请你！我来扫码。",
+          "reading": "Wǒ qǐng nǐ! Wǒ lái sǎomǎ.",
+          "vi": "Mình mời! Để mình quét mã.",
+          "nuance_note_vi": "我请你 nghĩa là 'tôi mời, tôi trả'; 来 + động từ nghĩa là 'để tôi làm'; 扫码 là quét mã QR để trả bằng WeChat Pay hoặc Alipay."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Thanh toán bằng mã QR",
+        "insight_vi": "Ở các thành phố lớn của Trung Quốc, hầu hết giao dịch từ trà sữa đến hàng rong đều trả bằng WeChat Pay hoặc Alipay; người nước ngoài nay cũng có thể liên kết thẻ quốc tế vào các ví này.",
+        "etiquette_do": "Cài sẵn ví điện tử trước chuyến đi, nhưng vẫn mang một ít tiền mặt để phòng khi cần.",
+        "etiquette_dont": "Đừng giành trả tiền quá quyết liệt khi bạn đã nói 我请你; hãy cảm ơn và hẹn mời lại lần sau."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Dùng 二 thay cho 两 trước lượng từ",
+        "wrong_example": "我要二杯奶茶。",
+        "right_example": "我要两杯奶茶。",
+        "why_vi": "Tiếng Việt chỉ có một từ 'hai', còn tiếng Trung dùng 两 trước lượng từ để đếm số lượng, và dùng 二 khi đọc số, số thứ tự hoặc số điện thoại."
+      },
+      "thematic_keywords": [
+        "{奶茶|nǎichá}",
+        "{杯|bēi}",
+        "{两|liǎng}",
+        "{冰|bīng}",
+        "{糖|táng}"
+      ]
+    },
+    {
+      "unit_id": "unit-zh-3-1",
+      "episode_number": 4,
+      "location": "Chợ Tú Thủy (秀水街), Bắc Kinh",
+      "characters": [
+        "Minh",
+        "小林",
+        "摊主"
+      ],
+      "story_hook_vi": "Trước ngày về nước, Minh ra chợ Tú Thủy ở Bắc Kinh mua quà và được Tiểu Lâm dặn rằng ở đây không mặc cả là thiệt. Chủ sạp vừa nghe giọng nước ngoài đã hét giá gấp ba.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "老板，这个多少钱？",
+          "reading": "Lǎobǎn, zhège duōshao qián?",
+          "vi": "Ông chủ ơi, cái này bao nhiêu tiền?",
+          "nuance_note_vi": "老板 (ông chủ) là cách gọi người bán hàng thân thiện và rất phổ biến; 多少钱 là mẫu hỏi giá cơ bản."
+        },
+        {
+          "speaker": "摊主",
+          "native": "三百块。真丝的！",
+          "reading": "Sānbǎi kuài. Zhēnsī de!",
+          "vi": "Ba trăm tệ. Lụa thật đấy!",
+          "nuance_note_vi": "块 là cách nói khẩu ngữ của 元 (tệ); 的 cuối câu nhấn mạnh tính chất của món hàng."
+        },
+        {
+          "speaker": "Minh",
+          "native": "太贵了！一百行吗？",
+          "reading": "Tài guì le! Yìbǎi xíng ma?",
+          "vi": "Đắt quá! Một trăm được không?",
+          "nuance_note_vi": "太…了 nghĩa là 'quá…'; 行吗 là hỏi 'được không'; 一 đứng trước thanh 3 (百) đọc thành thanh 4: yìbǎi."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Mặc cả ở chợ du lịch",
+        "insight_vi": "Ở chợ du lịch như Tú Thủy, giá ban đầu đưa cho khách nước ngoài có thể cao gấp nhiều lần nên mặc cả là chuyện bình thường; còn ở siêu thị và cửa hàng niêm yết giá thì không mặc cả.",
+        "etiquette_do": "Trả giá vui vẻ, bắt đầu từ khoảng một phần ba giá đưa ra và sẵn sàng mỉm cười bỏ đi.",
+        "etiquette_dont": "Đừng mặc cả xong rồi không mua khi người bán đã đồng ý mức giá bạn đưa ra."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Nhầm 便宜 với 'tiện nghi' trong Hán Việt",
+        "wrong_example": "这个房间很便宜。（muốn khen: phòng này rất tiện nghi）",
+        "right_example": "这个房间很舒服。",
+        "why_vi": "便宜 đọc Hán Việt là 'tiện nghi' nhưng tiếng Trung nghĩa là 'rẻ'; muốn khen phòng tiện nghi, thoải mái thì dùng 舒服 hoặc 方便."
+      },
+      "thematic_keywords": [
+        "{多少钱|duōshao qián}",
+        "{贵|guì}",
+        "{便宜|piányi}",
+        "{块|kuài}",
+        "{老板|lǎobǎn}"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n4-1",
+      "episode_number": 10,
+      "location": "Văn phòng công ty IT ở Shinjuku, Tokyo – ngày đầu thực tập",
+      "characters": [
+        "Minh",
+        "Kenji",
+        "Tanaka-buchou"
+      ],
+      "story_hook_vi": "Minh bước vào văn phòng tầng 12 với bộ vest còn thơm mùi tiệm giặt, tim đập nhanh vì đây là lần đầu cậu làm việc ở nước ngoài. Cậu biết rằng ấn tượng của vài phút đầu tiên sẽ đi theo mình suốt kỳ thực tập.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "はじめまして、ミンです。ベトナムから{来|き}ました。どうぞよろしくお{願|ねが}いします。",
+          "reading": "はじめまして、みんです。べとなむからきました。どうぞよろしくおねがいします。",
+          "vi": "Rất hân hạnh, em là Minh. Em đến từ Việt Nam. Mong anh chị giúp đỡ ạ.",
+          "nuance_note_vi": "「どうぞよろしくお願いします」là câu chốt của mọi lần tự giới thiệu; nói kèm cúi chào nhẹ khoảng 15 độ."
+        },
+        {
+          "speaker": "Tanaka-buchou",
+          "native": "{田中|たなか}です。わからないことがあったら、{何|なん}でも{聞|き}いてくださいね。",
+          "reading": "たなかです。わからないことがあったら、なんでもきいてくださいね。",
+          "vi": "Tôi là Tanaka. Nếu có gì không hiểu thì cứ hỏi tôi bất cứ điều gì nhé.",
+          "nuance_note_vi": "〜たら + 〜てください là mẫu N4 rất tiện. 「ね」cuối câu làm lời dặn mềm đi, thể hiện sự quan tâm của cấp trên."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "{山本|やまもと}{健二|けんじ}です。{今日|きょう}はわたしが{会社|かいしゃ}を{案内|あんない}しますね。",
+          "reading": "やまもとけんじです。きょうはわたしがかいしゃをあんないしますね。",
+          "vi": "Anh là Yamamoto Kenji. Hôm nay anh sẽ dẫn em đi tham quan công ty nhé.",
+          "nuance_note_vi": "Tự giới thiệu theo thứ tự họ rồi tên. 「〜ますね」là cách nói thân thiện, báo trước việc mình sắp làm."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Ngày đầu tiên: giới thiệu bản thân và ấn tượng ban đầu",
+        "insight_vi": "Ở công ty Nhật, lời chào và tự giới thiệu ngày đầu quyết định nhiều về cách mọi người nhìn bạn. Người ta chú ý tới sự đúng giờ, lời chào rõ ràng và thái độ khiêm tốn hơn là kỹ năng kỹ thuật. Câu 「よろしくお願いします」thể hiện bạn xin được chiếu cố và sẵn sàng học hỏi.",
+        "etiquette_do": "Đến sớm 10 phút, đứng thẳng, nói to rõ họ tên, cúi chào, nói 「よろしくお願いします」và nhớ tên từng người ngay khi được giới thiệu.",
+        "etiquette_dont": "Đừng gọi cấp trên là 「あなた」, đừng đưa tay ra bắt trước nếu họ chưa đưa, và đừng giới thiệu quá dài hay đùa quá sớm."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Dùng 「あなた」 thay cho \"anh/chị/sếp\"",
+        "wrong_example": "あなたは田中部長ですか。",
+        "right_example": "田中部長でいらっしゃいますか。/ 田中さんですか。",
+        "why_vi": "Tiếng Việt có hệ thống đại từ \"anh, chị, ông, bà\" nên người học hay dịch thẳng thành 「あなた」. Trong tiếng Nhật 「あなた」nghe xa cách hoặc thiếu lịch sự với cấp trên; hãy dùng tên + さん hoặc chức danh."
+      },
+      "thematic_keywords": [
+        "自己紹介",
+        "新人",
+        "部長",
+        "先輩",
+        "よろしくお願いします"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n4-2",
+      "episode_number": 11,
+      "location": "Khu làm việc của team phát triển – buổi họp đứng buổi sáng (朝会)",
+      "characters": [
+        "Minh",
+        "Kenji"
+      ],
+      "story_hook_vi": "Mỗi sáng đúng 9 giờ 15, cả team đứng thành vòng tròn và mỗi người chỉ có một phút để nói. Minh sợ nhất là phải nói tiếng Nhật trước mọi người, nhưng cậu hiểu đây là cách duy nhất để team biết cậu đang làm gì.",
+      "scene_dialogue": [
+        {
+          "speaker": "Kenji",
+          "native": "おはようございます。{今日|きょう}の{朝会|ちょうかい}を{始|はじ}めます。",
+          "reading": "おはようございます。きょうのちょうかいをはじめます。",
+          "vi": "Chào buổi sáng. Chúng ta bắt đầu buổi họp sáng hôm nay.",
+          "nuance_note_vi": "「〜を始めます」là cách mở đầu buổi họp ngắn gọn, trang trọng vừa phải."
+        },
+        {
+          "speaker": "Minh",
+          "native": "{昨日|きのう}はテストをしました。{今日|きょう}はバグを{直|なお}します。",
+          "reading": "きのうはてすとをしました。きょうはばぐをなおします。",
+          "vi": "Hôm qua em đã làm test. Hôm nay em sẽ sửa lỗi.",
+          "nuance_note_vi": "Cấu trúc 「昨日→今日」(hôm qua, hôm nay) là khung chuẩn của báo cáo buổi sáng. Câu ngắn, kết thúc bằng 〜ます."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "{一人|ひとり}で{考|かんが}えないで、{早|はや}く{聞|き}いてくださいね。",
+          "reading": "ひとりでかんがえないで、はやくきいてくださいね。",
+          "vi": "Đừng suy nghĩ một mình, hãy hỏi sớm nhé.",
+          "nuance_note_vi": "〜ないで + 〜てください là lời khuyên thân thiện của senpai, thể hiện việc khuyến khích hỏi."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "朝会: họp đứng 5 phút mỗi sáng",
+        "insight_vi": "朝会 là buổi họp ngắn, thường đứng, để chia sẻ ba điều: hôm qua đã làm gì, hôm nay làm gì, đang vướng gì. Người Nhật đề cao việc cả team nhìn thấy tiến độ của nhau, nên nói ngắn, nói thật và nói đúng giờ quan trọng hơn nói hay.",
+        "etiquette_do": "Chuẩn bị sẵn 2-3 câu trước giờ họp, nói kết quả trước rồi mới tới chi tiết, và nói rõ nếu bị vướng.",
+        "etiquette_dont": "Đừng nói dài dòng, đừng im lặng khi bị vướng, và đừng đến muộn dù chỉ một phút."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Từ Hán-Việt \"tu lý\" 修理 không dùng cho \"sửa lỗi phần mềm\"",
+        "wrong_example": "バグを修理します。",
+        "right_example": "バグを直します。/ バグを修正します。",
+        "why_vi": "Người Việt thấy 修理 là \"tu lý\" nên nghĩ ngay tới \"sửa\". Nhưng 修理 chỉ dùng cho đồ vật hỏng như máy móc, điện thoại; với lỗi phần mềm phải dùng 直す hoặc 修正する."
+      },
+      "thematic_keywords": [
+        "朝会",
+        "昨日",
+        "今日",
+        "問題",
+        "直す"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n4-3",
+      "episode_number": 12,
+      "location": "Bàn làm việc của Minh, văn phòng tầng 12",
+      "characters": [
+        "Minh",
+        "Kenji"
+      ],
+      "story_hook_vi": "Đã ba tiếng Minh ngồi nhìn một đoạn test không chạy, và cậu cứ nghĩ nếu cố thêm chút nữa thì sẽ tự sửa được. Ở Việt Nam cậu quen tự xoay xở, nhưng ở đây im lặng quá lâu lại bị coi là rủi ro cho cả team.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "すみません、{今|いま}、{少|すこ}しいいですか。{相談|そうだん}したいことがあります。",
+          "reading": "すみません、いま、すこしいいですか。そうだんしたいことがあります。",
+          "vi": "Xin lỗi, bây giờ anh có rảnh một chút không ạ? Em có việc muốn trao đổi.",
+          "nuance_note_vi": "Mở đầu bằng 「すみません」và hỏi thời điểm trước khi vào chuyện là cách tôn trọng thời gian của người khác."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "はい、どうしましたか。{困|こま}っていることを{話|はな}してください。",
+          "reading": "はい、どうしましたか。こまっていることをはなしてください。",
+          "vi": "Ừ, có chuyện gì vậy? Em kể cho anh nghe điều đang gặp khó khăn nhé.",
+          "nuance_note_vi": "Senpai mời nói bằng câu ngắn, bình tĩnh. 「困っていること」là cụm danh từ hóa rất hay dùng."
+        },
+        {
+          "speaker": "Minh",
+          "native": "テストがまだ{終|お}わっていません。{明日|あした}までに{終|お}わらないかもしれません。",
+          "reading": "てすとがまだおわっていません。あしたまでにおわらないかもしれません。",
+          "vi": "Em vẫn chưa làm xong test. Có thể sẽ không xong trước ngày mai.",
+          "nuance_note_vi": "「〜ていません」diễn tả trạng thái chưa xong. 「〜かもしれません」báo trước rủi ro để cấp trên kịp xử lý."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "報連相: báo cáo, liên lạc, trao đổi",
+        "insight_vi": "報連相 (ほうれんそう) gồm 報告 (báo cáo), 連絡 (liên lạc), 相談 (trao đổi), và đọc giống từ \"rau chân vịt\". Người Nhật đánh giá cao việc báo tin xấu sớm vì khi còn sớm thì cả team còn nhiều cách cứu. Giấu vấn đề để tự giải quyết thường bị xem là thiếu trách nhiệm, chứ không phải là cố gắng.",
+        "etiquette_do": "Báo ngay khi nhận thấy có thể trễ hạn, nói kết quả và hiện trạng trước, rồi mới nêu lý do và đề xuất.",
+        "etiquette_dont": "Đừng chờ đến sát hạn mới báo, đừng chỉ nói \"em đang cố gắng\" mà không có thông tin cụ thể."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "\"Chưa\" trong tiếng Việt không phải là 〜ません",
+        "wrong_example": "テストはまだ終わりません。",
+        "right_example": "テストはまだ終わっていません。",
+        "why_vi": "Tiếng Việt dùng \"chưa\" cho cả hiện trạng lẫn tương lai. Trong tiếng Nhật, 「まだ終わりません」nghe như \"sẽ không bao giờ xong\", còn trạng thái chưa xong phải dùng 〜ていません."
+      },
+      "thematic_keywords": [
+        "報告",
+        "連絡",
+        "相談",
+        "困る",
+        "終わる"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n4-4",
+      "episode_number": 13,
+      "location": "Bàn làm việc và phòng họp nhỏ, công ty IT ở Shinjuku",
+      "characters": [
+        "Minh",
+        "Kenji",
+        "Tanaka-buchou"
+      ],
+      "story_hook_vi": "Chỉ vì một cú click vội, Minh gửi nhầm bản tài liệu cũ cho khách hàng, và mặt cậu tái đi khi nhận ra điều đó. Cậu biết mình phải xin lỗi, nhưng không biết ở Nhật thì xin lỗi như thế nào mới đủ.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "{申|もう}し{訳|わけ}ありません。{間違|まちが}えて{古|ふる}いファイルを{送|おく}ってしまいました。",
+          "reading": "もうしわけありません。まちがえてふるいふぁいるをおくってしまいました。",
+          "vi": "Em xin lỗi ạ. Em đã lỡ gửi nhầm tệp cũ.",
+          "nuance_note_vi": "「申し訳ありません」nặng hơn 「すみません」và hợp với lỗi gây ảnh hưởng tới người khác. 〜てしまいました diễn tả sự tiếc nuối vì lỡ làm."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "{大丈夫|だいじょうぶ}ですよ。まず、{田中|たなか}{部長|ぶちょう}に{知|し}らせましょう。",
+          "reading": "だいじょうぶですよ。まず、たなかぶちょうにしらせましょう。",
+          "vi": "Không sao đâu. Trước tiên, chúng ta báo cho trưởng phòng Tanaka nhé.",
+          "nuance_note_vi": "Senpai trấn an trước rồi chỉ ra việc cần làm ngay. 「〜ましょう」nghĩa là cùng nhau làm, tạo cảm giác không bị bỏ rơi."
+        },
+        {
+          "speaker": "Minh",
+          "native": "はい。これからは、{送|おく}る{前|まえ}にもう{一度|いちど}{確認|かくにん}します。",
+          "reading": "はい。これからは、おくるまえにもういちどかくにんします。",
+          "vi": "Vâng ạ. Từ nay, trước khi gửi em sẽ kiểm tra thêm một lần nữa.",
+          "nuance_note_vi": "Xin lỗi xong phải nói biện pháp phòng tránh. 「これからは」báo hiệu hành động cải thiện, rất được đánh giá cao."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Xin lỗi kiểu công sở: sự việc, cách phòng tránh",
+        "insight_vi": "Lời xin lỗi tốt ở Nhật có ba phần: nhận lỗi ngắn gọn, báo sự việc chính xác, và nói rõ sẽ làm gì để không lặp lại. Một lời xin lỗi dài nhưng thiếu biện pháp thường bị coi là chưa thật lòng. Biết xin lỗi đúng cách thậm chí giúp bạn lấy lại lòng tin nhanh hơn.",
+        "etiquette_do": "Nói 「申し訳ありません」ngay lập tức, cúi chào, báo cấp trên trước khi người khác báo, và nêu rõ cách kiểm tra lần sau.",
+        "etiquette_dont": "Đừng bào chữa ngay từ đầu, đừng giấu lỗi, và đừng xin lỗi bằng giọng quá thoải mái hoặc cười để cho qua."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Dùng 「ごめん」/「ごめんなさい」 với đồng nghiệp",
+        "wrong_example": "ごめん、ファイルを間違えた。",
+        "right_example": "申し訳ありません、ファイルを間違えて送ってしまいました。",
+        "why_vi": "Trong tiếng Việt \"xin lỗi\" dùng cho mọi tình huống nên người học hay chọn từ ngắn nhất. 「ごめん」là lời xin lỗi giữa bạn bè, hoàn toàn không phù hợp với senpai hoặc khách hàng."
+      },
+      "thematic_keywords": [
+        "申し訳ありません",
+        "間違える",
+        "確認",
+        "謝る",
+        "失敗"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n3-1",
+      "episode_number": 14,
+      "location": "Khu phát triển – buổi review code đầu tiên của Minh",
+      "characters": [
+        "Minh",
+        "Kenji"
+      ],
+      "story_hook_vi": "Pull request đầu tiên của Minh quay về với mười bảy bình luận màu đỏ, và cậu cảm thấy như bị chấm điểm cả con người mình. Kenji nhìn thấy gương mặt cậu và quyết định ngồi xuống cạnh để giải thích cách người Nhật nhìn code review.",
+      "scene_dialogue": [
+        {
+          "speaker": "Kenji",
+          "native": "このコードは{動|うご}きますが、{変数|へんすう}の{名前|なまえ}が{分|わ}かりにくいので、{直|なお}したほうがいいですよ。",
+          "reading": "このこーどはうごきますが、へんすうのなまえがわかりにくいので、なおしたほうがいいですよ。",
+          "vi": "Đoạn code này chạy được, nhưng tên biến khó hiểu nên tốt hơn là em sửa lại.",
+          "nuance_note_vi": "Khen cái đúng rồi mới chỉ cái sai. 「〜たほうがいい」là lời khuyên mạnh vừa phải, không phải mệnh lệnh."
+        },
+        {
+          "speaker": "Minh",
+          "native": "ありがとうございます。{自分|じぶん}では{気|き}づきませんでした。{直|なお}したら、もう{一度|いちど}{見|み}ていただけませんか。",
+          "reading": "ありがとうございます。じぶんではきづきませんでした。なおしたら、もういちどみていただけませんか。",
+          "vi": "Em cảm ơn anh. Một mình em đã không nhận ra. Sau khi sửa xong, anh xem giúp em thêm một lần nữa được không ạ?",
+          "nuance_note_vi": "「〜ていただけませんか」lịch sự hơn 「〜てもらえますか」. Cảm ơn trước khi nhờ giúp cho thấy mình trân trọng thời gian của senpai."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "もちろん。レビューは{批判|ひはん}じゃなくて、{一緒|いっしょ}にいいものを{作|つく}るためにやっているんだよ。",
+          "reading": "もちろん。れびゅーはひはんじゃなくて、いっしょにいいものをつくるためにやっているんだよ。",
+          "vi": "Dĩ nhiên rồi. Review không phải để phê phán, mà để cùng nhau làm ra sản phẩm tốt hơn.",
+          "nuance_note_vi": "「〜んだよ」là giọng giải thích thân mật của senpai. 「〜じゃなくて」giúp phủ định hiểu lầm một cách nhẹ nhàng."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Văn hóa code review: phê phán code, không phê phán người",
+        "insight_vi": "Ở nhiều công ty Nhật, review code là quá trình học tập chung của team, nên bình luận thường nhẹ và đi kèm lý do. Người review hay dùng những câu như 「ここ、ちょっと気になるのですが」để tránh nghe như công kích. Người được review thường phản hồi từng bình luận, kể cả khi chỉ viết 「修正しました」.",
+        "etiquette_do": "Cảm ơn từng bình luận, trả lời rõ đã sửa hay chưa sửa, và nếu không đồng ý thì nêu lý do bằng giọng hỏi.",
+        "etiquette_dont": "Đừng phản bác ngay bằng giọng khẳng định, đừng bỏ qua bình luận mà không trả lời, và đừng coi bình luận là chuyện cá nhân."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Nhầm \"chỉ ra lỗi\" 指摘 với \"phê phán\" 批判",
+        "wrong_example": "先輩のコードを批判してもいいですか。",
+        "right_example": "先輩のコードについて、気になる点を指摘してもいいですか。",
+        "why_vi": "Người Việt dễ nghĩ \"chỉ trích\" và \"phê phán\" là cùng nghĩa, rồi dùng 批判 như một cách nói \"nhận xét\". 批判 là công kích mang tính phản đối mạnh; muốn chỉ ra điểm cần sửa thì dùng 指摘する."
+      },
+      "thematic_keywords": [
+        "コードレビュー",
+        "指摘",
+        "変数",
+        "修正",
+        "気づく"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n3-2",
+      "episode_number": 15,
+      "location": "Phòng họp của khách hàng Mirai Tech, quận Minato",
+      "characters": [
+        "Minh",
+        "Kenji",
+        "Suzuki (khách hàng)"
+      ],
+      "story_hook_vi": "Lần đầu Minh được phép ngồi dự cuộc họp với khách hàng, và nhiệm vụ của cậu chỉ là ghi biên bản. Dù vậy, từng câu khách hàng nói đều mang nhiều tầng ý nghĩa mà cậu chưa đọc ra hết.",
+      "scene_dialogue": [
+        {
+          "speaker": "Suzuki (khách hàng)",
+          "native": "{今回|こんかい}の{機能|きのう}ですが、{来月|らいげつ}までに{間|ま}に{合|あ}いそうでしょうか。",
+          "reading": "こんかいのきのうですが、らいげつまでにまにあいそうでしょうか。",
+          "vi": "Về tính năng lần này, liệu có kịp trước tháng sau không ạ?",
+          "nuance_note_vi": "Khách hàng hỏi gián tiếp bằng 「〜そうでしょうか」để không gây áp lực, nhưng thực chất đang yêu cầu cam kết."
+        },
+        {
+          "speaker": "Kenji",
+          "native": "はい、{可能|かのう}だと{思|おも}います。ただ、{正確|せいかく}な{日程|にってい}は{確認|かくにん}してから、{明日|あした}までにご{連絡|れんらく}します。",
+          "reading": "はい、かのうだとおもいます。ただ、せいかくなにっていはかくにんしてから、あしたまでにごれんらくします。",
+          "vi": "Vâng, tôi nghĩ là có thể. Tuy nhiên, về lịch trình chính xác, chúng tôi sẽ kiểm tra rồi liên lạc lại trước ngày mai.",
+          "nuance_note_vi": "Kenji trả lời một phần rồi hẹn thời hạn cụ thể. 「ただ」giúp nêu điều kiện mà không phủ định câu trả lời."
+        },
+        {
+          "speaker": "Minh",
+          "native": "{議事録|ぎじろく}は{私|わたし}が{作|つく}って、{今日中|きょうじゅう}に{皆|みな}さんに{送|おく}っておきます。",
+          "reading": "ぎじろくはわたしがつくって、きょうじゅうにみなさんにおくっておきます。",
+          "vi": "Biên bản họp em sẽ viết và gửi cho mọi người ngay trong hôm nay.",
+          "nuance_note_vi": "〜ておきます là hành động chuẩn bị trước. Đề xuất việc cụ thể kèm thời hạn cho thấy sự chủ động."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Họp với khách hàng: không trả lời vội, luôn có biên bản",
+        "insight_vi": "Ở Nhật, trả lời ngay tại chỗ những điều chưa chắc chắn bị coi là rủi ro, nên người ta hay nói 「持ち帰って確認します」(mang về kiểm tra). Biên bản họp (議事録) được gửi trong ngày để hai bên thống nhất những gì đã nói. Việc viết biên bản thường giao cho người mới và là cơ hội học cách cả team làm việc.",
+        "etiquette_do": "Ghi lại quyết định, người phụ trách và thời hạn; gửi biên bản trong ngày; nếu không chắc thì nói sẽ xác nhận rồi trả lời lại.",
+        "etiquette_dont": "Đừng hứa \"được ạ\" ngay tại chỗ khi chưa kiểm tra, đừng chen ngang khi người lớn tuổi hơn đang nói."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Trả lời \"Dạ được\" ngay lập tức",
+        "wrong_example": "はい、全部できます。",
+        "right_example": "確認してから、明日までにお返事いたします。",
+        "why_vi": "Tiếng Việt coi việc đáp \"Dạ được ạ\" là thái độ tích cực. Trong tiếng Nhật, câu trả lời không có điều kiện bị coi là lời hứa chắc chắn; nếu sau đó không giữ được sẽ mất lòng tin lớn."
+      },
+      "thematic_keywords": [
+        "議事録",
+        "日程",
+        "確認",
+        "持ち帰る",
+        "客先"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n3-3",
+      "episode_number": 16,
+      "location": "Quán izakaya gần ga Shinjuku – tiệc 飲み会 sau khi hoàn thành sprint",
+      "characters": [
+        "Minh",
+        "Kenji",
+        "Tanaka-buchou"
+      ],
+      "story_hook_vi": "Sau sprint khó nhất, cả team kéo nhau đến một quán izakaya, và Minh không biết nên ngồi ở đâu hay rót bia cho ai trước. Cậu nhận ra bàn nhậu là nơi cấp trên nhìn con người thật của nhân viên.",
+      "scene_dialogue": [
+        {
+          "speaker": "Kenji",
+          "native": "{遠慮|えんりょ}しないで、{好|す}きなものを{注文|ちゅうもん}していいよ。",
+          "reading": "えんりょしないで、すきなものをちゅうもんしていいよ。",
+          "vi": "Đừng ngại, em cứ gọi món em thích nhé.",
+          "nuance_note_vi": "「遠慮しないで」nghe khuyến khích nhưng cũng nên hỏi ý kiến xung quanh khi gọi món chia sẻ."
+        },
+        {
+          "speaker": "Minh",
+          "native": "ありがとうございます。じゃあ、お{言葉|ことば}に{甘|あま}えて、いただきます。",
+          "reading": "ありがとうございます。じゃあ、おことばにあまえて、いただきます。",
+          "vi": "Em cảm ơn anh. Vậy em xin nhận lòng tốt của anh ạ.",
+          "nuance_note_vi": "「お言葉に甘えて」là cách nhận lời mời một cách khiêm tốn, rất tự nhiên trong tiệc."
+        },
+        {
+          "speaker": "Tanaka-buchou",
+          "native": "ミンさん、{最近|さいきん}{頑張|がんば}っているね。でも、{無理|むり}をしすぎないようにね。",
+          "reading": "みんさん、さいきんがんばっているね。でも、むりをしすぎないようにね。",
+          "vi": "Minh này, dạo này em cố gắng nhiều đấy. Nhưng đừng cố quá sức nhé.",
+          "nuance_note_vi": "Cấp trên khen trước rồi nhắc nhở nhẹ. 「〜すぎないように」là cách quan tâm, không phải chê trách."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "飲み会: bia đầu tiên, lượt rót, và huyền thoại 無礼講",
+        "insight_vi": "Tiệc công ty thường bắt đầu bằng 「とりあえずビール」và cùng 乾杯 trước khi uống. Người trẻ hay rót đồ uống cho cấp trên và nhận đồ uống bằng hai tay. Dù có lúc cấp trên nói 「無礼講」(không câu nệ cấp bậc), đó chưa bao giờ có nghĩa là bạn được nói thoải mái như bạn bè.",
+        "etiquette_do": "Chờ 乾杯 rồi mới uống, rót cho người trên, nhận ly bằng hai tay; nếu không uống rượu thì lịch sự nói 「お茶をお願いします」.",
+        "etiquette_dont": "Đừng uống trước khi cụng ly, đừng phàn nàn về công ty hoặc cấp trên, và đừng hiểu 無礼講 là có thể nói gì cũng được."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Dùng 「ご苦労様」 với cấp trên",
+        "wrong_example": "田中部長、ご苦労様でした。",
+        "right_example": "田中部長、お疲れ様でした。",
+        "why_vi": "Người Việt thấy 「苦労」giống \"khổ lao\" và nghĩ đó là lời cảm ơn trang trọng. Thực tế 「ご苦労様」được người trên nói với người dưới; với cấp trên hoặc đồng nghiệp phải dùng 「お疲れ様です」."
+      },
+      "thematic_keywords": [
+        "飲み会",
+        "乾杯",
+        "遠慮",
+        "無礼講",
+        "お疲れ様"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n3-4",
+      "episode_number": 17,
+      "location": "Sân futsal trong nhà gần ga Shin-Yokohama",
+      "characters": [
+        "Minh",
+        "Yuta (bạn mới)"
+      ],
+      "story_hook_vi": "Khỏi cúm, nộp xong báo cáo tuần, Minh quyết định thoát khỏi vòng 'nhà, công ty, konbini' bằng cách tham gia một nhóm futsal cho người đi làm. Sau trận đấu, Yuta buông một câu rủ đi nhậu, và Minh phải đoán đó là lời mời thật hay chỉ là câu xã giao.",
+      "scene_dialogue": [
+        {
+          "speaker": "Yuta",
+          "native": "ミンさん、うまいね！{今度|こんど}{飲|の}みに{行|い}こうよ。",
+          "reading": "ミンさん、うまいね！こんどのみにいこうよ。",
+          "vi": "Minh đá hay ghê! Hôm nào đi nhậu đi.",
+          "nuance_note_vi": "今度 (hôm nào đó) trong lời rủ thường là câu xã giao (社交辞令), chưa chắc đã là hẹn thật."
+        },
+        {
+          "speaker": "Minh",
+          "native": "ぜひ！じゃあ、{来週|らいしゅう}の{金曜日|きんようび}はどうですか。LINE{交換|こうかん}しませんか。",
+          "reading": "ぜひ！じゃあ、らいしゅうのきんようびはどうですか。ラインこうかんしませんか。",
+          "vi": "Nhất định rồi! Vậy thứ Sáu tuần sau được không? Mình trao đổi LINE nhé?",
+          "nuance_note_vi": "Đưa ra ngày cụ thể là cách lịch sự để biến câu xã giao thành cuộc hẹn thật."
+        },
+        {
+          "speaker": "Yuta",
+          "native": "お、{話|はなし}が{早|はや}いね。いいよ、QRコード{出|だ}すね。",
+          "reading": "お、はなしがはやいね。いいよ、キューアールコードだすね。",
+          "vi": "Ồ, nhanh gọn ghê. Được thôi, để tôi mở mã QR.",
+          "nuance_note_vi": "話が早い là lời khen kiểu 'dứt khoát, khỏi vòng vo', cho thấy Yuta thật sự muốn kết bạn."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "今度 và 社交辞令: lời mời thật hay xã giao?",
+        "insight_vi": "Câu '今度飲みに行きましょう' có thể chỉ là phép lịch sự để kết thúc cuộc trò chuyện vui vẻ; lời mời thật thường đi kèm ngày giờ hoặc bước tiếp theo như trao đổi LINE. Một rào cản khác là chuyển từ kính ngữ sang nói thân mật (タメ口), thường xảy ra khi một bên đề nghị 'タメ口でいいよ'.",
+        "etiquette_do": "Nếu muốn hẹn thật, đề xuất ngày cụ thể; chờ đối phương gợi ý chuyển sang タメ口.",
+        "etiquette_dont": "Không coi mọi câu 今度 là lời hứa rồi thấy bị 'lật kèo'; không tự ý nói trống không với người mới quen."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "'Làm bạn với mình nhé' thành 友達になってください",
+        "wrong_example": "{私|わたし}と{友達|ともだち}になってください。",
+        "right_example": "よかったら、LINE{交換|こうかん}しませんか。",
+        "why_vi": "Người Việt hay nói thẳng 'làm bạn nhé', nhưng giữa người lớn Nhật, câu 友達になってください nghe trịnh trọng như tỏ tình hoặc như trẻ con. Người Nhật làm bạn qua hành động: trao LINE, rủ đi chơi lần nữa."
+      },
+      "thematic_keywords": [
+        "今度 (こんど)",
+        "飲み会 (のみかい)",
+        "交換 (こうかん)",
+        "友達 (ともだち)",
+        "社交辞令 (しゃこうじれい)"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n2-1",
+      "episode_number": 18,
+      "location": "Phòng họp công ty khách hàng Minato Butsuryu (công ty hư cấu), Shinagawa, Tokyo",
+      "characters": [
+        "Minh",
+        "Sato (chị Sato)",
+        "Takahashi-bucho (trưởng phòng phía khách hàng)"
+      ],
+      "story_hook_vi": "Hai năm sau, Minh đã là nhân viên chính thức và lần đầu được chị Sato dẫn đi gặp khách hàng lớn, một công ty logistics ở Shinagawa. Hộp danh thiếp mới in còn thơm mùi giấy, nhưng chỉ một động tác sai thứ tự khi trao danh thiếp cũng có thể khiến ấn tượng đầu tiên đổ vỡ.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "{初|はじ}めまして。{株式会社|かぶしきがいしゃ}ベイテックのミンと{申|もう}します。",
+          "reading": "はじめまして。かぶしきがいしゃベイテックのミンともうします。",
+          "vi": "Hân hạnh được gặp ông. Tôi là Minh, công ty cổ phần Baytech.",
+          "nuance_note_vi": "Người có vị trí thấp hơn (bên bán, cấp dưới) chủ động trao danh thiếp trước và nói rõ tên công ty kèm tên mình."
+        },
+        {
+          "speaker": "Takahashi-bucho",
+          "native": "{頂戴|ちょうだい}いたします。ミンさん、{日本語|にほんご}がお{上手|じょうず}ですね。",
+          "reading": "ちょうだいいたします。ミンさん、にほんごがおじょうずですね。",
+          "vi": "Xin nhận ạ. Anh Minh nói tiếng Nhật giỏi quá.",
+          "nuance_note_vi": "頂戴いたします là câu chuẩn khi nhận danh thiếp; lời khen tiếng Nhật thường là phép xã giao để phá băng."
+        },
+        {
+          "speaker": "Minh",
+          "native": "いえいえ、まだまだ{勉強中|べんきょうちゅう}です。{本日|ほんじつ}はお{時間|じかん}をいただき、ありがとうございます。",
+          "reading": "いえいえ、まだまだべんきょうちゅうです。ほんじつはおじかんをいただき、ありがとうございます。",
+          "vi": "Dạ không, tôi vẫn đang học thêm ạ. Hôm nay cảm ơn ông đã dành thời gian.",
+          "nuance_note_vi": "Khiêm tốn từ chối lời khen rồi chuyển ngay sang cảm ơn là cách đáp an toàn nhất."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "名刺交換: danh thiếp là 'bộ mặt' của người đối diện",
+        "insight_vi": "Khi trao danh thiếp, hai tay cầm, chữ quay về phía người nhận, người ở vị thế thấp hơn trao trước và giữ danh thiếp mình thấp hơn của đối phương. Trong cuộc họp, danh thiếp nhận được đặt trên bàn, thường đặt lên hộp danh thiếp (名刺入れ), xếp theo vị trí chỗ ngồi để nhớ tên; khách ngồi ở vị trí trang trọng xa cửa (上座).",
+        "etiquette_do": "Chuẩn bị đủ danh thiếp trong hộp, đứng dậy khi trao, đọc tên người kia và đặt danh thiếp lên bàn suốt buổi họp.",
+        "etiquette_dont": "Không viết ghi chú lên danh thiếp trước mặt khách, không nhét ngay vào túi quần hay ví."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "'Rất vui được gặp' thành 会えてうれしいです",
+        "wrong_example": "{高橋|たかはし}{部長|ぶちょう}、{会|あ}えてうれしいです。",
+        "right_example": "お{目|め}にかかれて{光栄|こうえい}です。どうぞよろしくお{願|ねが}いいたします。",
+        "why_vi": "Người Việt dịch 'rất vui được gặp anh' thành 会えてうれしい, nghe như gặp lại bạn thân hoặc người yêu. Với khách hàng lần đầu, dùng お目にかかれて光栄です hoặc đơn giản là よろしくお願いいたします."
+      },
+      "thematic_keywords": [
+        "名刺交換 (めいしこうかん)",
+        "頂戴する (ちょうだいする)",
+        "本日 (ほんじつ)",
+        "御社 (おんしゃ)",
+        "上座 (かみざ)"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n2-2",
+      "episode_number": 19,
+      "location": "Văn phòng Yokohama, đêm trước buổi đề xuất",
+      "characters": [
+        "Minh",
+        "Sato (chị Sato)"
+      ],
+      "story_hook_vi": "Để chuẩn bị đề xuất hệ thống điều phối xe cho Minato Butsuryu, Minh phải đọc một báo cáo thị trường logistics dày đặc chữ Hán và lối viết rào đón. Một con số về giờ làm thêm của tài xế xe tải bỗng trở thành chìa khóa cho toàn bộ bài thuyết trình.",
+      "scene_dialogue": [
+        {
+          "speaker": "Sato",
+          "native": "このレポートによると、{物流|ぶつりゅう}{業界|ぎょうかい}は{人手不足|ひとでぶそく}が{深刻化|しんこくか}する{一方|いっぽう}だそうよ。",
+          "reading": "このレポートによると、ぶつりゅうぎょうかいはひとでぶそくがしんこくかするいっぽうだそうよ。",
+          "vi": "Theo báo cáo này thì ngành logistics thiếu người ngày càng trầm trọng đấy.",
+          "nuance_note_vi": "〜一方だ diễn tả xu hướng chỉ đi theo một chiều (thường là xấu đi), rất hay gặp trong báo cáo."
+        },
+        {
+          "speaker": "Minh",
+          "native": "ドライバーの{残業規制|ざんぎょうきせい}の{強化|きょうか}に{伴|ともな}い、{配送|はいそう}コストも{上昇|じょうしょう}しているようです。",
+          "reading": "ドライバーのざんぎょうきせいのきょうかにともない、はいそうコストもじょうしょうしているようです。",
+          "vi": "Cùng với việc siết giới hạn làm thêm giờ của tài xế, chi phí vận chuyển cũng có vẻ đang tăng.",
+          "nuance_note_vi": "〜に伴い là văn phong báo cáo, nối hai biến đổi xảy ra song song; ようです giữ thái độ thận trọng."
+        },
+        {
+          "speaker": "Sato",
+          "native": "それを{踏|ふ}まえて、うちの{配車|はいしゃ}システムの{提案|ていあん}を{練|ね}り{直|なお}しましょう。",
+          "reading": "それをふまえて、うちのはいしゃシステムのていあんをねりなおしましょう。",
+          "vi": "Dựa trên điều đó, mình làm lại đề xuất hệ thống điều phối xe của công ty mình nhé.",
+          "nuance_note_vi": "〜を踏まえて (dựa trên, căn cứ vào) là cụm từ không thể thiếu trong họp hành ở công ty Nhật."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "'Vấn đề năm 2024' và nghệ thuật viết rào đón",
+        "insight_vi": "Từ tháng 4/2024, giờ làm thêm của tài xế xe tải ở Nhật bị giới hạn 960 giờ mỗi năm, làm dấy lên lo ngại thiếu năng lực vận chuyển, được gọi là '物流の2024年問題'. Báo cáo thị trường Nhật hiếm khi khẳng định chắc chắn, mà dùng các cụm như 〜とみられる, 〜見込みだ, 〜と考えられる để thể hiện mức độ tin cậy của dữ liệu.",
+        "etiquette_do": "Khi tóm tắt cho khách, nói kết luận trước rồi dẫn số liệu, giữ nguyên mức độ rào đón như bản gốc.",
+        "etiquette_dont": "Không biến 〜見込み (dự kiến) thành 'chắc chắn sẽ' khi dịch hoặc thuyết trình."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "'Tăng mạnh' thành 強く増える",
+        "wrong_example": "{配送|はいそう}コストが{強|つよ}く{増|ふ}えました。",
+        "right_example": "{配送|はいそう}コストが{大幅|おおはば}に{増加|ぞうか}しました。",
+        "why_vi": "Người Việt dịch 'tăng mạnh' theo từng chữ thành 強く増える, một kết hợp từ không tự nhiên. Văn báo cáo dùng 大幅に増加する hoặc 急増する; 強く đi với cảm xúc, ý chí chứ không đi với số liệu."
+      },
+      "thematic_keywords": [
+        "物流 (ぶつりゅう)",
+        "人手不足 (ひとでぶそく)",
+        "上昇 (じょうしょう)",
+        "踏まえる (ふまえる)",
+        "見込み (みこみ)"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n2-3",
+      "episode_number": 20,
+      "location": "Phòng họp công ty Minato Butsuryu, Shinagawa",
+      "characters": [
+        "Minh",
+        "Sato (chị Sato)",
+        "Takahashi-bucho (trưởng phòng phía khách hàng)"
+      ],
+      "story_hook_vi": "Buổi thuyết trình trôi chảy, trưởng phòng Takahashi gật gù và kết thúc bằng câu 'chúng tôi sẽ xem xét'. Minh bước ra khỏi phòng họp lâng lâng như vừa chốt hợp đồng, cho đến khi chị Sato chỉ ra một chi tiết cậu hoàn toàn bỏ lỡ.",
+      "scene_dialogue": [
+        {
+          "speaker": "Takahashi-bucho",
+          "native": "{大変|たいへん}{興味深|きょうみぶか}いご{提案|ていあん}ですね。{社内|しゃない}で{検討|けんとう}させていただきます。",
+          "reading": "たいへんきょうみぶかいごていあんですね。しゃないでけんとうさせていただきます。",
+          "vi": "Một đề xuất rất thú vị. Chúng tôi xin phép xem xét trong nội bộ.",
+          "nuance_note_vi": "検討させていただきます có thể là xem xét thật, nhưng cũng thường là cách từ chối mềm mà không làm mất lòng."
+        },
+        {
+          "speaker": "Minh",
+          "native": "{佐藤|さとう}さん、{手応|てごた}えありましたね！",
+          "reading": "さとうさん、てごたえありましたね！",
+          "vi": "Chị Sato, có vẻ thuận lợi rồi chị nhỉ!",
+          "nuance_note_vi": "手応えがある nghĩa là cảm thấy có kết quả, có phản hồi tích cực, thể hiện Minh đang quá lạc quan."
+        },
+        {
+          "speaker": "Sato",
+          "native": "どうかな。{価格|かかく}の{話|はなし}になった{途端|とたん}、{部長|ぶちょう}の{表情|ひょうじょう}が{曇|くも}ったでしょう。",
+          "reading": "どうかな。かかくのはなしになったとたん、ぶちょうのひょうじょうがくもったでしょう。",
+          "vi": "Chưa chắc đâu. Vừa nói đến giá là mặt trưởng phòng sầm lại, em thấy không.",
+          "nuance_note_vi": "〜た途端 (ngay khi vừa) dùng cho phản ứng bất ngờ; người Nhật đọc tín hiệu qua nét mặt hơn là lời nói."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "検討します: 'xem xét' hay 'thôi nhé'?",
+        "insight_vi": "Trong kinh doanh ở Nhật, 検討します hay 前向きに検討します có thể là cách từ chối mà không cần nói 'không', nhất là khi đối phương không hẹn bước tiếp theo hay thời hạn trả lời. Quyết định cũng thường không nằm ở người đang ngồi họp mà phải qua quy trình phê duyệt nội bộ (稟議) với nhiều con dấu.",
+        "etiquette_do": "Lịch sự hỏi về bước tiếp theo, thời điểm phản hồi và các mối lo ngại để hiểu mức độ quan tâm thật.",
+        "etiquette_dont": "Không ép đối phương trả lời 'có hay không' ngay tại bàn họp."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "Nói 考えておきます khi muốn đồng ý",
+        "wrong_example": "（{前向|まえむ}きなつもりで）{考|かんが}えておきます。",
+        "right_example": "ぜひ{前向|まえむ}きに{進|すす}めさせていただきます。",
+        "why_vi": "Người Việt nói 'để tôi suy nghĩ thêm' khi thực sự đang cân nhắc, nhưng trong tai người Nhật, 考えておきます thường là từ chối khéo. Nếu bạn muốn đồng ý, hãy nói rõ ý tích cực."
+      },
+      "thematic_keywords": [
+        "検討 (けんとう)",
+        "提案 (ていあん)",
+        "手応え (てごたえ)",
+        "途端 (とたん)",
+        "稟議 (りんぎ)"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n2-4",
+      "episode_number": 21,
+      "location": "Quán cà phê gần ga Shinagawa, giờ nghỉ trưa",
+      "characters": [
+        "Minh",
+        "Kobayashi (nhân viên trẻ phía khách hàng)"
+      ],
+      "story_hook_vi": "Không muốn để thương vụ chìm vào im lặng, Minh hẹn uống cà phê với Kobayashi, nhân viên trẻ bên khách hàng mà cậu quen từ buổi họp. Một câu 'chỉ nói ở đây thôi nhé' sẽ cho cậu biết vì sao trưởng phòng Takahashi do dự.",
+      "scene_dialogue": [
+        {
+          "speaker": "Minh",
+          "native": "{差|さ}し{支|つか}えなければ、{御社|おんしゃ}で{懸念|けねん}されている{点|てん}を{伺|うかが}えますか。",
+          "reading": "さしつかえなければ、おんしゃでけねんされているてんをうかがえますか。",
+          "vi": "Nếu không có gì bất tiện, anh có thể cho tôi biết những điểm quý công ty đang lo ngại không?",
+          "nuance_note_vi": "差し支えなければ là 'lời đệm' (クッション言葉) giúp câu hỏi nhạy cảm trở nên mềm mỏng."
+        },
+        {
+          "speaker": "Kobayashi",
+          "native": "ここだけの{話|はなし}ですが、{上|うえ}は{初期費用|しょきひよう}がネックだと{考|かんが}えているようです。",
+          "reading": "ここだけのはなしですが、うえはしょきひようがネックだとかんがえているようです。",
+          "vi": "Chỉ nói ở đây thôi nhé, cấp trên đang thấy chi phí ban đầu là vướng mắc.",
+          "nuance_note_vi": "ここだけの話 báo hiệu thông tin không chính thức; ネック (nút thắt cổ chai) là từ rất hay dùng trong công sở."
+        },
+        {
+          "speaker": "Minh",
+          "native": "{貴重|きちょう}な{情報|じょうほう}をありがとうございます。それなら{段階的|だんかいてき}な{導入|どうにゅう}もご{提案|ていあん}できるかもしれません。",
+          "reading": "きちょうなじょうほうをありがとうございます。それならだんかいてきなどうにゅうもごていあんできるかもしれません。",
+          "vi": "Cảm ơn anh vì thông tin quý giá. Nếu vậy, có lẽ chúng tôi có thể đề xuất triển khai theo từng giai đoạn.",
+          "nuance_note_vi": "かもしれません giúp Minh đưa ý tưởng ra mà chưa cam kết, để còn bàn trong nội bộ."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "根回し: quyết định được đưa ra trước cuộc họp",
+        "insight_vi": "根回し (nghĩa gốc là đào quanh rễ cây trước khi bứng) là việc trao đổi riêng, thăm dò và lấy đồng thuận từ những người liên quan trước cuộc họp chính thức. Trong nhiều công ty Nhật, cuộc họp chủ yếu để xác nhận điều đã được thống nhất ngầm, còn một đề xuất bất ngờ tại bàn họp dễ bị gác lại.",
+        "etiquette_do": "Chia sẻ bản nháp sớm với người có ảnh hưởng, lắng nghe lo ngại và điều chỉnh trước buổi họp.",
+        "etiquette_dont": "Không 'tung bất ngờ' một thay đổi lớn trước mặt người quyết định ngay trong cuộc họp."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "'Quý công ty' thành 貴社 khi nói",
+        "wrong_example": "{貴社|きしゃ}の{懸念点|けねんてん}を{教|おし}えてください。",
+        "right_example": "{御社|おんしゃ}のご{懸念|けねん}を{伺|うかが}ってもよろしいでしょうか。",
+        "why_vi": "Người Việt dịch 'quý công ty' sát từng chữ thành 貴社 (quý xã). 貴社 chỉ dùng trong văn viết như email, thư từ; khi nói phải dùng 御社, và 教えてください cũng quá thẳng với khách hàng."
+      },
+      "thematic_keywords": [
+        "根回し (ねまわし)",
+        "懸念 (けねん)",
+        "伺う (うかがう)",
+        "初期費用 (しょきひよう)",
+        "段階的 (だんかいてき)"
+      ]
+    },
+    {
+      "unit_id": "unit-ja-n2-5",
+      "episode_number": 22,
+      "location": "Phòng họp công ty Minato Butsuryu, Shinagawa, buổi đàm phán cuối",
+      "characters": [
+        "Minh",
+        "Sato (chị Sato)",
+        "Takahashi-bucho (trưởng phòng phía khách hàng)"
+      ],
+      "story_hook_vi": "Buổi họp quyết định: trưởng phòng Takahashi thẳng thắn nói báo giá khó được duyệt. Thay vì hạ giá, Minh tung ra phương án triển khai từng giai đoạn mà cậu đã âm thầm chuẩn bị nhờ buổi cà phê với Kobayashi, khép lại hành trình từ cậu sinh viên mù chữ kana ở Narita.",
+      "scene_dialogue": [
+        {
+          "speaker": "Takahashi-bucho",
+          "native": "{正直|しょうじき}に{申|もう}し{上|あ}げて、このお{見積|みつ}もりでは{稟議|りんぎ}を{通|とお}すのは{難|むずか}しいかと。",
+          "reading": "しょうじきにもうしあげて、このおみつもりではりんぎをとおすのはむずかしいかと。",
+          "vi": "Nói thật với anh, với báo giá này thì khó mà qua được khâu phê duyệt.",
+          "nuance_note_vi": "Câu bỏ lửng 〜かと (思います) làm lời từ chối bớt gay gắt, nhưng 難しい ở đây gần như là 'không'."
+        },
+        {
+          "speaker": "Minh",
+          "native": "おっしゃる{通|とお}りです。そこで、{第一|だいいち}{段階|だんかい}は{倉庫|そうこ}{一|ひと}つに{絞|しぼ}って{導入|どうにゅう}するのはいかがでしょうか。",
+          "reading": "おっしゃるとおりです。そこで、だいいちだんかいはそうこひとつにしぼってどうにゅうするのはいかがでしょうか。",
+          "vi": "Ông nói rất đúng. Vì vậy, giai đoạn đầu mình chỉ triển khai ở một kho thì ông thấy thế nào ạ?",
+          "nuance_note_vi": "Đồng tình trước (おっしゃる通りです) rồi mới đưa phương án thay thế giúp đối phương giữ thể diện."
+        },
+        {
+          "speaker": "Takahashi-bucho",
+          "native": "なるほど、それなら{初期費用|しょきひよう}を{抑|おさ}えられますね。{前向|まえむ}きに{上|うえ}と{調整|ちょうせい}してみます。",
+          "reading": "なるほど、それならしょきひようをおさえられますね。まえむきにうえとちょうせいしてみます。",
+          "vi": "Ra vậy, như thế thì giảm được chi phí ban đầu. Tôi sẽ tích cực trao đổi với cấp trên.",
+          "nuance_note_vi": "Lần này có 前向きに cùng một hành động cụ thể (上と調整), đây là tín hiệu tích cực thật sự."
+        }
+      ],
+      "cultural_spotlight": {
+        "title_vi": "Đàm phán kiểu Nhật: không nói 'không', hãy đưa phương án thay thế",
+        "insight_vi": "Người Nhật hiếm khi nói thẳng 'không', mà dùng 難しい, 厳しい hay câu bỏ lửng; bên bán khéo léo sẽ đưa ra phương án thay thế (代替案) để đối phương có thể mang về trình cấp trên mà không mất mặt. Hạ giá mạnh ngay tại bàn có thể khiến khách nghi ngờ báo giá ban đầu bị đội lên.",
+        "etiquette_do": "Chuẩn bị sẵn 2 đến 3 phương án, đồng tình với lo ngại của khách trước khi đề xuất.",
+        "etiquette_dont": "Không ép ký ngay tại chỗ, không giảm giá sâu ngay lần đầu bị từ chối."
+      },
+      "vietnamese_trap": {
+        "trap_title_vi": "'Anh nói đúng' thành あなたは正しいです",
+        "wrong_example": "{高橋|たかはし}さん、あなたは{正|ただ}しいです。",
+        "right_example": "おっしゃる{通|とお}りです。",
+        "why_vi": "Người Việt dịch thẳng 'anh nói đúng', nhưng あなたは正しいです vừa dùng あなた với khách, vừa nghe như mình đang chấm điểm đối phương. Cách đồng tình chuẩn trong kinh doanh là おっしゃる通りです."
+      },
+      "thematic_keywords": [
+        "見積もり (みつもり)",
+        "稟議 (りんぎ)",
+        "代替案 (だいたいあん)",
+        "導入 (どうにゅう)",
+        "調整 (ちょうせい)"
+      ]
+    }
+  ]
+}

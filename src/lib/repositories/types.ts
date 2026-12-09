@@ -8,6 +8,7 @@ import type {
   GoalType,
   GrammarPoint,
   JourneyCourseTree,
+  KanjiEntry,
   LanguageCode,
   LearningPreferences,
   Lesson,
@@ -28,6 +29,48 @@ export interface UserSessionContext {
   userLanguages: UserLanguage[];
   preferences: LearningPreferences;
   statistics: Record<LanguageCode, UserStatistics>;
+}
+
+export interface DashboardTelemetry {
+  plan: "free" | "premium_monthly" | "premium_yearly";
+  skillBalance: Array<{
+    key: "lessons" | "vocabulary" | "story" | "practice" | "nuance";
+    label: string;
+    score: number;
+    detail: string;
+  }>;
+  memoryDistribution: {
+    newCount: number;
+    learningCount: number;
+    reviewCount: number;
+    relearningCount: number;
+    totalCards: number;
+    totalReviews: number;
+    retentionRate: number;
+  };
+  topicCoverage: Array<{
+    slug: string;
+    label_vi: string;
+    totalWords: number;
+    savedWords: number;
+  }>;
+  catalogTotals: {
+    vocabCount: number;
+    grammarCount: number;
+    kanjiCount: number;
+    lessonCount: number;
+    completedLessonsCount: number;
+    storyCount: number;
+    completedStoriesCount: number;
+    topicCount: number;
+  };
+  activitySummary: {
+    weeklyTotalMinutes: number;
+    weeklyGoalMinutes: number;
+    avgAccuracy: number;
+    gamesPlayed: number;
+    examsCompleted: number;
+  };
 }
 
 export interface DashboardPayload {
@@ -51,6 +94,7 @@ export interface DashboardPayload {
     completed: boolean;
     xpReward: number;
   };
+  telemetry: DashboardTelemetry;
 }
 
 export interface LessonDetailPayload {
@@ -156,8 +200,42 @@ export interface EastoryRepository {
       query?: string;
       levelTag?: string;
       bookmarkedOnly?: boolean;
+      page?: number;
+      limit?: number;
     }
   ): Promise<Array<VocabularyItem & { userState: UserVocabularyState | null }>>;
+  getVocabularyPage(
+    userId: string,
+    filters: {
+      languageCode: LanguageCode;
+      query?: string;
+      levelTag?: string;
+      topicSlug?: string;
+      bookmarkedOnly?: boolean;
+      page?: number;
+      limit?: number;
+    }
+  ): Promise<{
+    items: Array<VocabularyItem & { userState: UserVocabularyState | null }>;
+    total: number;
+    page: number;
+    totalPages: number;
+    availableLevels: string[];
+    availableTopics: Array<{ slug: string; label_vi: string; count: number }>;
+  }>;
+  getGrammarAndKanji(filters: {
+    languageCode: LanguageCode;
+    levelTag?: string;
+    query?: string;
+    page?: number;
+    limit?: number;
+  }): Promise<{
+    grammar: GrammarPoint[];
+    grammarTotal: number;
+    kanji: KanjiEntry[];
+    kanjiTotal: number;
+  }>;
+  unlockCourse(userId: string, courseId: string): Promise<string | null>;
   toggleVocabularyState(
     userId: string,
     vocabularyId: string,

@@ -3,47 +3,93 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #F7F6F2;
-  --surface: #FFFFFF;
-  --surface-subtle: #F0EDE6;
-  --text-primary: #202124;
-  --text-secondary: #777777;
-  --border: #E6E3DC;
-  --primary: #D94F45;
-  --primary-hover: #C24138;
-  --primary-soft: #FBECEB;
-  --success: #59866B;
-  --success-soft: #EBF3EE;
-  --warning: #D9A441;
-  --warning-soft: #FBF4E4;
-  --danger: #C83E37;
-  --danger-soft: #FCEAE9;
-  --ja-accent: #3F5E96;
-  --ja-soft: #EEF2F9;
-  --zh-accent: #C84B31;
-  --zh-soft: #FDF0ED;
+  --bg: #F4F0E8;
+  --surface: #FAF8F3;
+  --surface-subtle: #EAE4D8;
+  --text-primary: #141413;
+  --text-secondary: #68645D;
+  --border: #D8D1C4;
+  --primary: #C93B2B;
+  --primary-hover: #A92D20;
+  --primary-soft: #F5E1DE;
+  --success: #3F6D52;
+  --success-soft: #E3EDE7;
+  --warning: #B87B1E;
+  --warning-soft: #F6ECD7;
+  --danger: #B83126;
+  --danger-soft: #F7DFDD;
+  --ja-accent: #223B68;
+  --ja-soft: #E3E9F3;
+  --zh-accent: #B33B25;
+  --zh-soft: #F7E2DD;
 }
 
-.dark {
-  --bg: #0D0D0D;
-  --surface: #161616;
-  --surface-subtle: #1F1F1F;
-  --text-primary: #F5F5F5;
-  --text-secondary: #A1A1AA;
-  --border: #262626;
-  --primary: #E05D53;
-  --primary-hover: #EC6D64;
-  --primary-soft: #2D1817;
-  --success: #6A9A7D;
-  --success-soft: #17261D;
-  --warning: #E3B354;
-  --warning-soft: #2B2312;
-  --danger: #E0564F;
-  --danger-soft: #2F1716;
-  --ja-accent: #6E8EC9;
-  --ja-soft: #192130;
-  --zh-accent: #E2694F;
-  --zh-soft: #2E1A16;
+.dark,
+html[data-palette="sumi"] {
+  --bg: #0C0C0B;
+  --surface: #131312;
+  --surface-subtle: #1D1C1A;
+  --text-primary: #F2EFE9;
+  --text-secondary: #9C968B;
+  --border: #2A2825;
+  --primary: #E05A47;
+  --primary-hover: #ED6C59;
+  --primary-soft: #2C1715;
+  --success: #649979;
+  --success-soft: #15251C;
+  --warning: #D89E42;
+  --warning-soft: #292012;
+  --danger: #DC5444;
+  --danger-soft: #2B1514;
+  --ja-accent: #7394D0;
+  --ja-soft: #172030;
+  --zh-accent: #DF664F;
+  --zh-soft: #2B1714;
+}
+
+html[data-palette="ryokucha"] {
+  --bg: #EDF2EA;
+  --surface: #F7FAF4;
+  --surface-subtle: #E1E9DC;
+  --text-primary: #142019;
+  --text-secondary: #536358;
+  --border: #C7D4C0;
+  --primary: #23533A;
+  --primary-hover: #1A402C;
+  --primary-soft: #DCE9E1;
+  --success: #2C6B49;
+  --success-soft: #DDECE3;
+  --warning: #9C6A21;
+  --warning-soft: #F3E9D6;
+  --danger: #B34034;
+  --danger-soft: #F5DFDC;
+  --ja-accent: #23533A;
+  --ja-soft: #DDE9E1;
+  --zh-accent: #9C6A21;
+  --zh-soft: #F3E9D6;
+}
+
+html.dark[data-palette="aizome"],
+html[data-palette="aizome"] {
+  --bg: #090F1A;
+  --surface: #101929;
+  --surface-subtle: #18253A;
+  --text-primary: #EAF0FA;
+  --text-secondary: #8FA3C4;
+  --border: #243550;
+  --primary: #5B8DEF;
+  --primary-hover: #739FF4;
+  --primary-soft: #162642;
+  --success: #52B788;
+  --success-soft: #132C22;
+  --warning: #D8A24A;
+  --warning-soft: #2B2212;
+  --danger: #E06C53;
+  --danger-soft: #311916;
+  --ja-accent: #5B8DEF;
+  --ja-soft: #162642;
+  --zh-accent: #E06C53;
+  --zh-soft: #311916;
 }
 
 @theme inline {
@@ -67,6 +113,9 @@
   --color-zh: var(--zh-accent);
   --color-zh-soft: var(--zh-soft);
   --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-display), "Newsreader", Georgia, serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  --font-mincho: var(--font-mincho), "Shippori Mincho", "Noto Sans JP", serif;
   --font-jp: var(--font-noto-jp), "Noto Sans JP", sans-serif;
   --font-sc: var(--font-noto-sc), "Noto Sans SC", sans-serif;
 }
@@ -80,8 +129,22 @@ body {
   background-color: var(--bg);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  transition: background-color 280ms ease, color 280ms ease, border-color 280ms ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mincho {
+  font-family: var(--font-mincho);
 }
 
 .font-ja {
@@ -90,6 +153,18 @@ body {
 
 .font-zh {
   font-family: var(--font-sc);
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+.bg-archival-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 38%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
 /* Custom subtle scrollbar */
@@ -104,5 +179,5 @@ body {
 
 ::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: 9999px;
+  border-radius: 2px;
 }

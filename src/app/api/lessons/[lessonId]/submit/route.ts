@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { jsonError, requireSession } from "@/lib/api/helpers";
 import { getRepository } from "@/lib/repositories";
+import { awardRpgProgressAndSeal } from "@/lib/signature/passport-service";
 import { submitLessonSchema } from "@/lib/validation/schemas";
 
 export async function POST(
@@ -34,7 +35,14 @@ export async function POST(
       parsed.data.answers,
       parsed.data.durationSeconds
     );
-    return NextResponse.json(result);
+    const newlyUnlockedSeal = await awardRpgProgressAndSeal({
+      userId: ctx.profile.id,
+      languageCode: result.updatedStats.language_code,
+      reputationDelta: result.summary.accuracy >= 60 ? 6 : 2,
+      toneDelta: result.summary.accuracy >= 80 ? 8 : 3,
+      culturalDelta: 4,
+    });
+    return NextResponse.json({ ...result, newlyUnlockedSeal });
   } catch (err) {
     return jsonError(
       "SUBMIT_FAILED",
