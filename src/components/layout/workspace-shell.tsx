@@ -5,6 +5,7 @@ import {
   ClipboardCheck,
   Compass,
   Gamepad2,
+  Globe,
   GraduationCap,
   Headphones,
   Languages,
@@ -42,6 +43,7 @@ const CORE_NAV = [
   { href: "/writing", label: "Writing Studio", icon: PenTool },
   { href: "/listening", label: "Nghe & Nói", icon: Headphones },
   { href: "/story", label: "Story Mode", icon: ScrollText },
+  { href: "/immersion", label: "Tình huống thực tế", icon: Globe },
   { href: "/games", label: "Mini Games", icon: Gamepad2 },
   { href: "/cross-language", label: "Trung ↔ Nhật", icon: Languages },
   { href: "/exam", label: "Luyện thi", icon: ClipboardCheck },
@@ -101,7 +103,7 @@ export function WorkspaceShell({
 
   const handleThemeToggle = async () => {
     const nextTheme = theme === "light" ? "dark" : "light";
-    const nextPalette: EditorialPaletteId = nextTheme === "dark" ? "sumi" : "washi";
+    const nextPalette: EditorialPaletteId = nextTheme === "dark" ? "sumi" : "studio";
     setPalette(nextPalette);
     await fetch("/api/preferences", {
       method: "PATCH",
@@ -131,44 +133,36 @@ export function WorkspaceShell({
   const showAdminLink = isStaffRole(session.profile.role);
 
   return (
-    <div className="min-h-screen bg-background text-foreground bg-archival-grid">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Desktop Left Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-border bg-surface lg:flex">
         <div className="flex h-16 items-center justify-between border-b border-border px-5">
           <BrandLogo href="/dashboard" />
-          <div className="flex items-center gap-2">
-            <span className="font-mincho text-[11px] tracking-widest text-muted">
-              東物語
-            </span>
-            <button
-              type="button"
-              onClick={handleThemeToggle}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-border text-muted hover:text-foreground cursor-pointer"
-              aria-label="Đổi giao diện sáng/tối"
-            >
-              {theme === "dark" ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleThemeToggle}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted hover:text-foreground cursor-pointer"
+            aria-label="Đổi giao diện sáng hoặc tối"
+          >
+            {theme === "dark" ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
+          </button>
         </div>
 
         {/* Language Switcher */}
-        <div className="border-b border-border p-4">
-          <p className="mb-2 font-mono-tech text-[10px] font-medium uppercase tracking-widest text-muted">
-            PHIÊN BẢN NGÔN NGỮ
-          </p>
-          <div className="grid grid-cols-2 border border-border bg-surface-subtle p-0.5 rounded-[2px]">
+        <div className="border-b border-border p-4 space-y-3">
+          <div className="grid grid-cols-2 rounded-lg bg-surface-subtle p-1">
             <button
               type="button"
               disabled={switchingLang}
               onClick={() => handleLanguageSwitch("ja")}
               className={cn(
-                "rounded-[2px] px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                "rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                 activeLanguage === "ja"
-                  ? "bg-foreground text-surface"
+                  ? "bg-surface text-foreground shadow-xs"
                   : "text-muted hover:text-foreground"
               )}
             >
@@ -179,29 +173,27 @@ export function WorkspaceShell({
               disabled={switchingLang}
               onClick={() => handleLanguageSwitch("zh")}
               className={cn(
-                "rounded-[2px] px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                "rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                 activeLanguage === "zh"
-                  ? "bg-foreground text-surface"
+                  ? "bg-surface text-foreground shadow-xs"
                   : "text-muted hover:text-foreground"
               )}
             >
               <span className="font-zh mr-1">中文</span> Trung
             </button>
           </div>
-          <div className="mt-3 flex items-center justify-between gap-2">
-            <span className="font-mono-tech text-[10px] uppercase tracking-widest text-muted">
-              CHẤT LIỆU
-            </span>
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs text-muted">Bảng màu</span>
             <div className="flex items-center gap-1.5" role="group" aria-label="Chọn bảng màu giao diện">
               {EDITORIAL_PALETTES.map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   onClick={() => handlePaletteSelect(p.id)}
-                  title={`${p.labelVi} (${p.kanji})`}
+                  title={p.labelVi}
                   aria-label={`Giao diện ${p.labelVi}`}
                   className={cn(
-                    "h-5 w-5 rounded-[2px] border transition-transform cursor-pointer flex items-center justify-center",
+                    "h-5 w-5 rounded-full border transition-transform cursor-pointer flex items-center justify-center",
                     palette === p.id
                       ? "border-foreground scale-110 ring-1 ring-foreground"
                       : "border-border opacity-75 hover:opacity-100"
@@ -218,7 +210,7 @@ export function WorkspaceShell({
           </div>
         </div>
 
-        <nav className="flex-1 space-y-0.5 overflow-y-auto p-3">
+        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {CORE_NAV.map((item) => {
             const Icon = item.icon;
             const active =
@@ -228,13 +220,13 @@ export function WorkspaceShell({
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex items-center gap-2.5 border-l-2 px-3 py-1.5 text-sm transition-colors",
+                  "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors",
                   active
-                    ? "border-primary bg-surface-subtle/80 text-foreground font-medium"
-                    : "border-transparent text-muted hover:border-border hover:bg-surface-subtle/40 hover:text-foreground"
+                    ? "bg-primary-soft/60 text-primary font-medium"
+                    : "text-muted hover:bg-surface-subtle hover:text-foreground"
                 )}
               >
-                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <Icon className="h-4 w-4 shrink-0" />
                 <span>{item.label}</span>
               </Link>
             );
@@ -244,7 +236,7 @@ export function WorkspaceShell({
             <Link
               href="/admin"
               className={cn(
-                "mt-2 flex items-center gap-2.5 rounded-[2px] px-3 py-1.5 text-sm font-medium transition-colors",
+                "mt-2 flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 pathname.startsWith("/admin")
                   ? "bg-primary-soft text-primary"
                   : "text-muted hover:bg-surface-subtle hover:text-foreground"

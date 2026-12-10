@@ -24,8 +24,8 @@ function applyPaletteToDom(paletteId: EditorialPaletteId) {
 export function readStoredPalette(fallbackPolarity: "light" | "dark"): EditorialPaletteId {
   if (typeof window !== "undefined") {
     try {
-      const saved = localStorage.getItem(PALETTE_STORAGE_KEY) as EditorialPaletteId | null;
-      if (saved === "washi" || saved === "ryokucha" || saved === "sumi" || saved === "aizome") {
+      const saved = localStorage.getItem(PALETTE_STORAGE_KEY) as string | null;
+      if (saved === "studio" || saved === "ryokucha" || saved === "sumi" || saved === "aizome") {
         if (getPaletteMeta(saved).polarity === fallbackPolarity) {
           return saved;
         }
@@ -34,7 +34,7 @@ export function readStoredPalette(fallbackPolarity: "light" | "dark"): Editorial
       // Ignore storage restriction
     }
   }
-  return fallbackPolarity === "dark" ? "sumi" : "washi";
+  return fallbackPolarity === "dark" ? "sumi" : "studio";
 }
 
 interface AppUIState {
@@ -59,7 +59,7 @@ interface AppUIState {
 export const useAppStore = create<AppUIState>((set, get) => ({
   activeLanguage: "ja",
   theme: "light",
-  palette: "washi",
+  palette: "studio",
   showPinyin: true,
   showFurigana: true,
   showRomaji: true,

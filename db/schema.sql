@@ -434,6 +434,37 @@ create table if not exists user_hanko_seals (
   primary key (user_id, seal_id)
 );
 
+create table if not exists cultural_situations (
+  id text primary key,
+  language_code text not null references languages(code) on delete cascade,
+  seq_number int not null,
+  title_vi text not null,
+  topic_category text not null,
+  level_tag text not null default 'Sơ cấp',
+  setting_vi text not null,
+  key_phrase text not null,
+  key_reading text not null,
+  key_meaning_vi text not null,
+  grammar_note_vi text not null,
+  tip_vi text not null,
+  vocab_focus jsonb not null default '[]'::jsonb,
+  source_name text not null,
+  source_url text not null
+);
+
+create table if not exists writing_radicals (
+  glyph text primary key,
+  name_vi text not null,
+  origin_vi text not null,
+  stroke_order_rule_vi text not null,
+  examples_ja jsonb not null default '[]'::jsonb,
+  examples_zh jsonb not null default '[]'::jsonb,
+  source_url text not null,
+  order_index int not null default 0
+);
+
+create index if not exists idx_situations_lang_topic on cultural_situations(language_code, topic_category);
+
 create index if not exists idx_vocab_lang_level on vocabulary(language_code, level_tag);
 create index if not exists idx_vocab_term on vocabulary(term);
 create index if not exists idx_grammar_lang_level on grammar_points(language_code, level_tag);

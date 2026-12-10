@@ -1,40 +1,23 @@
 import type { Metadata } from "next";
 import {
   Inter,
-  JetBrains_Mono,
-  Newsreader,
   Noto_Sans_JP,
   Noto_Sans_SC,
-  Shippori_Mincho,
+  Plus_Jakarta_Sans,
 } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const shipporiMincho = Shippori_Mincho({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  variable: "--font-mincho",
   display: "swap",
 });
 
@@ -66,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} ${shipporiMincho.variable} ${notoJp.variable} ${notoSc.variable}`}
+      className={`${plusJakarta.variable} ${inter.variable} ${notoJp.variable} ${notoSc.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-white">

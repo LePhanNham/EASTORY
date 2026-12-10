@@ -1,9 +1,8 @@
-export type EditorialPaletteId = "washi" | "ryokucha" | "sumi" | "aizome";
+export type EditorialPaletteId = "studio" | "ryokucha" | "sumi" | "aizome";
 
 export interface EditorialPaletteMeta {
   id: EditorialPaletteId;
   labelVi: string;
-  kanji: string;
   polarity: "light" | "dark";
   swatchBg: string;
   swatchAccent: string;
@@ -15,52 +14,48 @@ export interface EditorialPaletteMeta {
 
 export const EDITORIAL_PALETTES: EditorialPaletteMeta[] = [
   {
-    id: "washi",
-    labelVi: "Giấy Washi",
-    kanji: "和紙",
+    id: "studio",
+    labelVi: "Studio Sáng",
     polarity: "light",
-    swatchBg: "#F4F0E8",
-    swatchAccent: "#C93B2B",
-    threeWire: 0x223b68,
-    threeNodeJa: 0x223b68,
-    threeNodeZh: 0xc93b2b,
-    threeGold: 0xb87b1e,
+    swatchBg: "#F7F8FA",
+    swatchAccent: "#1E40AF",
+    threeWire: 0x3b82f6,
+    threeNodeJa: 0x1e40af,
+    threeNodeZh: 0xb91c1c,
+    threeGold: 0xd97706,
   },
   {
     id: "ryokucha",
     labelVi: "Trà Uji",
-    kanji: "抹茶",
     polarity: "light",
-    swatchBg: "#EDF2EA",
-    swatchAccent: "#23533A",
-    threeWire: 0x23533a,
-    threeNodeJa: 0x23533a,
-    threeNodeZh: 0x9c6a21,
-    threeGold: 0x9c6a21,
+    swatchBg: "#F1F5F0",
+    swatchAccent: "#1F513B",
+    threeWire: 0x2d6a4f,
+    threeNodeJa: 0x1f513b,
+    threeNodeZh: 0xb45309,
+    threeGold: 0xd97706,
   },
   {
     id: "sumi",
-    labelVi: "Mực Sumi",
-    kanji: "墨絵",
+    labelVi: "Đêm Sumi",
     polarity: "dark",
-    swatchBg: "#0C0C0B",
-    swatchAccent: "#E05A47",
-    threeWire: 0x6e6960,
-    threeNodeJa: 0x7394d0,
-    threeNodeZh: 0xe05a47,
-    threeGold: 0xd89e42,
+    swatchBg: "#101214",
+    swatchAccent: "#60A5FA",
+    threeWire: 0x64748b,
+    threeNodeJa: 0x60a5fa,
+    threeNodeZh: 0xf87171,
+    threeGold: 0xfbbf24,
   },
   {
     id: "aizome",
     labelVi: "Chàm Aizome",
-    kanji: "藍染",
     polarity: "dark",
-    swatchBg: "#090F1A",
-    swatchAccent: "#5B8DEF",
-    threeWire: 0x3b598a,
-    threeNodeJa: 0x5b8def,
-    threeNodeZh: 0xe06c53,
-    threeGold: 0xd8a24a,
+    swatchBg: "#0B1220",
+    swatchAccent: "#38BDF8",
+    threeWire: 0x38bdf8,
+    threeNodeJa: 0x38bdf8,
+    threeNodeZh: 0xfb7185,
+    threeGold: 0xfacc15,
   },
 ];
 

@@ -219,10 +219,10 @@ export function VocabularyView({
 
   return (
     <div className="space-y-6">
-      {/* Compact Editorial Header */}
-      <div className="border-b-2 border-foreground pb-5">
+      {/* Clean Vocabulary Header */}
+      <div className="border-b border-border pb-5">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant={activeLanguage}>
                 {isJa
@@ -233,12 +233,12 @@ export function VocabularyView({
                 {data ? `${data.total.toLocaleString("vi-VN")} mục` : "Đang tải"}
               </Badge>
             </div>
-            <h1 className="font-display text-3xl font-semibold tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
               Kho từ vựng & Ngữ âm trực quan
             </h1>
-            <p className="text-sm text-muted">
+            <p className="text-sm text-muted max-w-2xl">
               {isJa
-                ? "Phân loại theo 10 chủ đề thực tế. Bấm vào từng từ để xem Pitch Accent, Hán Việt và thứ tự nét viết."
+                ? "Phân loại theo 10 chủ đề thực tế. Bấm vào từng từ để xem ngữ âm, nghĩa Hán Việt và thứ tự nét viết."
                 : "Phân loại theo 10 chủ đề thực tế, hiển thị Pinyin tô màu thanh điệu và âm Hán Việt."}
             </p>
           </div>
@@ -281,12 +281,12 @@ export function VocabularyView({
         ) : null}
       </div>
 
-      {/* Topic Directory Index (Unifies fragmented words into practical themes) */}
+      {/* Topic Pill Filter Rail */}
       {data?.availableTopics && data.availableTopics.length > 0 ? (
-        <div className="space-y-2.5">
-          <div className="flex items-center justify-between">
-            <p className="font-mono-tech text-[10px] uppercase tracking-widest text-muted">
-              HỌC THEO CHỦ ĐỀ NGỮ CẢNH ({data.availableTopics.length} CHỦ ĐỀ)
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-medium text-muted">
+              Chọn theo chủ đề ({data.availableTopics.length} chủ đề)
             </p>
             {topicFilter !== "all" ? (
               <Button
@@ -303,19 +303,18 @@ export function VocabularyView({
             ) : null}
           </div>
 
-          <div className="border border-border bg-border grid gap-px grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => setTopicFilter("all")}
               className={cn(
-                "p-2.5 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 text-xs",
+                "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                 topicFilter === "all"
-                  ? "bg-foreground text-surface font-semibold"
-                  : "bg-surface text-foreground hover:bg-surface-subtle/60"
+                  ? "border-primary bg-primary text-white"
+                  : "border-border bg-surface text-muted hover:text-foreground"
               )}
             >
-              <span className="truncate">Tất cả chủ đề</span>
-              <span className="font-mono-tech text-[10px] opacity-70">ALL</span>
+              Tất cả chủ đề
             </button>
             {data.availableTopics.map((t) => {
               const active = topicFilter === t.slug;
@@ -325,16 +324,14 @@ export function VocabularyView({
                   type="button"
                   onClick={() => setTopicFilter(t.slug)}
                   className={cn(
-                    "p-2.5 text-left transition-colors cursor-pointer flex items-center justify-between gap-2 text-xs",
+                    "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs transition-colors cursor-pointer",
                     active
-                      ? "bg-foreground text-surface font-semibold"
-                      : "bg-surface text-foreground hover:bg-surface-subtle/60"
+                      ? "border-primary bg-primary text-white font-medium"
+                      : "border-border bg-surface text-foreground hover:border-primary/40"
                   )}
                 >
-                  <span className="truncate">{t.label_vi}</span>
-                  <span className="font-mono-tech text-[10px] opacity-75 shrink-0">
-                    {t.count}
-                  </span>
+                  <span>{t.label_vi}</span>
+                  <span className="tabular-nums opacity-75">{t.count}</span>
                 </button>
               );
             })}

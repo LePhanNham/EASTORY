@@ -3,7 +3,6 @@
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
-  ArrowUpRight,
   BookOpen,
   Compass,
   Crown,
@@ -34,7 +33,6 @@ import {
 } from "recharts";
 import {
   AnimatedNumber,
-  EditorialReveal,
   HairlineProgress,
 } from "@/components/motion/editorial-motion";
 import { HankoStamp } from "@/components/signature/hanko-stamp";
@@ -183,523 +181,502 @@ export function DashboardView({
   const learningModes = [
     {
       href: "/journey",
-      title: isJa ? "Lộ trình Kana → N2" : "Lộ trình HSK 1–3",
+      title: isJa ? "Lộ trình Kana đến N2" : "Lộ trình HSK 1–3",
       stat: `${t.catalogTotals.completedLessonsCount}/${t.catalogTotals.lessonCount} bài học`,
       icon: Compass,
     },
     {
       href: "/vocabulary",
       title: "Từ vựng theo chủ đề",
-      stat: `${t.catalogTotals.vocabCount.toLocaleString("vi-VN")} từ · ${t.catalogTotals.topicCount} chủ đề`,
+      stat: `${t.catalogTotals.vocabCount.toLocaleString("vi-VN")} từ trong ${t.catalogTotals.topicCount} chủ đề`,
       icon: BookOpen,
     },
     {
       href: "/story",
       title: "Story Mode",
-      stat: `${t.catalogTotals.completedStoriesCount}/${t.catalogTotals.storyCount} chương`,
+      stat: `${t.catalogTotals.completedStoriesCount}/${t.catalogTotals.storyCount} chương hội thoại`,
       icon: ScrollText,
     },
     {
       href: "/grammar",
       title: isJa ? "Ngữ pháp & Kanji" : "Ngữ pháp & Đối chiếu",
       stat: isJa
-        ? `${t.catalogTotals.grammarCount} mẫu · ${t.catalogTotals.kanjiCount} Kanji`
-        : `${t.catalogTotals.grammarCount} mẫu`,
+        ? `${t.catalogTotals.grammarCount} mẫu ngữ pháp, ${t.catalogTotals.kanjiCount} Kanji`
+        : `${t.catalogTotals.grammarCount} mẫu ngữ pháp`,
       icon: GraduationCap,
     },
     {
       href: "/writing",
       title: "Viết & Nghe nói",
-      stat: "Thứ tự nét · Shadowing",
+      stat: "Thứ tự nét viết và luyện nghe",
       icon: PenTool,
     },
     {
       href: "/games",
-      title: "Mini Games & Thi",
-      stat: `${t.activitySummary.gamesPlayed} game · ${t.activitySummary.examsCompleted} đề`,
+      title: "Mini Games & Luyện thi",
+      stat: `${t.activitySummary.gamesPlayed} lượt chơi, ${t.activitySummary.examsCompleted} đề thi`,
       icon: Gamepad2,
     },
   ];
 
   return (
     <div className="space-y-8">
-      {/* Compact Header Row */}
-      <EditorialReveal>
-        <div className="flex flex-col justify-between gap-4 border-b border-border pb-4 sm:flex-row sm:items-end">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px] text-muted">
-              <span className="font-semibold text-foreground uppercase">
-                {isJa ? "Tiếng Nhật" : "Tiếng Trung"}
-              </span>
-              <span>·</span>
-              <Link href="/pricing" className="inline-flex items-center gap-1 hover:text-primary">
+      {/* Clean Top Greeting & Action Bar */}
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant={d.languageCode}>
+              {isJa ? "Tiếng Nhật" : "Tiếng Trung"}
+            </Badge>
+            <Link href="/pricing">
+              <Badge variant="outline" className="hover:border-primary/40">
                 <Crown className="h-3 w-3 text-primary" />
                 {t.plan === "free" ? "Gói Free" : "Eastory Plus"}
-              </Link>
-              {!d.userLanguage?.onboarding_completed ? (
-                <>
-                  <span>·</span>
-                  <Link href="/onboarding" className="text-warning hover:underline">
-                    Hoàn tất mục tiêu
-                  </Link>
-                </>
-              ) : null}
-            </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
-              <span
-                className={
-                  isJa
-                    ? "font-mincho font-normal text-ja mr-2"
-                    : "font-zh font-normal text-zh mr-2"
-                }
-              >
-                {isJa ? "こんにちは、" : "你好，"}
-              </span>
-              {displayName}!
-            </h1>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Compact 4-Theme Selector */}
-            <div
-              className="flex items-center gap-1 border border-border bg-surface px-1.5 py-1 rounded-[2px]"
-              role="group"
-              aria-label="Đổi chủ đề màu sắc"
-            >
-              {EDITORIAL_PALETTES.map((p) => {
-                const active = palette === p.id;
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => handlePaletteSelect(p.id)}
-                    title={`${p.labelVi} (${p.kanji})`}
-                    className={cn(
-                      "flex items-center gap-1 rounded-[2px] px-1.5 py-0.5 text-[11px] font-medium transition-colors cursor-pointer",
-                      active
-                        ? "bg-foreground text-surface"
-                        : "text-muted hover:text-foreground"
-                    )}
-                  >
-                    <span
-                      className="h-2 w-2 rounded-full border border-black/15"
-                      style={{ backgroundColor: p.swatchAccent }}
-                    />
-                    <span className="hidden md:inline">{p.labelVi}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {d.nextLesson ? (
-              <Link href={`/lessons/${d.nextLesson.lesson.id}`}>
-                <Button size="sm">
-                  <Play className="h-3.5 w-3.5" />
-                  Học tiếp ngay
-                </Button>
+              </Badge>
+            </Link>
+            {!d.userLanguage?.onboarding_completed ? (
+              <Link href="/onboarding">
+                <Badge variant="warning">Hoàn tất mục tiêu học</Badge>
               </Link>
             ) : null}
           </div>
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+            Chào bạn, {displayName}
+          </h1>
         </div>
-      </EditorialReveal>
 
-      {/* Main Clean 2-Column Focal Workspace */}
-      <EditorialReveal delay={0.06}>
-        <section className="grid gap-6 lg:grid-cols-12 items-start">
-          {/* Left 7 Cols: Key Metrics + Single Tabbed Chart */}
-          <div className="space-y-5 lg:col-span-7">
-            {/* Airy 3-Metric Row */}
-            <div className="grid grid-cols-3 border border-border bg-surface divide-x divide-border rounded-[2px]">
-              <div className="p-3.5">
-                <p className="flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-wider text-muted">
-                  <Flame className="h-3 w-3 text-warning" />
-                  Chuỗi
-                </p>
-                <p className="mt-1 text-xl font-semibold">
-                  <AnimatedNumber value={d.stats.current_streak} />{" "}
-                  <span className="text-xs font-normal text-muted">ngày</span>
-                </p>
-              </div>
-              <div className="p-3.5">
-                <p className="flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-wider text-muted">
-                  <Trophy className="h-3 w-3 text-primary" />
-                  Lv.{levelInfo.level}
-                </p>
-                <p className="mt-1 text-xl font-semibold">
-                  <AnimatedNumber value={d.stats.total_xp} />{" "}
-                  <span className="text-xs font-normal text-muted">XP</span>
-                </p>
-              </div>
-              <div className="p-3.5">
-                <p className="flex items-center gap-1 font-mono-tech text-[10px] uppercase tracking-wider text-muted">
-                  <Layers className="h-3 w-3 text-success" />
-                  FSRS
-                </p>
-                <p className="mt-1 text-xl font-semibold">
-                  <AnimatedNumber value={d.dueFlashcardsCount} />{" "}
-                  <span className="text-xs font-normal text-muted">cần ôn</span>
-                </p>
-              </div>
-            </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="flex items-center gap-1 rounded-lg border border-border bg-surface p-1"
+            role="group"
+            aria-label="Đổi chủ đề màu sắc"
+          >
+            {EDITORIAL_PALETTES.map((p) => {
+              const active = palette === p.id;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => handlePaletteSelect(p.id)}
+                  title={p.labelVi}
+                  className={cn(
+                    "flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium transition-colors cursor-pointer",
+                    active
+                      ? "bg-surface-subtle text-foreground"
+                      : "text-muted hover:text-foreground"
+                  )}
+                >
+                  <span
+                    className="h-2.5 w-2.5 rounded-full border border-black/15"
+                    style={{ backgroundColor: p.swatchAccent }}
+                  />
+                  <span className="hidden md:inline">{p.labelVi}</span>
+                </button>
+              );
+            })}
+          </div>
 
-            {/* Today's Goal Hairline */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between font-mono-tech text-[11px] text-muted">
-                <span>
-                  MỤC TIÊU HÔM NAY · {d.stats.today_minutes}/{dailyGoal} PHÚT
-                </span>
-                <span>{dailyGoalPct}%</span>
-              </div>
-              <HairlineProgress percent={dailyGoalPct} />
-            </div>
+          {d.nextLesson ? (
+            <Link href={`/lessons/${d.nextLesson.lesson.id}`}>
+              <Button size="sm">
+                <Play className="h-3.5 w-3.5" />
+                Học tiếp ngay
+              </Button>
+            </Link>
+          ) : null}
+        </div>
+      </div>
 
-            {/* Tabbed Real-Data Visualization Card (1 chart visible at a time) */}
-            <Card>
-              <CardHeader className="pb-2">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
-                  <div className="flex flex-wrap gap-1" role="tablist">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={chartTab === "cadence"}
-                      onClick={() => setChartTab("cadence")}
-                      className={cn(
-                        "rounded-[2px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
-                        chartTab === "cadence"
-                          ? "bg-foreground text-surface"
-                          : "text-muted hover:text-foreground"
-                      )}
-                    >
-                      Nhịp học 7 ngày
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={chartTab === "radar"}
-                      onClick={() => setChartTab("radar")}
-                      className={cn(
-                        "rounded-[2px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
-                        chartTab === "radar"
-                          ? "bg-foreground text-surface"
-                          : "text-muted hover:text-foreground"
-                      )}
-                    >
-                      Cân bằng 5 kỹ năng
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={chartTab === "topics"}
-                      onClick={() => setChartTab("topics")}
-                      className={cn(
-                        "rounded-[2px] px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
-                        chartTab === "topics"
-                          ? "bg-foreground text-surface"
-                          : "text-muted hover:text-foreground"
-                      )}
-                    >
-                      Phủ sóng Chủ đề & FSRS
-                    </button>
-                  </div>
-
-                  <span className="font-mono-tech text-[11px] text-muted">
-                    {chartTab === "cadence"
-                      ? `${t.activitySummary.weeklyTotalMinutes}/${t.activitySummary.weeklyGoalMinutes} phút`
-                      : chartTab === "radar"
-                        ? `TB ${t.activitySummary.avgAccuracy}% chính xác`
-                        : `Nhớ ${t.memoryDistribution.retentionRate}%`}
-                  </span>
-                </div>
-              </CardHeader>
-
-              <CardContent className="h-56 pt-2">
-                {chartTab === "cadence" ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={weeklyChartData}>
-                      <defs>
-                        <linearGradient id="eastoryMinutesGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor={accentStroke} stopOpacity={0.32} />
-                          <stop offset="95%" stopColor={accentStroke} stopOpacity={0.02} />
-                        </linearGradient>
-                      </defs>
-                      <XAxis
-                        dataKey="day"
-                        stroke="currentColor"
-                        className="text-muted"
-                        fontSize={11}
-                        tickLine={false}
-                        axisLine={false}
-                      />
-                      <YAxis
-                        stroke="currentColor"
-                        className="text-muted"
-                        fontSize={11}
-                        tickLine={false}
-                        axisLine={false}
-                        width={26}
-                      />
-                      <Tooltip
-                        contentStyle={{
-                          backgroundColor: "var(--surface)",
-                          borderColor: "var(--border)",
-                          borderRadius: 2,
-                          fontSize: 12,
-                        }}
-                      />
-                      <ReferenceLine
-                        y={dailyGoal}
-                        stroke="var(--muted)"
-                        strokeDasharray="3 3"
-                      />
-                      <Area
-                        type="monotone"
-                        dataKey="minutes"
-                        name="Phút học"
-                        stroke={accentStroke}
-                        strokeWidth={2}
-                        fill="url(#eastoryMinutesGrad)"
-                      />
-                    </AreaChart>
-                  </ResponsiveContainer>
-                ) : chartTab === "radar" ? (
-                  <ResponsiveContainer width="100%" height="100%">
-                    <RadarChart data={radarData} outerRadius="70%">
-                      <PolarGrid stroke="var(--border)" />
-                      <PolarAngleAxis
-                        dataKey="subject"
-                        tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
-                      />
-                      <Radar
-                        name="Điểm thực tế"
-                        dataKey="score"
-                        stroke={accentStroke}
-                        fill={accentStroke}
-                        fillOpacity={0.26}
-                        strokeWidth={2}
-                      />
-                      <Tooltip
-                        formatter={(_val, _name, props) => [
-                          `${props.payload.realScore}% (${props.payload.detail})`,
-                          props.payload.subject,
-                        ]}
-                        contentStyle={{
-                          backgroundColor: "var(--surface)",
-                          borderColor: "var(--border)",
-                          borderRadius: 2,
-                          fontSize: 12,
-                        }}
-                      />
-                    </RadarChart>
-                  </ResponsiveContainer>
-                ) : (
-                  <div className="space-y-4">
-                    <div className="space-y-1.5">
-                      <div className="flex h-2 w-full overflow-hidden rounded-[2px] bg-surface-subtle">
-                        {memorySegments.map((seg) => {
-                          const pct = (seg.count / memoryTotal) * 100;
-                          if (pct <= 0) return null;
-                          return (
-                            <div
-                              key={seg.label}
-                              className={seg.colorClass}
-                              style={{ width: `${pct}%` }}
-                              title={`${seg.label}: ${seg.count} thẻ`}
-                            />
-                          );
-                        })}
-                      </div>
-                      <div className="flex flex-wrap justify-between gap-2 font-mono-tech text-[10px] text-muted">
-                        {memorySegments.map((seg) => (
-                          <span key={seg.label}>
-                            {seg.label}: <strong className="text-foreground">{seg.count}</strong>
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="space-y-2 border-t border-border pt-2.5">
-                      {t.topicCoverage.slice(0, 4).map((topic) => {
-                        const pct = Math.min(
-                          100,
-                          Math.round(
-                            (topic.savedWords / Math.max(1, topic.totalWords)) * 100
-                          )
-                        );
-                        return (
-                          <Link
-                            key={topic.slug}
-                            href={`/vocabulary?topic=${topic.slug}`}
-                            className="block group"
-                          >
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="truncate font-medium group-hover:text-primary transition-colors">
-                                {topic.label_vi}
-                              </span>
-                              <span className="font-mono-tech text-[11px] text-muted shrink-0">
-                                {topic.savedWords}/{topic.totalWords} từ
-                              </span>
-                            </div>
-                            <div className="mt-1 h-1 w-full bg-surface-subtle overflow-hidden">
-                              <div
-                                className="h-full bg-primary transition-all"
-                                style={{
-                                  width: `${Math.max(topic.savedWords > 0 ? 4 : 0, pct)}%`,
-                                }}
-                              />
-                            </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-              </CardContent>
+      {/* Main Focal Workspace */}
+      <section className="grid gap-6 lg:grid-cols-12 items-start">
+        {/* Left 7 Cols: Progress Summary + Tabbed Chart */}
+        <div className="space-y-5 lg:col-span-7">
+          <div className="grid grid-cols-3 gap-3">
+            <Card className="p-4">
+              <p className="flex items-center gap-1.5 text-xs text-muted">
+                <Flame className="h-3.5 w-3.5 text-warning" />
+                Chuỗi ngày
+              </p>
+              <p className="mt-1.5 text-2xl font-semibold">
+                <AnimatedNumber value={d.stats.current_streak} />{" "}
+                <span className="text-xs font-normal text-muted">ngày</span>
+              </p>
+            </Card>
+            <Card className="p-4">
+              <p className="flex items-center gap-1.5 text-xs text-muted">
+                <Trophy className="h-3.5 w-3.5 text-primary" />
+                Cấp {levelInfo.level}
+              </p>
+              <p className="mt-1.5 text-2xl font-semibold">
+                <AnimatedNumber value={d.stats.total_xp} />{" "}
+                <span className="text-xs font-normal text-muted">XP</span>
+              </p>
+            </Card>
+            <Card className="p-4">
+              <p className="flex items-center gap-1.5 text-xs text-muted">
+                <Layers className="h-3.5 w-3.5 text-success" />
+                Thẻ cần ôn
+              </p>
+              <p className="mt-1.5 text-2xl font-semibold">
+                <AnimatedNumber value={d.dueFlashcardsCount} />{" "}
+                <span className="text-xs font-normal text-muted">thẻ</span>
+              </p>
             </Card>
           </div>
 
-          {/* Right 5 Cols: Three.js 3D Knowledge Sphere + Next Lesson Strip */}
-          <div className="space-y-4 lg:col-span-5">
-            <EastoryOrbitCanvas
-              skills={t.skillBalance}
-              languageCode={d.languageCode}
-              palette={palette}
-              retentionRate={t.memoryDistribution.retentionRate}
-              selectedKey={selectedSkillKey}
-              onSelectSkill={setSelectedSkillKey}
-            />
-
-            {d.nextLesson ? (
-              <div className="flex items-center justify-between gap-3 rounded-[2px] border border-border bg-surface p-3.5">
-                <div className="min-w-0">
-                  <p className="font-mono-tech text-[10px] uppercase tracking-wider text-muted">
-                    ĐỀ XUẤT TIẾP THEO
-                  </p>
-                  <p className="truncate text-sm font-semibold">
-                    {d.nextLesson.lesson.title}
-                  </p>
-                </div>
-                <Link href={`/lessons/${d.nextLesson.lesson.id}`} className="shrink-0">
-                  <Button size="sm" variant="outline">
-                    Vào bài <ArrowRight className="h-3.5 w-3.5" />
-                  </Button>
-                </Link>
-              </div>
-            ) : null}
+          <div className="space-y-1.5 px-1">
+            <div className="flex items-center justify-between text-xs text-muted">
+              <span>
+                Mục tiêu hôm nay: {d.stats.today_minutes}/{dailyGoal} phút
+              </span>
+              <span className="tabular-nums font-medium text-foreground">
+                {dailyGoalPct}%
+              </span>
+            </div>
+            <HairlineProgress percent={dailyGoalPct} className="rounded-full" />
           </div>
-        </section>
-      </EditorialReveal>
 
-      {/* Secondary Band 1: Clean 6-Studio Directory */}
-      <EditorialReveal delay={0.12}>
-        <section className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {learningModes.map((mod) => {
-            const Icon = mod.icon;
-            return (
-              <Link
-                key={mod.href}
-                href={mod.href}
-                className="group flex items-center justify-between gap-3 bg-surface p-3.5 transition-colors hover:bg-foreground hover:text-surface"
-              >
-                <div className="min-w-0">
-                  <p className="font-display text-base font-semibold leading-snug">
-                    {mod.title}
-                  </p>
-                  <p className="font-mono-tech text-[11px] opacity-70 truncate">
-                    {mod.stat}
-                  </p>
-                </div>
-                <Icon className="h-4 w-4 shrink-0 opacity-65 transition-transform group-hover:scale-110" />
-              </Link>
-            );
-          })}
-        </section>
-      </EditorialReveal>
-
-      {/* Secondary Band 2: Compact Hanko Seals + Membership Path */}
-      <EditorialReveal delay={0.16}>
-        <section className="grid gap-6 lg:grid-cols-12">
-          <Card className="lg:col-span-6">
+          {/* Interactive Real-Data Visualization Card */}
+          <Card>
             <CardHeader className="pb-2">
-              <div className="flex items-center justify-between">
-                <CardTitle className="flex items-center gap-1.5 text-sm">
-                  <Stamp className="h-4 w-4 text-primary" />
-                  Ấn triện Hanko
-                </CardTitle>
-                <Badge variant="outline">
-                  {passportData?.passport.unlockedCount ?? 0}/{seals.length}
-                </Badge>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+                <div className="flex flex-wrap gap-1" role="tablist">
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={chartTab === "cadence"}
+                    onClick={() => setChartTab("cadence")}
+                    className={cn(
+                      "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                      chartTab === "cadence"
+                        ? "bg-primary-soft text-primary"
+                        : "text-muted hover:text-foreground"
+                    )}
+                  >
+                    Nhịp học 7 ngày
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={chartTab === "radar"}
+                    onClick={() => setChartTab("radar")}
+                    className={cn(
+                      "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                      chartTab === "radar"
+                        ? "bg-primary-soft text-primary"
+                        : "text-muted hover:text-foreground"
+                    )}
+                  >
+                    Cân bằng 5 kỹ năng
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={chartTab === "topics"}
+                    onClick={() => setChartTab("topics")}
+                    className={cn(
+                      "rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                      chartTab === "topics"
+                        ? "bg-primary-soft text-primary"
+                        : "text-muted hover:text-foreground"
+                    )}
+                  >
+                    Phủ sóng Chủ đề & FSRS
+                  </button>
+                </div>
+
+                <span className="text-xs text-muted tabular-nums">
+                  {chartTab === "cadence"
+                    ? `${t.activitySummary.weeklyTotalMinutes}/${t.activitySummary.weeklyGoalMinutes} phút`
+                    : chartTab === "radar"
+                      ? `Chính xác TB ${t.activitySummary.avgAccuracy}%`
+                      : `Ghi nhớ ${t.memoryDistribution.retentionRate}%`}
+                </span>
               </div>
             </CardHeader>
-            <CardContent className="space-y-2.5">
-              {seals.length > 0 ? (
-                <>
-                  <div className="grid grid-cols-6 gap-1.5 border border-border bg-background p-2">
-                    {seals.map((seal, idx) => (
-                      <HankoStamp
-                        key={seal.id}
-                        kanji={seal.kanji_seal}
-                        title={seal.title_vi}
-                        inkColor={seal.ink_color}
-                        unlocked={seal.unlocked}
-                        size="sm"
-                        tilt={idx % 2 === 0 ? -3 : 3}
-                        selected={activeSeal?.id === seal.id}
-                        onClick={() => setSelectedSealId(seal.id)}
-                      />
-                    ))}
-                  </div>
-                  {activeSeal ? (
-                    <p className="text-xs text-muted">
-                      <strong className="text-foreground">
-                        [{activeSeal.kanji_seal}] {activeSeal.title_vi}:
-                      </strong>{" "}
-                      {activeSeal.unlocked
-                        ? activeSeal.lore_vi
-                        : activeSeal.subtitle_vi}
-                    </p>
-                  ) : null}
-                </>
+
+            <CardContent className="h-56 pt-2">
+              {chartTab === "cadence" ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={weeklyChartData}>
+                    <defs>
+                      <linearGradient id="eastoryMinutesGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor={accentStroke} stopOpacity={0.28} />
+                        <stop offset="95%" stopColor={accentStroke} stopOpacity={0.02} />
+                      </linearGradient>
+                    </defs>
+                    <XAxis
+                      dataKey="day"
+                      stroke="currentColor"
+                      className="text-muted"
+                      fontSize={11}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis
+                      stroke="currentColor"
+                      className="text-muted"
+                      fontSize={11}
+                      tickLine={false}
+                      axisLine={false}
+                      width={26}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: "var(--surface)",
+                        borderColor: "var(--border)",
+                        borderRadius: 8,
+                        fontSize: 12,
+                      }}
+                    />
+                    <ReferenceLine
+                      y={dailyGoal}
+                      stroke="var(--muted)"
+                      strokeDasharray="3 3"
+                    />
+                    <Area
+                      type="monotone"
+                      dataKey="minutes"
+                      name="Phút học"
+                      stroke={accentStroke}
+                      strokeWidth={2}
+                      fill="url(#eastoryMinutesGrad)"
+                    />
+                  </AreaChart>
+                </ResponsiveContainer>
+              ) : chartTab === "radar" ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <RadarChart data={radarData} outerRadius="70%">
+                    <PolarGrid stroke="var(--border)" />
+                    <PolarAngleAxis
+                      dataKey="subject"
+                      tick={{ fill: "var(--text-secondary)", fontSize: 11 }}
+                    />
+                    <Radar
+                      name="Điểm thực tế"
+                      dataKey="score"
+                      stroke={accentStroke}
+                      fill={accentStroke}
+                      fillOpacity={0.22}
+                      strokeWidth={2}
+                    />
+                    <Tooltip
+                      formatter={(_val, _name, props) => [
+                        `${props.payload.realScore}% (${props.payload.detail})`,
+                        props.payload.subject,
+                      ]}
+                      contentStyle={{
+                        backgroundColor: "var(--surface)",
+                        borderColor: "var(--border)",
+                        borderRadius: 8,
+                        fontSize: 12,
+                      }}
+                    />
+                  </RadarChart>
+                </ResponsiveContainer>
               ) : (
-                <p className="text-xs text-muted">
-                  Hoàn thành bài học hoặc Story Mode để đóng dấu ấn triện đầu tiên.
-                </p>
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <div className="flex h-2 w-full overflow-hidden rounded-full bg-surface-subtle">
+                      {memorySegments.map((seg) => {
+                        const pct = (seg.count / memoryTotal) * 100;
+                        if (pct <= 0) return null;
+                        return (
+                          <div
+                            key={seg.label}
+                            className={seg.colorClass}
+                            style={{ width: `${pct}%` }}
+                            title={`${seg.label}: ${seg.count} thẻ`}
+                          />
+                        );
+                      })}
+                    </div>
+                    <div className="flex flex-wrap justify-between gap-2 text-xs text-muted tabular-nums">
+                      {memorySegments.map((seg) => (
+                        <span key={seg.label}>
+                          {seg.label}: <strong className="text-foreground">{seg.count}</strong>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5 border-t border-border pt-3">
+                    {t.topicCoverage.slice(0, 4).map((topic) => {
+                      const pct = Math.min(
+                        100,
+                        Math.round(
+                          (topic.savedWords / Math.max(1, topic.totalWords)) * 100
+                        )
+                      );
+                      return (
+                        <Link
+                          key={topic.slug}
+                          href={`/vocabulary?topic=${topic.slug}`}
+                          className="block group"
+                        >
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="truncate font-medium group-hover:text-primary transition-colors">
+                              {topic.label_vi}
+                            </span>
+                            <span className="text-muted tabular-nums shrink-0">
+                              {topic.savedWords}/{topic.totalWords} từ
+                            </span>
+                          </div>
+                          <div className="mt-1 h-1.5 w-full rounded-full bg-surface-subtle overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-primary transition-all"
+                              style={{
+                                width: `${Math.max(topic.savedWords > 0 ? 4 : 0, pct)}%`,
+                              }}
+                            />
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
               )}
             </CardContent>
           </Card>
+        </div>
 
-          <Card className="lg:col-span-6 border-primary/30 flex flex-col justify-between">
-            <CardHeader className="pb-2">
-              <div className="flex items-center justify-between gap-2">
-                <CardTitle className="text-sm">
-                  {t.plan === "free"
-                    ? "Tài khoản Free · Định hướng Hội viên"
-                    : "Hội viên Eastory Plus"}
-                </CardTitle>
-                <Link href="/pricing">
-                  <Button size="sm" variant="outline">
-                    Bảng giá <ArrowUpRight className="h-3.5 w-3.5" />
-                  </Button>
-                </Link>
+        {/* Right 5 Cols: Three.js 3D Knowledge Sphere + Next Lesson */}
+        <div className="space-y-4 lg:col-span-5">
+          <EastoryOrbitCanvas
+            skills={t.skillBalance}
+            languageCode={d.languageCode}
+            palette={palette}
+            retentionRate={t.memoryDistribution.retentionRate}
+            selectedKey={selectedSkillKey}
+            onSelectSkill={setSelectedSkillKey}
+          />
+
+          {d.nextLesson ? (
+            <Card className="p-4 flex items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs text-muted">Đề xuất tiếp theo</p>
+                <p className="truncate text-sm font-semibold text-foreground">
+                  {d.nextLesson.lesson.title}
+                </p>
               </div>
-            </CardHeader>
-            <CardContent className="space-y-3 text-xs text-muted">
-              <p>
-                Hiện đang dùng đầy đủ lộ trình nền tảng, {t.catalogTotals.topicCount} chủ đề từ vựng & FSRS không giới hạn. Định hướng Eastory Plus sẽ mở rộng N3–N2, full Story & AI nhập vai.
-              </p>
-              {d.weakTags.length > 0 ? (
-                <div className="flex flex-wrap items-center gap-1.5 border-t border-border pt-2.5">
-                  <span className="font-mono-tech text-[10px] uppercase">Cần ôn:</span>
-                  {d.weakTags.slice(0, 3).map((wt) => (
-                    <Badge key={wt.tag} variant="warning">
-                      {wt.tag} ({wt.mistakes})
-                    </Badge>
+              <Link href={`/lessons/${d.nextLesson.lesson.id}`} className="shrink-0">
+                <Button size="sm" variant="outline">
+                  Vào bài
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Button>
+              </Link>
+            </Card>
+          ) : null}
+        </div>
+      </section>
+
+      {/* Studio Shortcuts Grid */}
+      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {learningModes.map((mod) => {
+          const Icon = mod.icon;
+          return (
+            <Link
+              key={mod.href}
+              href={mod.href}
+              className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary/40"
+            >
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
+                  {mod.title}
+                </p>
+                <p className="mt-0.5 text-xs text-muted truncate tabular-nums">
+                  {mod.stat}
+                </p>
+              </div>
+              <Icon className="h-4 w-4 shrink-0 text-muted group-hover:text-primary transition-colors" />
+            </Link>
+          );
+        })}
+      </section>
+
+      {/* Hanko Seals & Membership */}
+      <section className="grid gap-6 lg:grid-cols-12">
+        <Card className="lg:col-span-6">
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="flex items-center gap-1.5 text-sm">
+                <Stamp className="h-4 w-4 text-primary" />
+                Ấn triện Hanko
+              </CardTitle>
+              <Badge variant="outline">
+                {passportData?.passport.unlockedCount ?? 0}/{seals.length}
+              </Badge>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {seals.length > 0 ? (
+              <>
+                <div className="grid grid-cols-6 gap-2 rounded-lg bg-background p-2.5 border border-border">
+                  {seals.map((seal, idx) => (
+                    <HankoStamp
+                      key={seal.id}
+                      kanji={seal.kanji_seal}
+                      title={seal.title_vi}
+                      inkColor={seal.ink_color}
+                      unlocked={seal.unlocked}
+                      size="sm"
+                      tilt={idx % 2 === 0 ? -3 : 3}
+                      selected={activeSeal?.id === seal.id}
+                      onClick={() => setSelectedSealId(seal.id)}
+                    />
                   ))}
                 </div>
-              ) : null}
-            </CardContent>
-          </Card>
-        </section>
-      </EditorialReveal>
+                {activeSeal ? (
+                  <p className="text-xs text-muted leading-relaxed">
+                    <strong className="text-foreground">
+                      {activeSeal.title_vi}:
+                    </strong>{" "}
+                    {activeSeal.unlocked
+                      ? activeSeal.lore_vi
+                      : activeSeal.subtitle_vi}
+                  </p>
+                ) : null}
+              </>
+            ) : (
+              <p className="text-xs text-muted">
+                Hoàn thành bài học hoặc Story Mode để đóng dấu ấn triện đầu tiên.
+              </p>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card className="lg:col-span-6 flex flex-col justify-between">
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between gap-2">
+              <CardTitle className="text-sm">
+                {t.plan === "free"
+                  ? "Tài khoản Free và định hướng Hội viên"
+                  : "Hội viên Eastory Plus"}
+              </CardTitle>
+              <Link href="/pricing">
+                <Button size="sm" variant="outline">
+                  Xem bảng giá
+                </Button>
+              </Link>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-3 text-xs text-muted leading-relaxed">
+            <p>
+              Bạn đang sử dụng miễn phí giáo trình nền tảng, kho từ vựng {t.catalogTotals.topicCount} chủ đề và ôn thẻ ngắt quãng không giới hạn. Gói Eastory Plus dự kiến bổ sung toàn bộ Story Mode, đề luyện N3–N2 và luyện phản xạ ngữ khí.
+            </p>
+            {d.weakTags.length > 0 ? (
+              <div className="flex flex-wrap items-center gap-1.5 border-t border-border pt-2.5">
+                <span className="text-xs text-muted">Cần ôn thêm:</span>
+                {d.weakTags.slice(0, 3).map((wt) => (
+                  <Badge key={wt.tag} variant="warning">
+                    {wt.tag} ({wt.mistakes})
+                  </Badge>
+                ))}
+              </div>
+            ) : null}
+          </CardContent>
+        </Card>
+      </section>
     </div>
   );
 }

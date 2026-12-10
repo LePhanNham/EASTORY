@@ -1,7 +1,9 @@
 "use client";
 
-import { Volume2 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { ExternalLink, Volume2 } from "lucide-react";
 import { useState } from "react";
+import type { WritingRadicalItem } from "@/app/api/immersion/route";
 import { StrokeOrderViewer } from "@/components/learning/stroke-order-viewer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,6 +25,11 @@ const PRESETS = {
   ],
 };
 
+function extractPracticeChar(example: string): string {
+  const chars = Array.from(example.trim());
+  return chars.find((c) => /[\u4e00-\u9faf\u3040-\u309f\u30a0-\u30ff]/.test(c)) ?? chars[0] ?? "日";
+}
+
 export default function WritingStudioPage() {
   const activeLanguage = useAppStore((s) => s.activeLanguage);
   const [customInput, setCustomInput] = useState("");
@@ -32,6 +39,18 @@ export default function WritingStudioPage() {
   }>({
     lang: "ja",
     glyph: "日",
+  });
+  const [selectedRadicalGlyph, setSelectedRadicalGlyph] = useState<string>("亻");
+
+  const { data: immersionData } = useQuery<{
+    radicals: WritingRadicalItem[];
+  }>({
+    queryKey: ["immersion-radicals", activeLanguage],
+    queryFn: async () => {
+      const res = await fetch(`/api/immersion?language=${activeLanguage}`);
+      if (!res.ok) throw new Error("Lỗi tải bộ thủ");
+      return res.json();
+    },
   });
 
   const activeGlyph =
@@ -43,19 +62,26 @@ export default function WritingStudioPage() {
 
   const isJa = activeLanguage === "ja";
   const presets = PRESETS[activeLanguage];
+  const radicals = immersionData?.radicals ?? [];
+  const activeRadical =
+    radicals.find((r) => r.glyph === selectedRadicalGlyph) ?? radicals[0];
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-border bg-surface p-6">
-        <Badge variant={activeLanguage}>
-          {isJa ? "Writing Studio · KanjiVG" : "Writing Studio · MakeMeAHanzi"}
-        </Badge>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight">
+      <div className="border-b border-border pb-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <Badge variant={activeLanguage}>
+            {isJa ? "Luyện viết Kana & Kanji" : "Luyện viết Chữ Hán"}
+          </Badge>
+          <Badge variant="outline">
+            {isJa ? "Nguồn nét: KanjiVG" : "Nguồn nét: MakeMeAHanzi"}
+          </Badge>
+        </div>
+        <h1 className="mt-2 font-display text-2xl sm:text-3xl font-semibold tracking-tight">
           Luyện viết theo thứ tự nét ({isJa ? "Kana & Kanji" : "Chữ Hán"})
         </h1>
-        <p className="mt-1 text-sm text-muted">
-          Xem hoạt ảnh thứ tự từng nét chuẩn và luyện đồ nét trực tiếp trên bảng
-          ô vuông (phản hồi luyện tập trực quan).
+        <p className="mt-1 text-sm text-muted max-w-2xl">
+          Xem hoạt ảnh thứ tự từng nét, tra cứu quy tắc viết 12 bộ thủ phổ biến và đồ nét trực tiếp trên ô vuông.
         </p>
       </div>
 
@@ -97,7 +123,7 @@ export default function WritingStudioPage() {
                       setSelectedChar({ lang: activeLanguage, glyph: ch })
                     }
                     className={cn(
-                      "h-11 w-11 rounded-xl border text-xl font-medium transition-colors cursor-pointer",
+                      "h-11 w-11 rounded-lg border text-xl font-medium transition-colors cursor-pointer",
                       isJa ? "font-ja" : "font-zh",
                       activeGlyph === ch
                         ? "border-primary bg-primary-soft text-primary"
@@ -151,6 +177,126 @@ export default function WritingStudioPage() {
           </CardContent>
         </Card>
       </div>
+
+      {/* Crawled Wiktionary Radicals & Stroke Rules Visualizer */}
+      {radicals.length > 0 ? (
+        <section className="space-y-4 border-t border-border pt-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2 className="font-display text-xl font-semibold">
+                Bộ thủ cốt lõi & Quy tắc thứ tự nét
+              </h2>
+              <p className="text-xs text-muted">
+                Tổng hợp từ Wiktionary cho cả chữ Hán giản thể và Kanji tiếng Nhật — bấm vào ví dụ để nạp lên bảng tập viết.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {radicals.map((rad) => {
+              const active = activeRadical?.glyph === rad.glyph;
+              return (
+                <button
+                  key={rad.glyph}
+                  type="button"
+                  onClick={() => setSelectedRadicalGlyph(rad.glyph)}
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm transition-colors cursor-pointer",
+                    active
+                      ? "border-primary bg-primary text-white font-medium"
+                      : "border-border bg-surface text-foreground hover:border-primary/40"
+                  )}
+                >
+                  <span className="font-zh text-base">{rad.glyph}</span>
+                  <span className="text-xs">{rad.name_vi.split(" (")[0]}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {activeRadical ? (
+            <Card>
+              <CardContent className="p-5 grid gap-5 md:grid-cols-12 items-start">
+                <div className="md:col-span-2 flex flex-col items-center justify-center rounded-xl border border-border bg-background p-4 text-center">
+                  <span className="font-zh text-5xl font-semibold text-primary">
+                    {activeRadical.glyph}
+                  </span>
+                  <a
+                    href={activeRadical.source_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex items-center gap-1 text-xs text-muted hover:text-primary"
+                  >
+                    Wiktionary
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+
+                <div className="md:col-span-5 space-y-2.5 text-sm">
+                  <h3 className="font-semibold text-foreground">
+                    {activeRadical.name_vi}
+                  </h3>
+                  <p className="text-xs text-muted leading-relaxed">
+                    <strong className="text-foreground">Nguồn gốc: </strong>
+                    {activeRadical.origin_vi}
+                  </p>
+                  <p className="text-xs text-muted leading-relaxed">
+                    <strong className="text-foreground">Quy tắc nét: </strong>
+                    {activeRadical.stroke_order_rule_vi}
+                  </p>
+                </div>
+
+                <div className="md:col-span-5 space-y-3">
+                  <div>
+                    <p className="text-xs font-medium text-muted mb-1.5">
+                      Ví dụ tiếng Nhật (bấm để tập viết)
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeRadical.examples_ja.map((ex) => (
+                        <button
+                          key={ex}
+                          type="button"
+                          onClick={() =>
+                            setSelectedChar({
+                              lang: "ja",
+                              glyph: extractPracticeChar(ex),
+                            })
+                          }
+                          className="rounded-lg border border-border bg-surface-subtle/60 px-2.5 py-1 text-xs font-ja hover:border-primary cursor-pointer"
+                        >
+                          {ex}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-xs font-medium text-muted mb-1.5">
+                      Ví dụ tiếng Trung (bấm để tập viết)
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {activeRadical.examples_zh.map((ex) => (
+                        <button
+                          key={ex}
+                          type="button"
+                          onClick={() =>
+                            setSelectedChar({
+                              lang: "zh",
+                              glyph: extractPracticeChar(ex),
+                            })
+                          }
+                          className="rounded-lg border border-border bg-surface-subtle/60 px-2.5 py-1 text-xs font-zh hover:border-primary cursor-pointer"
+                        >
+                          {ex}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ) : null}
+        </section>
+      ) : null}
     </div>
   );
 }

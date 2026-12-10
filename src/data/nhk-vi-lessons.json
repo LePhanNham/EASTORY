@@ -1,0 +1,1634 @@
+[
+  {
+    "lesson_number": 1,
+    "title_vi": "Hỏi địa điểm",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/01.html",
+    "setting_vi": "Đường phố Tokyo (tìm nhà chung Haru-san House)",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "はるさんハウスはどこですか。",
+    "key_phrase_romaji_or_kana": "Haru-san-Hausu wa doko desu ka.",
+    "key_phrase_vi": "Haru-san House ở đâu ạ?",
+    "grammar_point": "〜はどこですか: hỏi địa điểm; は (đọc 'wa') đánh dấu chủ đề, か cuối câu biến câu thành câu hỏi.",
+    "cultural_tip_vi": "Tiếng Nhật phân biệt nghĩa bằng độ cao thấp của giọng chứ không phải nhấn mạnh yếu, nên cần nghe kỹ chỗ xuống giọng của từng từ.",
+    "vocab_focus": [
+      {
+        "ja": "すみません",
+        "reading": "sumimasen",
+        "meaning_vi": "Xin lỗi cho tôi hỏi"
+      },
+      {
+        "ja": "どこ",
+        "reading": "doko",
+        "meaning_vi": "Ở đâu"
+      },
+      {
+        "ja": "すぐ近く",
+        "reading": "sugu chikaku",
+        "meaning_vi": "ngay gần"
+      },
+      {
+        "ja": "一緒に",
+        "reading": "issho ni",
+        "meaning_vi": "cùng với"
+      }
+    ]
+  },
+  {
+    "lesson_number": 2,
+    "title_vi": "Tự giới thiệu tên và nghề nghiệp.",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/02.html",
+    "setting_vi": "Nhà chung Haru-san House",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "タムです。学生です。",
+    "key_phrase_romaji_or_kana": "Tamu desu. Gakusee desu.",
+    "key_phrase_vi": "Cháu là Tâm. Cháu là sinh viên.",
+    "grammar_point": "A は B です: 'A là B'; です đứng sau danh từ, chủ ngữ (私は) thường được lược khi ngữ cảnh đã rõ.",
+    "cultural_tip_vi": "Tiếng Nhật dùng 3 loại chữ: Kanji, Hiragana và Katakana; tên người nước ngoài và từ vay mượn viết bằng Katakana.",
+    "vocab_focus": [
+      {
+        "ja": "ただいま",
+        "reading": "tadaima",
+        "meaning_vi": "Tôi đã về."
+      },
+      {
+        "ja": "新しい",
+        "reading": "atarashii",
+        "meaning_vi": "mới"
+      },
+      {
+        "ja": "住人",
+        "reading": "juunin",
+        "meaning_vi": "cư dân (người trọ)"
+      },
+      {
+        "ja": "ようこそ",
+        "reading": "yookoso",
+        "meaning_vi": "chào mừng"
+      }
+    ]
+  },
+  {
+    "lesson_number": 3,
+    "title_vi": "Nói về nơi xuất thân của mình",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/03.html",
+    "setting_vi": "Tiệc chào đón tại nhà chung",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "ベトナムから来ました。",
+    "key_phrase_romaji_or_kana": "Betonamu kara kimashita.",
+    "key_phrase_vi": "Em đến từ Việt Nam.",
+    "grammar_point": "[nơi xuất thân] から来ました: から chỉ điểm xuất phát; 来ました là quá khứ của 来る, có thể nói gọn 〜からです.",
+    "cultural_tip_vi": "Người Nhật chào bằng cách cúi đầu, cúi sâu hơn với người bề trên và chỉ gật nhẹ với người ngang hàng; bắt tay, ôm hôn ít phổ biến.",
+    "vocab_focus": [
+      {
+        "ja": "ベトナム",
+        "reading": "Betonamu",
+        "meaning_vi": "Việt Nam"
+      },
+      {
+        "ja": "来る",
+        "reading": "kuru",
+        "meaning_vi": "đến"
+      },
+      {
+        "ja": "中国",
+        "reading": "Chuugoku",
+        "meaning_vi": "Trung Quốc"
+      },
+      {
+        "ja": "写真家",
+        "reading": "shashinka",
+        "meaning_vi": "nhiếp ảnh gia"
+      }
+    ]
+  },
+  {
+    "lesson_number": 4,
+    "title_vi": "Nói mình sẽ làm gì",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/04.html",
+    "setting_vi": "Phòng của Mi Ya trong nhà chung",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "大学で日本語を勉強します。",
+    "key_phrase_romaji_or_kana": "Daigaku de Nihongo o benkyoo-shimasu.",
+    "key_phrase_vi": "Em sẽ học tiếng Nhật ở trường đại học.",
+    "grammar_point": "Động từ thể ます (〜ます): nói lịch sự việc mình sẽ làm; で chỉ nơi diễn ra hành động, を chỉ đối tượng, động từ đứng cuối câu.",
+    "cultural_tip_vi": "Mỗi mùa ở Nhật có nét đẹp riêng: xuân ngắm anh đào (Kyoto nổi tiếng), hè leo núi tắm biển, thu ngắm lá đỏ, đông trượt tuyết.",
+    "vocab_focus": [
+      {
+        "ja": "沖縄",
+        "reading": "Okinawa",
+        "meaning_vi": "Okinawa"
+      },
+      {
+        "ja": "京都",
+        "reading": "Kyooto",
+        "meaning_vi": "Kyoto"
+      },
+      {
+        "ja": "とても",
+        "reading": "totemo",
+        "meaning_vi": "rất, lắm"
+      },
+      {
+        "ja": "きれい（な）",
+        "reading": "kiree (na)",
+        "meaning_vi": "đẹp"
+      }
+    ]
+  },
+  {
+    "lesson_number": 5,
+    "title_vi": "Nói đã học tiếng Nhật bằng cách nào",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/05.html",
+    "setting_vi": "Nhà chung, trước ngày đầu đi học đại học",
+    "topic_category": "Trường học",
+    "key_phrase_ja": "ラジオで勉強しました。",
+    "key_phrase_romaji_or_kana": "Rajio de benkyoo-shimashita.",
+    "key_phrase_vi": "Cháu đã học qua đài phát thanh.",
+    "grammar_point": "Quá khứ 〜ました: đổi ます thành ました; で trong ラジオで chỉ phương tiện/cách thức.",
+    "cultural_tip_vi": "Khi được khen giỏi tiếng Nhật, người Nhật thường đáp khiêm tốn kiểu 'いいえ、まだまだです' thay vì nhận lời khen thẳng.",
+    "vocab_focus": [
+      {
+        "ja": "今日",
+        "reading": "kyoo",
+        "meaning_vi": "hôm nay"
+      },
+      {
+        "ja": "学校",
+        "reading": "gakkoo",
+        "meaning_vi": "trường học"
+      },
+      {
+        "ja": "心配（な）",
+        "reading": "shinpai (na)",
+        "meaning_vi": "lo lắng"
+      },
+      {
+        "ja": "上手（な）",
+        "reading": "joozu (na)",
+        "meaning_vi": "giỏi"
+      }
+    ]
+  },
+  {
+    "lesson_number": 6,
+    "title_vi": "Xác nhận đích đến của phương tiện giao thông công cộng",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/06.html",
+    "setting_vi": "Nhà ga tàu điện",
+    "topic_category": "Di chuyển",
+    "key_phrase_ja": "この電車は池袋に行きますか。",
+    "key_phrase_romaji_or_kana": "Kono densha wa Ikebukuro ni ikimasu ka.",
+    "key_phrase_vi": "Tàu điện này có đi Ikebukuro không ạ?",
+    "grammar_point": "この[phương tiện]は[địa điểm]に行きますか: この chỉ vật ngay trước mặt, に chỉ đích đến; dùng để xác nhận tàu/xe có đi đúng nơi không.",
+    "cultural_tip_vi": "Mạng lưới đường sắt Nhật rất dày, có cả tàu điện ngầm, Shinkansen và tàu tốc hành; khi mua vé, xem giá trên bảng giá trước rồi mới mua ở máy.",
+    "vocab_focus": [
+      {
+        "ja": "電車",
+        "reading": "densha",
+        "meaning_vi": "tàu điện"
+      },
+      {
+        "ja": "池袋",
+        "reading": "Ikebukuro",
+        "meaning_vi": "Ikebukuro"
+      },
+      {
+        "ja": "山手線",
+        "reading": "Yamanote-sen",
+        "meaning_vi": "tuyến Yamanote"
+      },
+      {
+        "ja": "行く",
+        "reading": "iku",
+        "meaning_vi": "đi"
+      }
+    ]
+  },
+  {
+    "lesson_number": 7,
+    "title_vi": "Đề nghị ai đó nói chậm lại",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/07.html",
+    "setting_vi": "Nhà ăn trường đại học",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "ゆっくり話してください。",
+    "key_phrase_romaji_or_kana": "Yukkuri hanashite kudasai.",
+    "key_phrase_vi": "Xin nói chậm thôi ạ!",
+    "grammar_point": "[động từ thể て] + ください: đề nghị lịch sự; 話して là thể て của 話す. Động từ chia 3 nhóm, mỗi nhóm có cách chia thể て riêng.",
+    "cultural_tip_vi": "Cơm là lương thực chính; bữa ăn Nhật thường gồm cơm, món cá/thịt/rau và một bát canh như canh miso; sushi nắm và sukiyaki là món tiêu biểu.",
+    "vocab_focus": [
+      {
+        "ja": "隣",
+        "reading": "tonari",
+        "meaning_vi": "cạnh"
+      },
+      {
+        "ja": "留学生",
+        "reading": "ryuugakusee",
+        "meaning_vi": "du học sinh"
+      },
+      {
+        "ja": "よく",
+        "reading": "yoku",
+        "meaning_vi": "rõ, tốt"
+      },
+      {
+        "ja": "わかる",
+        "reading": "wakaru",
+        "meaning_vi": "hiểu"
+      }
+    ]
+  },
+  {
+    "lesson_number": 8,
+    "title_vi": "Giới thiệu bạn bè và người khác",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/08.html",
+    "setting_vi": "Đài quan sát Trụ sở chính quyền thủ đô Tokyo (Shinjuku)",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "友達のあやかさんです。",
+    "key_phrase_romaji_or_kana": "Tomodachi no Ayaka-san desu.",
+    "key_phrase_vi": "Đây là Ayaka, bạn em.",
+    "grammar_point": "[quan hệ]の[tên]さんです: の nối hai danh từ, danh từ trước bổ nghĩa cho danh từ sau; さん thêm sau tên để gọi lịch sự (không dùng cho chính mình).",
+    "cultural_tip_vi": "Đài quan sát của trụ sở chính quyền Tokyo ở Shinjuku cao 202 m và vào cửa miễn phí; trời quang có thể thấy cả núi Phú Sỹ.",
+    "vocab_focus": [
+      {
+        "ja": "遅れる",
+        "reading": "okureru",
+        "meaning_vi": "muộn"
+      },
+      {
+        "ja": "ごめんなさい",
+        "reading": "gomen nasai",
+        "meaning_vi": "xin lỗi"
+      },
+      {
+        "ja": "友達",
+        "reading": "tomodachi",
+        "meaning_vi": "bạn"
+      },
+      {
+        "ja": "こんにちは",
+        "reading": "konnichiwa",
+        "meaning_vi": "xin chào"
+      }
+    ]
+  },
+  {
+    "lesson_number": 9,
+    "title_vi": "Hỏi tên của đồ vật",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/09.html",
+    "setting_vi": "Tầng hầm thực phẩm trung tâm thương mại (depa-chika)",
+    "topic_category": "Mua sắm",
+    "key_phrase_ja": "これは何ですか。",
+    "key_phrase_romaji_or_kana": "Kore wa nan desu ka.",
+    "key_phrase_vi": "Đây là cái gì ạ?",
+    "grammar_point": "これ/それ/あれは何ですか: hỏi tên đồ vật; これ gần người nói, それ gần người nghe, あれ xa cả hai; 何 (なん) = cái gì.",
+    "cultural_tip_vi": "Depa-chika bán đủ món chế biến sẵn, cơm hộp, bánh ngọt, có chỗ cho nếm thử; mua về ăn ở nhà hay khách sạn rất tiện.",
+    "vocab_focus": [
+      {
+        "ja": "デパ地下",
+        "reading": "depa-chika",
+        "meaning_vi": "tầng hầm bán thực phẩm"
+      },
+      {
+        "ja": "いろんな",
+        "reading": "ironna",
+        "meaning_vi": "nhiều loại"
+      },
+      {
+        "ja": "食べ物",
+        "reading": "tabemono",
+        "meaning_vi": "thực phẩm"
+      },
+      {
+        "ja": "ある",
+        "reading": "aru",
+        "meaning_vi": "có (tồn tại)"
+      }
+    ]
+  },
+  {
+    "lesson_number": 10,
+    "title_vi": "Hỏi giá tiền",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/10.html",
+    "setting_vi": "Cửa hàng đồ điện gia dụng",
+    "topic_category": "Mua sắm",
+    "key_phrase_ja": "このドライヤーはいくらですか。",
+    "key_phrase_romaji_or_kana": "Kono doraiyaa wa ikura desu ka.",
+    "key_phrase_vi": "Máy sấy tóc này bao nhiêu tiền ạ?",
+    "grammar_point": "(この/その/あの[đồ vật]は) いくらですか: hỏi giá; いくら = bao nhiêu tiền; この/その/あの đứng trước danh từ.",
+    "cultural_tip_vi": "Tờ 2.000 yên gần như không lưu hành; máy bán hàng tự động thường không nhận xu 1 yên và 5 yên.",
+    "vocab_focus": [
+      {
+        "ja": "サラサラ",
+        "reading": "sarasara",
+        "meaning_vi": "mượt"
+      },
+      {
+        "ja": "ツヤ",
+        "reading": "tsuya",
+        "meaning_vi": "bóng"
+      },
+      {
+        "ja": "タイプ",
+        "reading": "taipu",
+        "meaning_vi": "loại"
+      },
+      {
+        "ja": "たくさん",
+        "reading": "takusan",
+        "meaning_vi": "nhiều"
+      }
+    ]
+  },
+  {
+    "lesson_number": 11,
+    "title_vi": "Hỏi xem có thứ mình muốn hay không",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/11.html",
+    "setting_vi": "Phố mua sắm Nakamise, Asakusa",
+    "topic_category": "Mua sắm",
+    "key_phrase_ja": "お守りはありますか。",
+    "key_phrase_romaji_or_kana": "Omamori wa arimasu ka.",
+    "key_phrase_vi": "Có bùa may mắn không ạ?",
+    "grammar_point": "[thứ cần tìm]はありますか: hỏi cửa hàng có bán không; あります là thể ます của ある (tồn tại của đồ vật), phủ định là ありません.",
+    "cultural_tip_vi": "Đến Asakusa, đi qua cổng Kaminarimon với đèn lồng đỏ khổng lồ là vào phố Nakamise bày bán đồ lưu niệm, bánh kẹo, cuối đường là chùa Sensoji.",
+    "vocab_focus": [
+      {
+        "ja": "Tシャツ",
+        "reading": "tii-shatsu",
+        "meaning_vi": "áo phông"
+      },
+      {
+        "ja": "忍者",
+        "reading": "ninja",
+        "meaning_vi": "ninja"
+      },
+      {
+        "ja": "いらっしゃいませ",
+        "reading": "irasshaimase",
+        "meaning_vi": "Kính chào quý khách"
+      },
+      {
+        "ja": "お守り",
+        "reading": "omamori",
+        "meaning_vi": "bùa may mắn"
+      }
+    ]
+  },
+  {
+    "lesson_number": 12,
+    "title_vi": "Nói về ấn tượng và giải thích -- Phần 1",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/12.html",
+    "setting_vi": "Quầy bùa may mắn ở chùa Sensoji, Asakusa",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "かわいいお守りですね。",
+    "key_phrase_romaji_or_kana": "Kawaii omamori desu ne.",
+    "key_phrase_vi": "Cái bùa này dễ thương nhỉ!",
+    "grammar_point": "Tính từ đuôi い (かわいい): đứng trước danh từ để bổ nghĩa, hoặc đứng cuối câu; tiếng Nhật có 2 loại tính từ là đuôi い và đuôi な.",
+    "cultural_tip_vi": "Đền (Thần đạo) và chùa (Phật giáo) có mặt khắp nước Nhật; đền Izumo Taisha ở Shimane nổi tiếng linh thiêng về cầu duyên.",
+    "vocab_focus": [
+      {
+        "ja": "かわいい",
+        "reading": "kawaii",
+        "meaning_vi": "dễ thương"
+      },
+      {
+        "ja": "お守り",
+        "reading": "omamori",
+        "meaning_vi": "bùa may mắn"
+      },
+      {
+        "ja": "縁結び",
+        "reading": "enmusubi",
+        "meaning_vi": "cầu duyên"
+      },
+      {
+        "ja": "本当",
+        "reading": "hontoo",
+        "meaning_vi": "thực sự"
+      }
+    ]
+  },
+  {
+    "lesson_number": 13,
+    "title_vi": "Nói mình muốn làm gì",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/13.html",
+    "setting_vi": "Phòng khách nhà chung Haru-san House",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "雪が見たいです。",
+    "key_phrase_romaji_or_kana": "Yuki ga mitai desu.",
+    "key_phrase_vi": "Cháu muốn ngắm tuyết ạ.",
+    "grammar_point": "Thể たい: bỏ ます, thêm たい để nói điều mình muốn làm (見ます→見たいです); đối tượng dùng を hoặc が.",
+    "cultural_tip_vi": "Nhà Nhật có phòng kiểu Nhật trải chiếu tatami, ngồi bệt trên đệm zabuton và trải futon để ngủ, bên cạnh phòng kiểu Tây có bàn ghế cao.",
+    "vocab_focus": [
+      {
+        "ja": "慣れる",
+        "reading": "nareru",
+        "meaning_vi": "quen (với điều gì đó)"
+      },
+      {
+        "ja": "どんな",
+        "reading": "donna",
+        "meaning_vi": "như thế nào"
+      },
+      {
+        "ja": "雪",
+        "reading": "yuki",
+        "meaning_vi": "tuyết"
+      },
+      {
+        "ja": "見る",
+        "reading": "miru",
+        "meaning_vi": "xem, nhìn"
+      }
+    ]
+  },
+  {
+    "lesson_number": 14,
+    "title_vi": "Nói về nguyện vọng của mình",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/14.html",
+    "setting_vi": "Trường học ở Việt Nam (hồi tưởng, buổi biểu diễn piano)",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "日本へ行ってみたいです。",
+    "key_phrase_romaji_or_kana": "Nihon e itte mitai desu.",
+    "key_phrase_vi": "Em muốn thử đi Nhật một lần.",
+    "grammar_point": "[động từ thể て] + みたいです: muốn thử làm việc chưa từng làm; へ chỉ hướng đi (行って là thể て của 行く).",
+    "cultural_tip_vi": "Sumo là môn thể thao quốc gia; giải chuyên nghiệp tổ chức 6 lần mỗi năm vào các tháng lẻ, và một số lò sumo cho khán giả vào xem tập.",
+    "vocab_focus": [
+      {
+        "ja": "日本語",
+        "reading": "Nihongo",
+        "meaning_vi": "tiếng Nhật"
+      },
+      {
+        "ja": "できる",
+        "reading": "dekiru",
+        "meaning_vi": "có thể (khả năng)"
+      },
+      {
+        "ja": "少し",
+        "reading": "sukoshi",
+        "meaning_vi": "một chút"
+      },
+      {
+        "ja": "勉強する",
+        "reading": "benkyoo-suru",
+        "meaning_vi": "học"
+      }
+    ]
+  },
+  {
+    "lesson_number": 15,
+    "title_vi": "Nói với tài xế taxi nơi mình muốn đến",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/15.html",
+    "setting_vi": "Taxi đi công viên Jigokudani Yaen Koen (Nagano)",
+    "topic_category": "Di chuyển",
+    "key_phrase_ja": "猿の温泉までお願いします。",
+    "key_phrase_romaji_or_kana": "Saru no onsen made onegai-shimasu.",
+    "key_phrase_vi": "Làm ơn cho tôi đến suối nước nóng con khỉ.",
+    "grammar_point": "[nơi đến]までお願いします: まで chỉ điểm đến; お願いします để nhờ tài xế chở tới đó.",
+    "cultural_tip_vi": "Taxi Nhật có cửa sau tự đóng mở do tài xế điều khiển, giá theo đồng hồ và không cần tiền boa; biển điện tử ghi chữ 'xe trống' khi còn nhận khách.",
+    "vocab_focus": [
+      {
+        "ja": "猿",
+        "reading": "saru",
+        "meaning_vi": "khỉ"
+      },
+      {
+        "ja": "温泉",
+        "reading": "onsen",
+        "meaning_vi": "suối nước nóng"
+      },
+      {
+        "ja": "お願いする",
+        "reading": "onegai-suru",
+        "meaning_vi": "đề nghị, yêu cầu"
+      },
+      {
+        "ja": "初めて",
+        "reading": "hajimete",
+        "meaning_vi": "lần đầu tiên"
+      }
+    ]
+  },
+  {
+    "lesson_number": 16,
+    "title_vi": "Nói về ấn tượng và giải thích--Phần 2",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/16.html",
+    "setting_vi": "Suối nước nóng có khỉ tắm ở Nagano",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "有名な温泉です。",
+    "key_phrase_romaji_or_kana": "Yuumeena onsen desu.",
+    "key_phrase_vi": "Đây là suối nước nóng nổi tiếng.",
+    "grammar_point": "Tính từ đuôi な (有名な): giữ な khi bổ nghĩa cho danh từ; ở cuối câu bỏ な, thay bằng です.",
+    "cultural_tip_vi": "Nhờ nhiều núi lửa, Nhật có suối nước nóng khắp nơi, mỗi nơi khác màu và mùi nước; nhiều người đi nghỉ ở khách sạn onsen để thư giãn và ăn ngon.",
+    "vocab_focus": [
+      {
+        "ja": "猿",
+        "reading": "saru",
+        "meaning_vi": "khỉ"
+      },
+      {
+        "ja": "いっぱい",
+        "reading": "ippai",
+        "meaning_vi": "nhiều"
+      },
+      {
+        "ja": "海外",
+        "reading": "kaigai",
+        "meaning_vi": "nước ngoài"
+      },
+      {
+        "ja": "有名（な）",
+        "reading": "yuumee (na)",
+        "meaning_vi": "nổi tiếng"
+      }
+    ]
+  },
+  {
+    "lesson_number": 17,
+    "title_vi": "Nói về việc mình đang làm",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/17.html",
+    "setting_vi": "Quán mỳ soba ở Nagano",
+    "topic_category": "Ẩm thực",
+    "key_phrase_ja": "日本を旅行しています。",
+    "key_phrase_romaji_or_kana": "Nihon o ryokoo-shite imasu.",
+    "key_phrase_vi": "Cháu đang đi du lịch Nhật Bản",
+    "grammar_point": "[động từ thể て] + います: diễn tả việc đang làm (旅行しています = đang đi du lịch).",
+    "cultural_tip_vi": "Soba làm từ bột kiều mạch, ăn chấm nước xì dầu (mori soba) hoặc chan nước dùng nóng (kake soba); trong nhà ga cũng có quán soba ăn nhanh khi chờ tàu.",
+    "vocab_focus": [
+      {
+        "ja": "そば／おそば",
+        "reading": "soba/osoba",
+        "meaning_vi": "mỳ soba"
+      },
+      {
+        "ja": "観光",
+        "reading": "kankoo",
+        "meaning_vi": "tham quan"
+      },
+      {
+        "ja": "写真家",
+        "reading": "shashinka",
+        "meaning_vi": "nhiếp ảnh gia"
+      },
+      {
+        "ja": "お願いする",
+        "reading": "onegai-suru",
+        "meaning_vi": "Cho tôi …"
+      }
+    ]
+  },
+  {
+    "lesson_number": 18,
+    "title_vi": "Diễn tả cảm tưởng về việc đã trải qua",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/18.html",
+    "setting_vi": "Phòng khách nhà chung (kể chuyện du lịch Nagano)",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "すごく楽しかったです。",
+    "key_phrase_romaji_or_kana": "Sugoku tanoshikatta desu.",
+    "key_phrase_vi": "Rất vui ạ.",
+    "grammar_point": "Quá khứ của tính từ: đuôi い → かったです (楽しい→楽しかったです); tính từ đuôi な và danh từ đổi です → でした.",
+    "cultural_tip_vi": "Shinkansen nối các thành phố lớn rất nhanh: Tokyo–Nagano chỉ khoảng 1 tiếng rưỡi; toa tàu yên tĩnh, sạch sẽ.",
+    "vocab_focus": [
+      {
+        "ja": "おかえりなさい",
+        "reading": "okaerinasai",
+        "meaning_vi": "Cháu về rồi đấy à."
+      },
+      {
+        "ja": "どう",
+        "reading": "doo",
+        "meaning_vi": "thế nào"
+      },
+      {
+        "ja": "すごく",
+        "reading": "sugoku",
+        "meaning_vi": "rất, cực kỳ"
+      },
+      {
+        "ja": "楽しい",
+        "reading": "tanoshii",
+        "meaning_vi": "vui"
+      }
+    ]
+  },
+  {
+    "lesson_number": 19,
+    "title_vi": "Nói mình muốn mua gì",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/19.html",
+    "setting_vi": "Cửa hàng (mua găng tay chuẩn bị đi Hokkaido)",
+    "topic_category": "Mua sắm",
+    "key_phrase_ja": "手袋が欲しいんですが。",
+    "key_phrase_romaji_or_kana": "Tebukuro ga hoshiin desu ga.",
+    "key_phrase_vi": "Tôi muốn mua một đôi găng tay.",
+    "grammar_point": "[đồ vật]が欲しいんですが: nói với người bán thứ mình muốn mua; んですが giải thích tình huống và ngầm nhờ đáp ứng, hạ giọng cuối câu.",
+    "cultural_tip_vi": "Thanh toán không tiền mặt ngày càng phổ biến ở Nhật nhưng vẫn có nơi chỉ nhận tiền mặt, nên đi du lịch hãy mang theo cả tiền mặt.",
+    "vocab_focus": [
+      {
+        "ja": "手袋",
+        "reading": "tebukuro",
+        "meaning_vi": "găng tay"
+      },
+      {
+        "ja": "欲しい",
+        "reading": "hoshii",
+        "meaning_vi": "muốn có"
+      },
+      {
+        "ja": "あったかい",
+        "reading": "attakai",
+        "meaning_vi": "ấm"
+      },
+      {
+        "ja": "いくら",
+        "reading": "ikura",
+        "meaning_vi": "bao nhiêu tiền"
+      }
+    ]
+  },
+  {
+    "lesson_number": 20,
+    "title_vi": "Đề nghị không cho gì đó vào món của mình",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/20.html",
+    "setting_vi": "Quán hải sản ở Sapporo, Hokkaido",
+    "topic_category": "Ẩm thực",
+    "key_phrase_ja": "わさびは入れないでください。",
+    "key_phrase_romaji_or_kana": "Wasabi wa irenaide kudasai.",
+    "key_phrase_vi": "Làm ơn đừng cho wasabi.",
+    "grammar_point": "[động từ thể ない] + でください: nhờ đừng làm gì (入れない→入れないでください); thể ない là dạng phủ định.",
+    "cultural_tip_vi": "Hokkaido được biển bao quanh nên hải sản như cua, mực, cá hồi, trứng cá hồi rất phong phú; ăn hải sản tươi ở chợ sáng là trải nghiệm đáng thử.",
+    "vocab_focus": [
+      {
+        "ja": "海鮮丼",
+        "reading": "kaisen-don",
+        "meaning_vi": "tô cơm hải sản"
+      },
+      {
+        "ja": "イクラ",
+        "reading": "ikura",
+        "meaning_vi": "trứng cá hồi"
+      },
+      {
+        "ja": "ウニ",
+        "reading": "uni",
+        "meaning_vi": "nhím biển"
+      },
+      {
+        "ja": "おすすめ",
+        "reading": "osusume",
+        "meaning_vi": "khuyên,tiến cử"
+      }
+    ]
+  },
+  {
+    "lesson_number": 21,
+    "title_vi": "Nói mình đang ở chỗ nào",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/21.html",
+    "setting_vi": "Tháp Đồng Hồ Sapporo",
+    "topic_category": "Di chuyển",
+    "key_phrase_ja": "時計台の中にいます。",
+    "key_phrase_romaji_or_kana": "Tokeedai no naka ni imasu.",
+    "key_phrase_vi": "Em đang ở trong tháp đồng hồ.",
+    "grammar_point": "[địa điểm]にいます: nói mình đang ở đâu; [điểm mốc]の中/前...にいます để chỉ rõ vị trí; います dùng cho người/động vật, あります cho đồ vật.",
+    "cultural_tip_vi": "Cửa hàng tiện lợi nhiều nơi mở 24/7, ngoài đồ ăn và đồ dùng còn có ATM và máy đa năng để nhận vé đặt qua mạng.",
+    "vocab_focus": [
+      {
+        "ja": "もしもし",
+        "reading": "moshimoshi",
+        "meaning_vi": "Alô"
+      },
+      {
+        "ja": "時計台",
+        "reading": "tokeedai",
+        "meaning_vi": "tháp đồng hồ"
+      },
+      {
+        "ja": "中",
+        "reading": "naka",
+        "meaning_vi": "trong"
+      },
+      {
+        "ja": "いる",
+        "reading": "iru",
+        "meaning_vi": "ở (có mặt)"
+      }
+    ]
+  },
+  {
+    "lesson_number": 22,
+    "title_vi": "Rủ đối phương cùng làm gì -- Phần 1",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/22.html",
+    "setting_vi": "Lễ hội tuyết Sapporo",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "写真を撮りましょう。",
+    "key_phrase_romaji_or_kana": "Shashin o torimashoo.",
+    "key_phrase_vi": "Chụp ảnh cùng nhau đi.",
+    "grammar_point": "〜ましょう: rủ cùng làm (撮ります→撮りましょう); bỏ ます, thêm ましょう.",
+    "cultural_tip_vi": "Hokkaido hút khách nhờ thiên nhiên: di sản Shiretoko có nhiều động vật hoang dã, mùa đông có lễ hội tuyết và trượt tuyết.",
+    "vocab_focus": [
+      {
+        "ja": "大きい",
+        "reading": "ookii",
+        "meaning_vi": "to"
+      },
+      {
+        "ja": "初めて",
+        "reading": "hajimete",
+        "meaning_vi": "lần đầu tiên"
+      },
+      {
+        "ja": "作る",
+        "reading": "tsukuru",
+        "meaning_vi": "làm"
+      },
+      {
+        "ja": "みんなで",
+        "reading": "minna de",
+        "meaning_vi": "tất cả cùng"
+      }
+    ]
+  },
+  {
+    "lesson_number": 23,
+    "title_vi": "Nói về thứ mình thích",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/23.html",
+    "setting_vi": "Quán cà phê mèo",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "私はこの猫が好きです。",
+    "key_phrase_romaji_or_kana": "Watashi wa kono neko ga suki desu.",
+    "key_phrase_vi": "Em thích con mèo này.",
+    "grammar_point": "[đối tượng]が好きです: 好き là tính từ đuôi な nghĩa 'thích', đối tượng đánh dấu bằng が.",
+    "cultural_tip_vi": "Nhật có nhiều quán cà phê độc đáo: cà phê mèo, cú mèo, thỏ, thậm chí quán cà phê ngâm chân nước nóng.",
+    "vocab_focus": [
+      {
+        "ja": "かわいい",
+        "reading": "kawaii",
+        "meaning_vi": "dễ thương"
+      },
+      {
+        "ja": "本当に",
+        "reading": "hontoo ni",
+        "meaning_vi": "thật sự"
+      },
+      {
+        "ja": "好き（な）",
+        "reading": "suki (na)",
+        "meaning_vi": "thích"
+      },
+      {
+        "ja": "この子",
+        "reading": "konoko",
+        "meaning_vi": "con này"
+      }
+    ]
+  },
+  {
+    "lesson_number": 24,
+    "title_vi": "Nói mình không ăn được thứ gì",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/24.html",
+    "setting_vi": "Bữa sáng kiểu Nhật tại nhà chung",
+    "topic_category": "Ẩm thực",
+    "key_phrase_ja": "生卵は食べられません。",
+    "key_phrase_romaji_or_kana": "Nama-tamago wa taberaremasen.",
+    "key_phrase_vi": "Cháu không ăn được trứng sống.",
+    "grammar_point": "Thể khả năng phủ định: 食べられません = không ăn được (phủ định của 食べられる, thể khả năng của 食べる).",
+    "cultural_tip_vi": "Bữa sáng truyền thống Nhật gồm cơm trắng, canh miso và cá nướng, nhưng nay nhiều người ăn kiểu Tây với bánh mỳ, trứng, cà phê.",
+    "vocab_focus": [
+      {
+        "ja": "日本食",
+        "reading": "Nihon-shoku",
+        "meaning_vi": "món ăn Nhật Bản"
+      },
+      {
+        "ja": "健康",
+        "reading": "kenkoo",
+        "meaning_vi": "sức khoẻ"
+      },
+      {
+        "ja": "生卵",
+        "reading": "nama-tamago",
+        "meaning_vi": "trứng sống"
+      },
+      {
+        "ja": "いただきます",
+        "reading": "itadakimasu",
+        "meaning_vi": "mời mọi người"
+      }
+    ]
+  },
+  {
+    "lesson_number": 25,
+    "title_vi": "Nói rằng mình thấy không khỏe",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/25.html",
+    "setting_vi": "Nhà chung (Tâm bị ốm)",
+    "topic_category": "Sức khỏe",
+    "key_phrase_ja": "のどが痛いんです。",
+    "key_phrase_romaji_or_kana": "Nodo ga itain desu.",
+    "key_phrase_vi": "Cháu bị đau họng.",
+    "grammar_point": "〜んです: giải thích tình trạng của mình; [bộ phận cơ thể]が痛いんです = bị đau ở đâu (が chỉ bộ phận).",
+    "cultural_tip_vi": "Bệnh nhẹ có thể mua thuốc không cần đơn ở hiệu thuốc sau khi tả triệu chứng cho dược sỹ; nặng hơn thì đến phòng khám hoặc bệnh viện.",
+    "vocab_focus": [
+      {
+        "ja": "顔色が悪い",
+        "reading": "kaoiro ga warui",
+        "meaning_vi": "sắc mặt không khỏe"
+      },
+      {
+        "ja": "のど",
+        "reading": "nodo",
+        "meaning_vi": "họng"
+      },
+      {
+        "ja": "痛い",
+        "reading": "itai",
+        "meaning_vi": "đau"
+      },
+      {
+        "ja": "しょうがはちみつ湯",
+        "reading": "shooga-hachimitsu-yu",
+        "meaning_vi": "nước ấm pha gừng và mật ong"
+      }
+    ]
+  },
+  {
+    "lesson_number": 26,
+    "title_vi": "Diễn tả nhiều ấn tượng cùng lúc -- Phần 1",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/26.html",
+    "setting_vi": "Ngắm hoa anh đào ở công viên",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "この卵焼き、甘くておいしいです。",
+    "key_phrase_romaji_or_kana": "Kono tamago-yaki, amakute oishii desu.",
+    "key_phrase_vi": "Món trứng cuộn này ngọt và ngon quá!",
+    "grammar_point": "Nối tính từ: đuôi い → くて (甘い→甘くて), đuôi な → で (きれい→きれいで) để nêu nhiều ấn tượng cùng lúc.",
+    "cultural_tip_vi": "Ohanami là thói quen ngắm hoa anh đào mùa xuân, ngồi ăn cơm hộp dưới gốc cây; hoa nở dần từ Nam lên Bắc từ khoảng tháng 3 đến tháng 5.",
+    "vocab_focus": [
+      {
+        "ja": "弁当／お弁当",
+        "reading": "bentoo / obentoo",
+        "meaning_vi": "cơm hộp"
+      },
+      {
+        "ja": "作る",
+        "reading": "tsukuru",
+        "meaning_vi": "làm"
+      },
+      {
+        "ja": "卵焼き",
+        "reading": "tamago-yaki",
+        "meaning_vi": "trứng cuộn"
+      },
+      {
+        "ja": "甘い",
+        "reading": "amai",
+        "meaning_vi": "ngọt"
+      }
+    ]
+  },
+  {
+    "lesson_number": 27,
+    "title_vi": "Hỏi xem nên chọn cái nào",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/27.html",
+    "setting_vi": "Quán mỳ ramen",
+    "topic_category": "Ẩm thực",
+    "key_phrase_ja": "どれが一番おいしいですか。",
+    "key_phrase_romaji_or_kana": "Dore ga ichiban oishii desu ka.",
+    "key_phrase_vi": "Món nào ngon nhất ạ?",
+    "grammar_point": "どれが一番〜ですか: hỏi chọn cái nào nhất trong từ 3 thứ trở lên; 一番 + tính từ = '... nhất'.",
+    "cultural_tip_vi": "Ramen có gốc Trung Quốc nhưng đã thành món tiêu biểu của Nhật, với các vị nước dùng xì dầu, xương heo, miso...",
+    "vocab_focus": [
+      {
+        "ja": "注文／ご注文",
+        "reading": "chuumon / gochuumon",
+        "meaning_vi": "gọi món"
+      },
+      {
+        "ja": "どれ",
+        "reading": "dore",
+        "meaning_vi": "cái nào,món nào"
+      },
+      {
+        "ja": "一番～",
+        "reading": "ichiban ～",
+        "meaning_vi": "...nhất"
+      },
+      {
+        "ja": "おすすめ",
+        "reading": "osusume",
+        "meaning_vi": "khuyên,tiến cử"
+      }
+    ]
+  },
+  {
+    "lesson_number": 28,
+    "title_vi": "Xin phép được làm gì",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/28.html",
+    "setting_vi": "Chùa ở Kamakura (buổi biểu diễn piano)",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "写真を撮ってもいいですか。",
+    "key_phrase_romaji_or_kana": "Shashin o totte mo ii desu ka.",
+    "key_phrase_vi": "Tôi chụp ảnh có được không ạ?",
+    "grammar_point": "[động từ thể て] + もいいですか: xin phép làm gì (撮ってもいいですか = chụp ảnh có được không).",
+    "cultural_tip_vi": "Nhật có nhiều dòng nhạc từ J-POP, nhạc anime, enka đến nhạc cụ truyền thống như đàn koto, shamisen và trống wadaiko.",
+    "vocab_focus": [
+      {
+        "ja": "大人",
+        "reading": "otona",
+        "meaning_vi": "người lớn"
+      },
+      {
+        "ja": "写真を撮る",
+        "reading": "shashin o toru",
+        "meaning_vi": "chụp ảnh"
+      },
+      {
+        "ja": "すてき（な）",
+        "reading": "suteki (na)",
+        "meaning_vi": "tuyệt vời"
+      },
+      {
+        "ja": "お客様",
+        "reading": "okyakusama",
+        "meaning_vi": "quý khách"
+      }
+    ]
+  },
+  {
+    "lesson_number": 29,
+    "title_vi": "Nói bạn đã làm gì",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/29.html",
+    "setting_vi": "Nhà chung (xem ảnh buổi biểu diễn ở Kamakura)",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "ピアノの演奏を聴きに行きました。",
+    "key_phrase_romaji_or_kana": "Piano no ensoo o kiki ni ikimashita.",
+    "key_phrase_vi": "Cháu đã đi nghe biểu diễn piano.",
+    "grammar_point": "[động từ bỏ ます] + に行きます: đi để làm gì (聴きます→聴きに行きました = đã đi nghe).",
+    "cultural_tip_vi": "Kamakura cách Tokyo khoảng 1 giờ tàu, từng là nơi đặt chính quyền võ sỹ đầu tiên; nổi tiếng với tượng Đại Phật cao 11 m và đền Tsurugaoka Hachimangu.",
+    "vocab_focus": [
+      {
+        "ja": "日曜日",
+        "reading": "nichi-yoobi",
+        "meaning_vi": "Chủ Nhật"
+      },
+      {
+        "ja": "演奏",
+        "reading": "ensoo",
+        "meaning_vi": "biểu diễn"
+      },
+      {
+        "ja": "聴く",
+        "reading": "kiku",
+        "meaning_vi": "nghe"
+      },
+      {
+        "ja": "すばらしい",
+        "reading": "subarashii",
+        "meaning_vi": "tuyệt vời"
+      }
+    ]
+  },
+  {
+    "lesson_number": 30,
+    "title_vi": "Liệt kê các hành động",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/30.html",
+    "setting_vi": "Quán cà phê",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "一緒に歌ったり、踊ったりしました。",
+    "key_phrase_romaji_or_kana": "Issho ni utattari, odottari shimashita.",
+    "key_phrase_vi": "Chúng em đã hát và múa cùng nhau.",
+    "grammar_point": "〜たり〜たりしました: liệt kê vài hành động tiêu biểu; đổi て của thể て thành たり, cuối câu thêm しました.",
+    "cultural_tip_vi": "Bánh kẹo Nhật truyền thống như bánh dày, bánh gạo, bánh nhân đậu đỏ thường thay đổi theo mùa, ví dụ bánh dày dùng hoa anh đào vào mùa xuân.",
+    "vocab_focus": [
+      {
+        "ja": "メロンパフェ",
+        "reading": "meron-pafe",
+        "meaning_vi": "kem ly parfait dưa lưới"
+      },
+      {
+        "ja": "会う",
+        "reading": "au",
+        "meaning_vi": "gặp"
+      },
+      {
+        "ja": "小学校",
+        "reading": "shoogakkoo",
+        "meaning_vi": "trường tiểu học"
+      },
+      {
+        "ja": "ボランティア",
+        "reading": "borantia",
+        "meaning_vi": "tình nguyện"
+      }
+    ]
+  },
+  {
+    "lesson_number": 31,
+    "title_vi": "Rủ đối phương cùng làm gì -- Phần 2",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/31.html",
+    "setting_vi": "Nhà chung (bàn kế hoạch đi chơi)",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "一緒に行きませんか。",
+    "key_phrase_romaji_or_kana": "Issho ni ikimasen ka.",
+    "key_phrase_vi": "Đi cùng với tôi không?",
+    "grammar_point": "〜ませんか: rủ rê lịch sự, lên giọng cuối câu; nhận lời bằng いいですね.",
+    "cultural_tip_vi": "Ninja hoạt động như gián điệp thời Chiến quốc (sau thế kỷ 15) và thường cải trang thành thương nhân, nhà sư hay nghệ nhân lưu động để xâm nhập lãnh địa đối phương.",
+    "vocab_focus": [
+      {
+        "ja": "今度",
+        "reading": "kondo",
+        "meaning_vi": "lần này"
+      },
+      {
+        "ja": "土曜日",
+        "reading": "do-yoobi",
+        "meaning_vi": "thứ Bảy"
+      },
+      {
+        "ja": "博物館",
+        "reading": "hakubutsukan",
+        "meaning_vi": "bảo tàng"
+      },
+      {
+        "ja": "一緒に",
+        "reading": "issho ni",
+        "meaning_vi": "cùng"
+      }
+    ]
+  },
+  {
+    "lesson_number": 32,
+    "title_vi": "Hỏi cách đi đến nơi bạn muốn đến",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/32.html",
+    "setting_vi": "Đường đến Bảo tàng Ninja (tỉnh Mie)",
+    "topic_category": "Di chuyển",
+    "key_phrase_ja": "忍者博物館まで、どう行ったらいいですか。",
+    "key_phrase_romaji_or_kana": "Ninja-Hakubutsukan made, doo ittara ii desu ka.",
+    "key_phrase_vi": "Đi đến Bảo tàng Ninja như thế nào ạ?",
+    "grammar_point": "[điểm đến]まで、どう行ったらいいですか: hỏi đường; nên nhớ cả cụm như một câu hỏi cách đi.",
+    "cultural_tip_vi": "Xe buýt đường dài giá rẻ nối Tokyo với Nagoya, Osaka, Kyoto, núi Phú Sỹ...; đi xe đêm giúp tiết kiệm thời gian vì xe chạy lúc bạn ngủ.",
+    "vocab_focus": [
+      {
+        "ja": "似合う",
+        "reading": "niau",
+        "meaning_vi": "hợp"
+      },
+      {
+        "ja": "かっこいい",
+        "reading": "kakkoii",
+        "meaning_vi": "phong độ"
+      },
+      {
+        "ja": "博物館",
+        "reading": "hakubutsukan",
+        "meaning_vi": "bảo tàng"
+      },
+      {
+        "ja": "どう",
+        "reading": "doo",
+        "meaning_vi": "thế nào"
+      }
+    ]
+  },
+  {
+    "lesson_number": 33,
+    "title_vi": "Hỏi mất bao lâu để làm việc gì đó",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/33.html",
+    "setting_vi": "Bảo tàng Ninja (khu ném phi tiêu)",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "どのくらい待ちますか。",
+    "key_phrase_romaji_or_kana": "Donokurai machimasu ka.",
+    "key_phrase_vi": "Phải đợi bao lâu ạ?",
+    "grammar_point": "どのくらい: hỏi độ dài thời gian/khoảng cách/lượng, dùng với 待ちますか hoặc かかりますか.",
+    "cultural_tip_vi": "Du khách có thể thử trải nghiệm hóa trang ninja/samurai, mặc kimono, trà đạo, cắm hoa, làm bánh Nhật hay làm mô hình món ăn bằng nhựa.",
+    "vocab_focus": [
+      {
+        "ja": "どのくらい",
+        "reading": "donokurai",
+        "meaning_vi": "bao lâu"
+      },
+      {
+        "ja": "待つ",
+        "reading": "matsu",
+        "meaning_vi": "đợi"
+      },
+      {
+        "ja": "～くらい",
+        "reading": "～kurai",
+        "meaning_vi": "khoảng"
+      },
+      {
+        "ja": "手裏剣",
+        "reading": "shuriken",
+        "meaning_vi": "phi tiêu ninja"
+      }
+    ]
+  },
+  {
+    "lesson_number": 34,
+    "title_vi": "Nói đã từng làm việc gì.",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/34.html",
+    "setting_vi": "Quán cà phê manga",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "読んだことあります。",
+    "key_phrase_romaji_or_kana": "Yonda koto arimasu.",
+    "key_phrase_vi": "Em đã từng đọc rồi.",
+    "grammar_point": "[động từ thể た] + こと(が)あります: diễn tả kinh nghiệm đã từng làm; thể た tạo từ thể て bằng cách đổi て/で → た/だ.",
+    "cultural_tip_vi": "Quán cà phê manga tính tiền theo giờ, có khoang riêng, thường có TV, Internet và đồ uống nhẹ; khách đọc manga thoải mái.",
+    "vocab_focus": [
+      {
+        "ja": "マンガ",
+        "reading": "manga",
+        "meaning_vi": "truyện tranh manga"
+      },
+      {
+        "ja": "知って（い）る",
+        "reading": "shitte (i) ru",
+        "meaning_vi": "biết"
+      },
+      {
+        "ja": "読む",
+        "reading": "yomu",
+        "meaning_vi": "đọc"
+      },
+      {
+        "ja": "日本語",
+        "reading": "Nihongo",
+        "meaning_vi": "tiếng Nhật"
+      }
+    ]
+  },
+  {
+    "lesson_number": 35,
+    "title_vi": "Liệt kê lần lượt các hành động",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/35.html",
+    "setting_vi": "Tàu đi Hakone",
+    "topic_category": "Di chuyển",
+    "key_phrase_ja": "大涌谷に行って、黒たまごが食べたいです。",
+    "key_phrase_romaji_or_kana": "Oowaku-dani ni itte, kuro-tamago ga tabetai desu.",
+    "key_phrase_vi": "Em muốn đi Owakudani, rồi ăn trứng đen ạ.",
+    "grammar_point": "[động từ 1 thể て]、[động từ 2]: liệt kê các hành động theo thứ tự (行って、食べたい).",
+    "cultural_tip_vi": "Hakone cách Tokyo khoảng 1 tiếng rưỡi, nổi tiếng suối nước nóng, thung lũng núi lửa Owakudani và di tích trạm kiểm soát thời Edo.",
+    "vocab_focus": [
+      {
+        "ja": "箱根",
+        "reading": "Hakone",
+        "meaning_vi": "Hakone"
+      },
+      {
+        "ja": "着く",
+        "reading": "tsuku",
+        "meaning_vi": "đến"
+      },
+      {
+        "ja": "大涌谷",
+        "reading": "Oowaku-dani",
+        "meaning_vi": "Owakudani"
+      },
+      {
+        "ja": "黒たまご",
+        "reading": "kuro-tamago",
+        "meaning_vi": "trứng đen"
+      }
+    ]
+  },
+  {
+    "lesson_number": 36,
+    "title_vi": "Hỏi giờ",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/36.html",
+    "setting_vi": "Nhà trọ suối nước nóng ở Hakone",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "お風呂は何時から何時までですか。",
+    "key_phrase_romaji_or_kana": "Ofuro wa nan-ji kara nan-ji made desu ka.",
+    "key_phrase_vi": "Có thể sử dụng bể tắm từ mấy giờ đến mấy giờ ạ?",
+    "grammar_point": "何時から何時までですか: hỏi giờ bắt đầu và kết thúc; から = từ, まで = đến; nêu chủ đề trước với は.",
+    "cultural_tip_vi": "Bể tắm onsen chia khu nam (男) và nữ (女); phải tắm sạch trước khi vào bể và không để khăn hay tóc chạm nước bể.",
+    "vocab_focus": [
+      {
+        "ja": "部屋／お部屋",
+        "reading": "heya/oheya",
+        "meaning_vi": "phòng"
+      },
+      {
+        "ja": "風呂／お風呂",
+        "reading": "furo/ofuro",
+        "meaning_vi": "bể tắm"
+      },
+      {
+        "ja": "何時",
+        "reading": "nan-ji",
+        "meaning_vi": "mấy giờ"
+      },
+      {
+        "ja": "温泉",
+        "reading": "onsen",
+        "meaning_vi": "suối nước nóng"
+      }
+    ]
+  },
+  {
+    "lesson_number": 37,
+    "title_vi": "Nói cái gì đó bị trục trặc",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/37.html",
+    "setting_vi": "Phòng nghỉ ở nhà trọ suối nước nóng Hakone",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "テレビがつかないんですが・・・。",
+    "key_phrase_romaji_or_kana": "Terebi ga tsukanain desu ga...",
+    "key_phrase_vi": "Tivi bật không lên ạ...",
+    "grammar_point": "[động từ thể ない] + んですが: báo đồ vật bị trục trặc (つかないんですが = không bật lên được), ngầm nhờ giúp đỡ.",
+    "cultural_tip_vi": "Ở ryokan phải cởi giày khi vào phòng tatami; phòng có sẵn yukata để mặc dạo quanh khu suối nước nóng, nhiều nơi phục vụ bữa ăn và trải futon tận phòng.",
+    "vocab_focus": [
+      {
+        "ja": "テレビ",
+        "reading": "terebi",
+        "meaning_vi": "tivi"
+      },
+      {
+        "ja": "つく",
+        "reading": "tsuku",
+        "meaning_vi": "bật (tự động từ)"
+      },
+      {
+        "ja": "おかしい",
+        "reading": "okashii",
+        "meaning_vi": "lạ"
+      },
+      {
+        "ja": "フロント",
+        "reading": "furonto",
+        "meaning_vi": "lễ tân"
+      }
+    ]
+  },
+  {
+    "lesson_number": 38,
+    "title_vi": "So sánh 2 thứ",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/38.html",
+    "setting_vi": "Du thuyền trên hồ Ashinoko, Hakone",
+    "topic_category": "Di chuyển",
+    "key_phrase_ja": "外のほうがいいです。",
+    "key_phrase_romaji_or_kana": "Soto no hoo ga ii desu.",
+    "key_phrase_vi": "Em thích bên ngoài hơn.",
+    "grammar_point": "(AよりBのほうが) + tính từ: so sánh 'B ... hơn A'; có thể bỏ Aより khi đã rõ.",
+    "cultural_tip_vi": "Núi Phú Sỹ cao 3.776 m, mùa leo từ tháng 7 đến đầu tháng 9; phổ biến nhất là đi xe buýt đến trạm số 5 rồi bắt đầu leo.",
+    "vocab_focus": [
+      {
+        "ja": "座る",
+        "reading": "suwaru",
+        "meaning_vi": "ngồi"
+      },
+      {
+        "ja": "それとも",
+        "reading": "soretomo",
+        "meaning_vi": "hay là"
+      },
+      {
+        "ja": "外",
+        "reading": "soto",
+        "meaning_vi": "ngoài"
+      },
+      {
+        "ja": "富士山",
+        "reading": "Fuji-san",
+        "meaning_vi": "núi Phú Sỹ"
+      }
+    ]
+  },
+  {
+    "lesson_number": 39,
+    "title_vi": "Diễn tả mình đã lỡ làm gì",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/39.html",
+    "setting_vi": "Nhà chung (Tâm đánh rơi ví)",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "財布を落としてしまいました。",
+    "key_phrase_romaji_or_kana": "Saifu o otoshite shimaimashita.",
+    "key_phrase_vi": "Cháu đánh rơi ví mất rồi.",
+    "grammar_point": "[động từ thể て] + しまいました: diễn tả việc lỡ xảy ra và tiếc nuối (落としてしまいました).",
+    "cultural_tip_vi": "Gặp chuyện mất đồ hãy đến koban (đồn cảnh sát khu vực), nơi có cảnh sát trực thường xuyên, có thể hỏi đường và trình báo mất đồ.",
+    "vocab_focus": [
+      {
+        "ja": "財布",
+        "reading": "saifu",
+        "meaning_vi": "ví"
+      },
+      {
+        "ja": "落とす",
+        "reading": "otosu",
+        "meaning_vi": "đánh rơi"
+      },
+      {
+        "ja": "大変",
+        "reading": "taihen",
+        "meaning_vi": "gay go"
+      },
+      {
+        "ja": "交番",
+        "reading": "kooban",
+        "meaning_vi": "đồn cảnh sát"
+      }
+    ]
+  },
+  {
+    "lesson_number": 40,
+    "title_vi": "Giải thích lý do",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/40.html",
+    "setting_vi": "Nhà chung (xảy ra động đất)",
+    "topic_category": "Sức khỏe",
+    "key_phrase_ja": "初めてだったから、びっくりしました。",
+    "key_phrase_romaji_or_kana": "Hajimete datta kara, bikkuri-shimashita.",
+    "key_phrase_vi": "Vì đây là lần đầu tiên, nên em giật mình.",
+    "grammar_point": "[câu 1]から、[câu 2]: から = vì, câu 1 nêu lý do, dùng dạng thông thường nghe tự nhiên hơn.",
+    "cultural_tip_vi": "Khi động đất, nếu ở trong nhà chịu lực thì đừng chạy ra ngoài; tìm chỗ an toàn, che đầu bằng đệm/sách hoặc chui xuống gầm bàn, đợi hết rung rồi mới ra.",
+    "vocab_focus": [
+      {
+        "ja": "揺れる",
+        "reading": "yureru",
+        "meaning_vi": "rung lắc"
+      },
+      {
+        "ja": "地震",
+        "reading": "jishin",
+        "meaning_vi": "động đất"
+      },
+      {
+        "ja": "落ち着く",
+        "reading": "ochitsuku",
+        "meaning_vi": "bình tĩnh"
+      },
+      {
+        "ja": "大丈夫（な）",
+        "reading": "daijoobu (na)",
+        "meaning_vi": "không sao"
+      }
+    ]
+  },
+  {
+    "lesson_number": 41,
+    "title_vi": "Hỏi xem việc mình muốn làm có khả thi không",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/41.html",
+    "setting_vi": "Nhà chung (tin về buổi hòa nhạc)",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "チケットを買うことができますか。",
+    "key_phrase_romaji_or_kana": "Chiketto o kau koto ga dekimasu ka.",
+    "key_phrase_vi": "Có thể mua vé được không ạ?",
+    "grammar_point": "[động từ thể từ điển] + ことができますか: hỏi việc gì có khả thi không; できます = có thể.",
+    "cultural_tip_vi": "Kabuki là nghệ thuật sân khấu truyền thống do nam diễn viên đóng cả vai nữ; lớp hóa trang màu đỏ chỉ nhân vật chính diện, màu chàm chỉ phản diện.",
+    "vocab_focus": [
+      {
+        "ja": "ピアノコンクール",
+        "reading": "piano-konkuuru",
+        "meaning_vi": "cuộc thi piano"
+      },
+      {
+        "ja": "優勝する",
+        "reading": "yuushoo-suru",
+        "meaning_vi": "giành giải"
+      },
+      {
+        "ja": "来月",
+        "reading": "raigetsu",
+        "meaning_vi": "tháng sau"
+      },
+      {
+        "ja": "コンサート",
+        "reading": "konsaato",
+        "meaning_vi": "hòa nhạc"
+      }
+    ]
+  },
+  {
+    "lesson_number": 42,
+    "title_vi": "Nói về dự định hoặc kế hoạch.",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/42.html",
+    "setting_vi": "Buổi hòa nhạc piano của Yuuki",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "悠輝さんに渡すつもりです。",
+    "key_phrase_romaji_or_kana": "Yuuki-san ni watasu tsumori desu.",
+    "key_phrase_vi": "Em định tặng cho anh Yuuki.",
+    "grammar_point": "[động từ thể từ điển] + つもりです: nói dự định; に sau người (悠輝さんに) chỉ người nhận.",
+    "cultural_tip_vi": "Thăm thành quách Nhật, bạn có thể ngắm kiến trúc, leo lên tháp canh chính ngắm toàn cảnh, hoặc dạo quanh tường đá và hào nước; thành Himeji được gọi là 'thành Bạch Hạc'.",
+    "vocab_focus": [
+      {
+        "ja": "花／お花",
+        "reading": "hana/ohana",
+        "meaning_vi": "hoa"
+      },
+      {
+        "ja": "渡す",
+        "reading": "watasu",
+        "meaning_vi": "trao, tặng"
+      },
+      {
+        "ja": "楽屋",
+        "reading": "gakuya",
+        "meaning_vi": "phòng thay đồ (sau sân khấu)"
+      },
+      {
+        "ja": "すごく",
+        "reading": "sugoku",
+        "meaning_vi": "rất"
+      }
+    ]
+  },
+  {
+    "lesson_number": 43,
+    "title_vi": "Diễn tả ấn tượng của mình khi nhìn thấy gì đó.",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/43.html",
+    "setting_vi": "Phòng thay đồ sau sân khấu hòa nhạc",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "元気そうですね。",
+    "key_phrase_romaji_or_kana": "Genki soo desu ne.",
+    "key_phrase_vi": "Anh có vẻ khoẻ nhỉ.",
+    "grammar_point": "[tính từ bỏ い/な] + そうです: nhận xét dựa trên vẻ bề ngoài, 'trông có vẻ...' (元気そうですね).",
+    "cultural_tip_vi": "Mỗi mùa ở Nhật có hoa đặc trưng: anh đào mùa xuân, cẩm tú cầu mùa mưa, oải hương và hướng dương mùa hè.",
+    "vocab_focus": [
+      {
+        "ja": "久しぶり",
+        "reading": "hisashiburi",
+        "meaning_vi": "lâu lắm"
+      },
+      {
+        "ja": "去年",
+        "reading": "kyonen",
+        "meaning_vi": "năm ngoái"
+      },
+      {
+        "ja": "夢",
+        "reading": "yume",
+        "meaning_vi": "ước mơ"
+      },
+      {
+        "ja": "かなう",
+        "reading": "kanau",
+        "meaning_vi": "thành hiện thực"
+      }
+    ]
+  },
+  {
+    "lesson_number": 44,
+    "title_vi": "Truyền tải điều mình nghe được",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/44.html",
+    "setting_vi": "Nhà chung (kể lại cuộc gặp Yuuki)",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "またコンサートがあるそうです。",
+    "key_phrase_romaji_or_kana": "Mata konsaato ga aru soo desu.",
+    "key_phrase_vi": "Nghe nói lại có hòa nhạc ạ.",
+    "grammar_point": "[câu dạng thông thường] + そうです: truyền đạt điều nghe được, 'nghe nói...'; khác với そう chỉ vẻ bề ngoài ở bài 43.",
+    "cultural_tip_vi": "Nhật có hàng trăm nghìn lễ hội truyền thống, như Gion ở Kyoto với xe kiệu lớn, Nebuta ở Aomori và Awa Odori ở Tokushima với đoàn người nhảy múa.",
+    "vocab_focus": [
+      {
+        "ja": "活躍する",
+        "reading": "katsuyaku-suru",
+        "meaning_vi": "hoạt động tích cực"
+      },
+      {
+        "ja": "また",
+        "reading": "mata",
+        "meaning_vi": "lại"
+      },
+      {
+        "ja": "コンサート",
+        "reading": "konsaato",
+        "meaning_vi": "hòa nhạc"
+      },
+      {
+        "ja": "うれしい",
+        "reading": "ureshii",
+        "meaning_vi": "vui"
+      }
+    ]
+  },
+  {
+    "lesson_number": 45,
+    "title_vi": "Đề nghị một cách lịch sự",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/45.html",
+    "setting_vi": "Nhà chung (nhờ Haru-san xem email)",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "日本語をチェックしてもらえませんか。",
+    "key_phrase_romaji_or_kana": "Nihongo o chekku-shite moraemasen ka.",
+    "key_phrase_vi": "Làm ơn kiểm tra tiếng Nhật cho cháu được không ạ?",
+    "grammar_point": "[động từ thể て] + もらえませんか: nhờ vả lịch sự hơn 〜てください ('... cho tôi được không ạ?').",
+    "cultural_tip_vi": "Ở hầu hết cửa hàng Nhật giá niêm yết là cố định và hiếm ai mặc cả; dịp năm mới có túi phúc fukubukuro chứa nhiều món với giá rẻ hơn mua lẻ.",
+    "vocab_focus": [
+      {
+        "ja": "お願い",
+        "reading": "onegai",
+        "meaning_vi": "nhờ"
+      },
+      {
+        "ja": "メール",
+        "reading": "meeru",
+        "meaning_vi": "email (thư điện tử)"
+      },
+      {
+        "ja": "チェックする",
+        "reading": "chekku-suru",
+        "meaning_vi": "kiểm tra"
+      },
+      {
+        "ja": "どれどれ",
+        "reading": "dore dore",
+        "meaning_vi": "xem nào"
+      }
+    ]
+  },
+  {
+    "lesson_number": 46,
+    "title_vi": "Diễn tả nhiều ấn tượng cùng lúc -- Phần 2",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/46.html",
+    "setting_vi": "Nhà trọ machiya ở Kyoto",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "小さいけどきれいですね。",
+    "key_phrase_romaji_or_kana": "Chiisai kedo kiree desu ne.",
+    "key_phrase_vi": "Nhỏ nhưng đẹp nhỉ.",
+    "grammar_point": "[vế 1]けど[vế 2]: nối hai ý đối lập, けど = nhưng; vế 1 dùng dạng thông thường nghe tự nhiên hơn.",
+    "cultural_tip_vi": "Kyoto có nhiều đền chùa cổ: chùa Kiyomizu-dera có hành lang chính điện nhô ra vách đá, chùa Ryoanji có vườn đá, đền Fushimi Inari có dãy cổng torii như đường hầm.",
+    "vocab_focus": [
+      {
+        "ja": "ごめんください",
+        "reading": "gomenkudasai",
+        "meaning_vi": "Xin lỗi, có ai ở nhà không?"
+      },
+      {
+        "ja": "おいでやす",
+        "reading": "oideyasu",
+        "meaning_vi": "xin chào quý khách (tiếng địa phương)"
+      },
+      {
+        "ja": "すてき（な）",
+        "reading": "suteki (na)",
+        "meaning_vi": "tuyệt"
+      },
+      {
+        "ja": "庭／お庭",
+        "reading": "niwa/oniwa",
+        "meaning_vi": "vườn"
+      }
+    ]
+  },
+  {
+    "lesson_number": 47,
+    "title_vi": "Hỏi cách thức làm việc gì đó",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/47.html",
+    "setting_vi": "Đền Fushimi Inari Taisha, Kyoto",
+    "topic_category": "Văn hóa",
+    "key_phrase_ja": "どうやってするんですか。",
+    "key_phrase_romaji_or_kana": "Doo yatte surun desu ka.",
+    "key_phrase_vi": "Làm như thế nào ạ?",
+    "grammar_point": "どうやって〜んですか: hỏi cách làm việc lần đầu thử; んですか thể hiện muốn được giải thích, động từ ở thể từ điển.",
+    "cultural_tip_vi": "Ở đền chùa có thể rút quẻ omikuji ghi vận may từ 'đại cát' (大吉) đến 'hung' (凶), kèm lời khuyên về sức khỏe, công việc, tình duyên.",
+    "vocab_focus": [
+      {
+        "ja": "おみくじ",
+        "reading": "omikuji",
+        "meaning_vi": "quẻ bói"
+      },
+      {
+        "ja": "箱",
+        "reading": "hako",
+        "meaning_vi": "hộp"
+      },
+      {
+        "ja": "振る",
+        "reading": "furu",
+        "meaning_vi": "lắc"
+      },
+      {
+        "ja": "大吉",
+        "reading": "daikichi",
+        "meaning_vi": "đại cát"
+      }
+    ]
+  },
+  {
+    "lesson_number": 48,
+    "title_vi": "Nói mình muốn làm gì trong tương lai",
+    "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/48.html",
+    "setting_vi": "Chùa Kiyomizu-dera, Kyoto",
+    "topic_category": "Giao tiếp",
+    "key_phrase_ja": "卒業したら、日本で働きたいです。",
+    "key_phrase_romaji_or_kana": "Sotsugyoo-shitara, Nihon de hatarakitai desu.",
+    "key_phrase_vi": "Sau khi tốt nghiệp, cháu muốn làm việc ở Nhật Bản.",
+    "grammar_point": "〜たら、〜たいです: nói mong muốn trong tương lai với một điều kiện; 〜たら = thể た + ら chỉ điều kiện tiền đề.",
+    "cultural_tip_vi": "Mỗi vùng Nhật có đặc sản riêng: okonomiyaki ở Osaka, kiritanpo (cơm giã quấn xiên nướng) ở Akita, mỳ udon dai ở Kagawa.",
+    "vocab_focus": [
+      {
+        "ja": "将来",
+        "reading": "shoorai",
+        "meaning_vi": "tương lai"
+      },
+      {
+        "ja": "卒業する",
+        "reading": "sotsugyoo-suru",
+        "meaning_vi": "tốt nghiệp"
+      },
+      {
+        "ja": "働く",
+        "reading": "hataraku",
+        "meaning_vi": "làm việc"
+      },
+      {
+        "ja": "旅行会社",
+        "reading": "ryokoo-gaisha",
+        "meaning_vi": "công ty du lịch"
+      }
+    ]
+  }
+]

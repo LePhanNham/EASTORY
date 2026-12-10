@@ -38,10 +38,10 @@ test.describe("Eastory Phase 1 E2E", () => {
     await expect(page.getByText(/Ấn triện Hanko/i)).toBeVisible();
     await expect(page.getByText("PostgreSQL 16 (Live DB)")).toBeVisible();
     // Switch theme live and restore
-    await page.getByRole("button", { name: "Mực Sumi", exact: true }).click();
+    await page.getByRole("button", { name: "Đêm Sumi", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("data-palette", "sumi");
-    await page.getByRole("button", { name: "Giấy Washi", exact: true }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-palette", "washi");
+    await page.getByRole("button", { name: "Studio Sáng", exact: true }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-palette", "studio");
 
     // 5. Learning Journey -> Story Episode Column + Open first lesson
     await page.goto("/journey");
@@ -117,15 +117,25 @@ test.describe("Eastory Phase 1 E2E", () => {
     await page.getByRole("button", { name: "N2", exact: true }).click();
     await expect(page.getByText("JLPT-N2-ref").first()).toBeVisible();
 
-    // 8b. Writing Studio, Story Mode, Mini Games, Listening, Cross-Language, Exam Center
+    // 8b. Writing Studio, Story Mode, Immersion Library, Mini Games, Listening, Cross-Language, Exam Center
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/writing");
     await expect(
       page.getByRole("heading", { name: /Luyện viết theo thứ tự nét/i })
     ).toBeVisible();
+    await expect(
+      page.getByText(/Bộ thủ cốt lõi & Quy tắc thứ tự nét/i)
+    ).toBeVisible();
+
+    await page.goto("/immersion");
+    await expect(
+      page.getByRole("heading", { name: /Thư viện Tình huống & Ngữ cảnh Thực tế/i })
+    ).toBeVisible();
+    await expect(page.getByText(/NHK World Tiếng Việt/i).first()).toBeVisible();
 
     await page.goto("/story");
     await expect(page.getByText("Mùa Thu Ở Tokyo")).toBeVisible();
+    await expect(page.getByText(/Đi tàu ở Kyoto và nhận phòng ryokan/i)).toBeVisible();
     await page.getByRole("button", { name: /Vào tình huống ngay/i }).first().click();
     await expect(page.getByText(/Chọn câu trả lời của bạn/i)).toBeVisible();
     await page.getByRole("button", { name: /すみません、電車の乗り場はどこですか/i }).click();

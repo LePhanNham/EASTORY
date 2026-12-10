@@ -198,8 +198,8 @@ export default function StoryModePage() {
           </Badge>
         </div>
 
-        {/* Visual Novel RPG Card */}
-        <Card className="overflow-hidden border-2 border-primary/20 shadow-md">
+        {/* Visual Novel Chapter Stage */}
+        <Card className="overflow-hidden">
           {/* Illustrated Backdrop & Dual Character Portraits */}
           <VnSceneBackdrop
             location={activeChapter.setting_location}
@@ -212,7 +212,7 @@ export default function StoryModePage() {
           <div className="flex flex-wrap items-center justify-between gap-2 border-y border-border bg-surface-subtle/60 px-5 py-2.5 text-xs">
             <div>
               <span className="font-semibold text-foreground">{activeChapter.title}</span>
-              <span className="text-muted"> · Mục tiêu: {activeChapter.mission_objective}</span>
+              <span className="text-muted"> — {activeChapter.mission_objective}</span>
             </div>
             <Badge variant={activeLanguage}>
               <MapPin className="h-3 w-3" />
@@ -221,8 +221,8 @@ export default function StoryModePage() {
           </div>
 
           <CardContent className="space-y-5 p-6">
-            {/* VN Dialogue Box */}
-            <div className="rounded-2xl border-2 border-border bg-surface p-5 shadow-xs space-y-3">
+            {/* Dialogue Container */}
+            <div className="rounded-xl border border-border bg-background p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Badge
@@ -305,10 +305,10 @@ export default function StoryModePage() {
               </div>
             ) : null}
 
-            {/* Branching Tactical Dialogue Choices */}
+            {/* Branching Dialogue Choices */}
             {currentNode.choices.length > 0 ? (
               <div className="space-y-2.5">
-                <p className="text-xs font-medium uppercase tracking-wider text-muted">
+                <p className="text-xs font-medium text-muted">
                   Chọn câu trả lời của bạn:
                 </p>
                 {currentNode.choices.map((ch, cIdx) => (
@@ -382,14 +382,14 @@ export default function StoryModePage() {
                     setCurrentNodeId(currentNode.next_node_id);
                   }}
                 >
-                  Tiếp tục câu chuyện →
+                  Tiếp tục câu chuyện
                 </Button>
               </div>
             ) : (
-              <div className="rounded-2xl border-2 border-success/40 bg-success-soft/40 p-6 text-center space-y-4">
+              <div className="rounded-xl border border-success/40 bg-success-soft/40 p-6 text-center space-y-4">
                 {unlockedSeal ? (
                   <div className="flex flex-col items-center space-y-2">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-primary flex items-center gap-1.5">
+                    <p className="text-xs font-semibold text-primary flex items-center gap-1.5">
                       <Stamp className="h-4 w-4" />
                       Đóng dấu Ấn triện Hanko mới vào Hộ chiếu!
                     </p>
@@ -454,73 +454,57 @@ export default function StoryModePage() {
 
   return (
     <div className="space-y-6">
-      <div className="border-y-2 border-foreground bg-surface p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="space-y-2">
+      <div className="border-b border-border pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="space-y-1.5">
           <Badge variant={activeLanguage}>
-            STORY MODE · HỘI THOẠI TÌNH HUỐNG
+            {isJa ? "Story Mode Tiếng Nhật" : "Story Mode Tiếng Trung"}
           </Badge>
-          <h1 className="font-display text-3xl font-semibold tracking-tight">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
             {story.title}
           </h1>
           <p className="text-sm text-muted max-w-2xl">{story.synopsis}</p>
         </div>
-        <div className="border border-border bg-background px-4 py-3 text-xs space-y-1 shrink-0">
-          <p className="font-mono-tech text-[10px] uppercase tracking-wider text-foreground flex items-center gap-1.5">
+        <div className="rounded-xl border border-border bg-surface px-4 py-3 text-xs space-y-1 shrink-0 max-w-xs">
+          <p className="font-semibold text-foreground flex items-center gap-1.5">
             <Stamp className="h-3.5 w-3.5 text-primary" />
-            PHẦN THƯỞNG ẤN TRIỆN HANKO
+            Bộ sưu tập Ấn triện Hanko
           </p>
           <p className="text-muted">
-            Chọn đúng ngữ khí để giữ Thiện cảm cao & mở dấu triện đỏ.
+            Chọn đúng ngữ khí để giữ thiện cảm cao và mở khóa dấu triện mới.
           </p>
         </div>
       </div>
 
       <div className="grid gap-5 md:grid-cols-2">
-        {allChapters.map((chap, cIdx) => (
+        {allChapters.map((chap) => (
           <Card
             key={chap.id}
-            className="overflow-hidden hover:border-foreground/50 transition-colors flex flex-col justify-between"
+            className="flex flex-col justify-between transition-colors hover:border-primary/40"
           >
-            <div>
-              <div className="relative bg-foreground text-surface px-5 py-4 flex flex-col justify-between gap-3 border-b border-border overflow-hidden">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none select-none absolute -right-2 -bottom-4 font-mincho text-7xl text-white/10"
-                >
-                  {isJa ? "章" : "回"}
+            <CardHeader className="space-y-2.5 pb-3">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs text-muted flex items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 text-primary" />
+                  {chap.setting_location}
                 </span>
-                <div className="relative flex items-center justify-between gap-2">
-                  <span className="font-mono-tech text-[10px] uppercase tracking-widest opacity-80 flex items-center gap-1.5">
-                    <MapPin className="h-3 w-3 text-primary" />
-                    {chap.setting_location}
-                  </span>
-                  {chap.completed ? (
-                    <Badge variant="success">
-                      <CheckCircle2 className="h-3 w-3" />
-                      Đã đóng dấu
-                    </Badge>
-                  ) : (
-                    <Badge variant="primary">+{chap.xp_reward} XP · 印</Badge>
-                  )}
-                </div>
-                <div className="relative flex items-baseline gap-2">
-                  <span className="font-mono-tech text-xs text-primary">
-                    {String(cIdx + 1).padStart(2, "0")}.
-                  </span>
-                  <p className="font-display text-xl font-semibold line-clamp-1">
-                    {chap.title}
-                  </p>
-                </div>
+                {chap.completed ? (
+                  <Badge variant="success">
+                    <CheckCircle2 className="h-3 w-3" />
+                    Đã hoàn thành
+                  </Badge>
+                ) : (
+                  <Badge variant="primary">+{chap.xp_reward} XP</Badge>
+                )}
               </div>
-              <CardHeader className="pb-2 pt-4">
-                <CardTitle className="font-mono-tech text-[10px] uppercase tracking-widest text-muted font-normal">
-                  MỤC TIÊU NHẬP VAI
-                </CardTitle>
-              </CardHeader>
-            </div>
+              <CardTitle className="text-lg leading-snug">
+                {chap.title}
+              </CardTitle>
+            </CardHeader>
 
             <CardContent className="space-y-4">
-              <p className="text-sm text-foreground">{chap.mission_objective}</p>
+              <p className="text-sm text-muted leading-relaxed">
+                {chap.mission_objective}
+              </p>
               <Button
                 className="w-full"
                 variant={chap.completed ? "outline" : "default"}

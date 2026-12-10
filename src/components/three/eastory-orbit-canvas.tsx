@@ -322,29 +322,24 @@ export function EastoryOrbitCanvas({
   }, [languageCode, palette, skills]);
 
   return (
-    <div className="relative flex flex-col justify-between rounded-[2px] border border-border bg-surface p-4 overflow-hidden">
+    <div className="relative flex flex-col justify-between rounded-xl border border-border bg-surface p-5 overflow-hidden">
       <div className="flex items-center justify-between gap-2 z-10">
-        <div>
-          <p className="font-mono-tech text-[10px] uppercase tracking-widest text-muted">
-            THREE.JS · KHỐI NĂNG LỰC 3D
-          </p>
-          <p className="font-display text-base font-semibold">
-            Vòng tròn Kiến thức
-          </p>
-        </div>
-        <span className="border border-border bg-background px-2 py-0.5 font-mono-tech text-[11px] font-medium">
-          FSRS {retentionRate}%
+        <p className="text-base font-semibold tracking-tight text-foreground">
+          Vòng tròn Kiến thức
+        </p>
+        <span className="rounded-full bg-surface-subtle px-2.5 py-0.5 text-xs font-medium text-muted tabular-nums">
+          Ghi nhớ {retentionRate}%
         </span>
       </div>
 
       {webglReady ? (
         <div
           ref={containerRef}
-          className="relative my-1 h-52 w-full cursor-grab active:cursor-grabbing"
+          className="relative my-2 h-56 w-full cursor-grab active:cursor-grabbing"
           aria-label="Mô hình 3D vòng tròn kiến thức Eastory"
         />
       ) : (
-        <div className="my-1 flex h-52 w-full items-center justify-center">
+        <div className="my-2 flex h-56 w-full items-center justify-center">
           <svg
             viewBox="0 0 180 180"
             className="h-44 w-44 text-primary/70"
@@ -371,7 +366,7 @@ export function EastoryOrbitCanvas({
       )}
 
       {/* Interactive 5-Node Selector Bar synced with 3D nodes */}
-      <div className="space-y-2 z-10 border-t border-border pt-3">
+      <div className="space-y-2.5 z-10 border-t border-border pt-3">
         {activeSkill ? (
           <div className="flex items-baseline justify-between text-xs">
             <span className="font-medium text-foreground">
@@ -380,13 +375,13 @@ export function EastoryOrbitCanvas({
                 {activeSkill.detail}
               </span>
             </span>
-            <span className="font-mono-tech font-semibold text-primary">
+            <span className="font-semibold text-primary tabular-nums">
               {activeSkill.score}%
             </span>
           </div>
         ) : null}
 
-        <div className="grid grid-cols-5 gap-1">
+        <div className="grid grid-cols-5 gap-1.5">
           {skills.map((s, idx) => {
             const isSel = idx === selectedIndex;
             return (
@@ -398,7 +393,7 @@ export function EastoryOrbitCanvas({
                   onSelectSkill?.(s.key);
                 }}
                 className={cn(
-                  "rounded-[2px] border px-1.5 py-1 text-center font-mono-tech text-[10px] transition-colors cursor-pointer truncate",
+                  "rounded-lg border px-1.5 py-1 text-center text-[11px] font-medium transition-colors cursor-pointer truncate",
                   isSel
                     ? "border-primary bg-primary text-white"
                     : "border-border bg-background text-muted hover:text-foreground"

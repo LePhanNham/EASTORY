@@ -1,0 +1,1092 @@
+{
+  "zh_situations": [
+    {
+      "id": "zh-sit-01",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGUGWVZ",
+      "level_tag": "HSK1",
+      "title_vi": "Chào hỏi và giới thiệu tên",
+      "topic_category": "greetings_introductions",
+      "key_sentence_zh": "你好，我叫阿明，我是越南人。",
+      "pinyin": "Nǐ hǎo, wǒ jiào Ā Míng, wǒ shì Yuènán rén.",
+      "meaning_vi": "Xin chào, tôi tên là A Minh, tôi là người Việt Nam.",
+      "grammar_note_vi": "Động từ 叫 (jiào) dùng để nói tên: Chủ ngữ + 叫 + tên. Hỏi tên dùng 你叫什么名字？ Còn 是 (shì) nối hai danh từ để nói quốc tịch: 我是越南人.",
+      "tone_tip_vi": "你好 gồm hai thanh 3 liền nhau nên 你 đọc lên thành thanh 2: ní hǎo. Chữ 叫 thanh 4, hạ giọng dứt khoát.",
+      "vocab_focus": [
+        {
+          "zh": "叫",
+          "pinyin": "jiào",
+          "meaning_vi": "gọi, tên là"
+        },
+        {
+          "zh": "名字",
+          "pinyin": "míngzi",
+          "meaning_vi": "tên"
+        },
+        {
+          "zh": "越南人",
+          "pinyin": "Yuènán rén",
+          "meaning_vi": "người Việt Nam"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-02",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGT97VF",
+      "level_tag": "HSK1",
+      "title_vi": "Gọi món ở quán mì",
+      "topic_category": "ordering_food",
+      "key_sentence_zh": "我想要一碗牛肉面。",
+      "pinyin": "Wǒ xiǎng yào yì wǎn niúròu miàn.",
+      "meaning_vi": "Tôi muốn một bát mì bò.",
+      "grammar_note_vi": "想 (xiǎng) + động từ diễn đạt 'muốn, muốn làm gì', nhẹ nhàng và lịch sự hơn 要 đứng một mình. Khi gọi món dùng 想要 + số lượng + lượng từ + món.",
+      "tone_tip_vi": "我想 là hai thanh 3 liền nhau nên 我 đọc gần thanh 2: wó xiǎng. 一 đứng trước 碗 (thanh 3) đọc thành thanh 4: yì wǎn.",
+      "vocab_focus": [
+        {
+          "zh": "碗",
+          "pinyin": "wǎn",
+          "meaning_vi": "bát (lượng từ)"
+        },
+        {
+          "zh": "牛肉面",
+          "pinyin": "niúròu miàn",
+          "meaning_vi": "mì bò"
+        },
+        {
+          "zh": "想",
+          "pinyin": "xiǎng",
+          "meaning_vi": "muốn"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-03",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGL6JOE",
+      "level_tag": "HSK1",
+      "title_vi": "Hỏi giá khi mua đồ",
+      "topic_category": "shopping_prices",
+      "key_sentence_zh": "这个多少钱？三十五块。",
+      "pinyin": "Zhège duōshao qián? Sānshíwǔ kuài.",
+      "meaning_vi": "Cái này bao nhiêu tiền? Ba mươi lăm tệ.",
+      "grammar_note_vi": "Khi nói tiền trong khẩu ngữ, người Trung dùng 块 (kuài) thay cho 元 (yuán), và 毛 (máo) thay cho 角 (jiǎo). Hỏi giá: 多少钱？",
+      "tone_tip_vi": "少 trong 多少 thường đọc nhẹ thành thanh nhẹ: duōshao. 块 thanh 4, đừng đọc thành thanh 3.",
+      "vocab_focus": [
+        {
+          "zh": "多少钱",
+          "pinyin": "duōshao qián",
+          "meaning_vi": "bao nhiêu tiền"
+        },
+        {
+          "zh": "块",
+          "pinyin": "kuài",
+          "meaning_vi": "tệ (khẩu ngữ)"
+        },
+        {
+          "zh": "便宜",
+          "pinyin": "piányi",
+          "meaning_vi": "rẻ"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-04",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGN6BBU",
+      "level_tag": "HSK1",
+      "title_vi": "Hỏi giờ",
+      "topic_category": "time_and_schedule",
+      "key_sentence_zh": "现在几点？现在八点半。",
+      "pinyin": "Xiànzài jǐ diǎn? Xiànzài bā diǎn bàn.",
+      "meaning_vi": "Bây giờ mấy giờ? Bây giờ tám giờ rưỡi.",
+      "grammar_note_vi": "Giờ nói theo mẫu số + 点 (giờ) + số + 分 (phút). 半 (bàn) là 'rưỡi', đặt sau 点. Hỏi giờ dùng 几点.",
+      "tone_tip_vi": "几点 là hai thanh 3 liền nhau nên 几 đọc thành thanh 2: jí diǎn. 半 thanh 4 khác 八 thanh 1.",
+      "vocab_focus": [
+        {
+          "zh": "现在",
+          "pinyin": "xiànzài",
+          "meaning_vi": "bây giờ"
+        },
+        {
+          "zh": "几点",
+          "pinyin": "jǐ diǎn",
+          "meaning_vi": "mấy giờ"
+        },
+        {
+          "zh": "半",
+          "pinyin": "bàn",
+          "meaning_vi": "rưỡi, một nửa"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-05",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGPM3MY",
+      "level_tag": "HSK2",
+      "title_vi": "Mặc cả khi mua quần áo",
+      "topic_category": "shopping_bargaining",
+      "key_sentence_zh": "这件衣服有点儿贵，便宜一点儿吧。",
+      "pinyin": "Zhè jiàn yīfu yǒudiǎnr guì, piányi yìdiǎnr ba.",
+      "meaning_vi": "Bộ quần áo này hơi đắt, rẻ hơn chút đi.",
+      "grammar_note_vi": "有点儿 + tính từ diễn tả 'hơi...' với ý không hài lòng (有点儿贵). Ngược lại, tính từ + 一点儿 dùng khi so sánh hoặc đề nghị 'hơn một chút' (便宜一点儿). Không đảo vị trí hai mẫu này.",
+      "tone_tip_vi": "有点儿 có 有 và 点 đều thanh 3 nên 有 đọc gần thanh 2: yóudiǎnr. 一 trước 点 (thanh 3) đọc thành yì.",
+      "vocab_focus": [
+        {
+          "zh": "件",
+          "pinyin": "jiàn",
+          "meaning_vi": "lượng từ cho quần áo"
+        },
+        {
+          "zh": "衣服",
+          "pinyin": "yīfu",
+          "meaning_vi": "quần áo"
+        },
+        {
+          "zh": "贵",
+          "pinyin": "guì",
+          "meaning_vi": "đắt"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-06",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGI96BQ",
+      "level_tag": "HSK2",
+      "title_vi": "Hỏi đường đến ga tàu điện ngầm",
+      "topic_category": "asking_directions",
+      "key_sentence_zh": "地铁站离这儿远吗？不远，走路五分钟。",
+      "pinyin": "Dìtiězhàn lí zhèr yuǎn ma? Bù yuǎn, zǒulù wǔ fēnzhōng.",
+      "meaning_vi": "Ga tàu điện ngầm có xa đây không? Không xa, đi bộ năm phút.",
+      "grammar_note_vi": "Mẫu A + 离 + B + 远/近 diễn tả khoảng cách giữa A và B. Chú ý 离 đứng trước điểm mốc (这儿), còn tính từ 远/近 đứng cuối.",
+      "tone_tip_vi": "不 trước 远 (thanh 3) vẫn giữ thanh 4: bù yuǎn. 离 thanh 2 đi lên, đừng đọc thành thanh 4 như 路 trong 走路 (zǒulù).",
+      "vocab_focus": [
+        {
+          "zh": "地铁站",
+          "pinyin": "dìtiězhàn",
+          "meaning_vi": "ga tàu điện ngầm"
+        },
+        {
+          "zh": "离",
+          "pinyin": "lí",
+          "meaning_vi": "cách"
+        },
+        {
+          "zh": "走路",
+          "pinyin": "zǒulù",
+          "meaning_vi": "đi bộ"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-07",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGAD070",
+      "level_tag": "HSK2",
+      "title_vi": "Chỉ đường cho tài xế taxi",
+      "topic_category": "taxi_transport",
+      "key_sentence_zh": "师傅，往前开，到第二个路口往右拐。",
+      "pinyin": "Shīfu, wǎng qián kāi, dào dì-èr ge lùkǒu wǎng yòu guǎi.",
+      "meaning_vi": "Bác tài ơi, chạy thẳng, đến ngã tư thứ hai thì rẽ phải.",
+      "grammar_note_vi": "往 (wǎng) + hướng (前/后/左/右) + động từ diễn tả di chuyển về một hướng: 往前开, 往右拐. 师傅 là cách gọi lịch sự với tài xế và thợ.",
+      "tone_tip_vi": "傅 trong 师傅 đọc thanh nhẹ: shīfu. 往 và 拐 đều thanh 3, đọc trầm xuống rồi mới lên.",
+      "vocab_focus": [
+        {
+          "zh": "师傅",
+          "pinyin": "shīfu",
+          "meaning_vi": "bác tài, thợ"
+        },
+        {
+          "zh": "路口",
+          "pinyin": "lùkǒu",
+          "meaning_vi": "ngã tư, giao lộ"
+        },
+        {
+          "zh": "拐",
+          "pinyin": "guǎi",
+          "meaning_vi": "rẽ"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-08",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASG6SPYK",
+      "level_tag": "HSK2",
+      "title_vi": "Hỏi thanh toán bằng WeChat",
+      "topic_category": "payment",
+      "key_sentence_zh": "可以用微信付钱吗？",
+      "pinyin": "Kěyǐ yòng Wēixìn fù qián ma?",
+      "meaning_vi": "Có thể trả tiền bằng WeChat không?",
+      "grammar_note_vi": "可以 (kěyǐ) + động từ dùng để xin phép hoặc hỏi điều gì có được phép không. Trả lời ngắn: 可以 hoặc 不可以.",
+      "tone_tip_vi": "可以 có hai thanh 3 liền nhau nên 可 đọc thành thanh 2: kéyǐ. 付 thanh 4, 钱 thanh 2.",
+      "vocab_focus": [
+        {
+          "zh": "可以",
+          "pinyin": "kěyǐ",
+          "meaning_vi": "có thể, được phép"
+        },
+        {
+          "zh": "微信",
+          "pinyin": "Wēixìn",
+          "meaning_vi": "WeChat"
+        },
+        {
+          "zh": "付钱",
+          "pinyin": "fù qián",
+          "meaning_vi": "trả tiền"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-09",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGA8NIB",
+      "level_tag": "HSK3",
+      "title_vi": "Chọn đồ uống trong quán",
+      "topic_category": "cafe_choices",
+      "key_sentence_zh": "你要喝茶还是咖啡？",
+      "pinyin": "Nǐ yào hē chá háishi kāfēi?",
+      "meaning_vi": "Bạn muốn uống trà hay cà phê?",
+      "grammar_note_vi": "还是 (háishi) dùng trong câu hỏi lựa chọn 'A hay B'. Câu có 还是 không thêm 吗 ở cuối. Trong câu trần thuật, 'hoặc' dùng 或者.",
+      "tone_tip_vi": "是 trong 还是 thường đọc nhẹ: háishi. 茶 thanh 2 đi lên, khác 咖 thanh 1 ngang cao.",
+      "vocab_focus": [
+        {
+          "zh": "茶",
+          "pinyin": "chá",
+          "meaning_vi": "trà"
+        },
+        {
+          "zh": "还是",
+          "pinyin": "háishi",
+          "meaning_vi": "hay là"
+        },
+        {
+          "zh": "咖啡",
+          "pinyin": "kāfēi",
+          "meaning_vi": "cà phê"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-10",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGLJM55",
+      "level_tag": "HSK3",
+      "title_vi": "Chuyển tuyến tàu điện ngầm",
+      "topic_category": "metro_transfer",
+      "key_sentence_zh": "你先坐二号线，再换十号线。",
+      "pinyin": "Nǐ xiān zuò èr hào xiàn, zài huàn shí hào xiàn.",
+      "meaning_vi": "Bạn đi tuyến số 2 trước, rồi đổi sang tuyến số 10.",
+      "grammar_note_vi": "先…再… (xiān… zài…) diễn tả thứ tự 'trước... sau đó...'. 再 ở đây chỉ hành động tiếp theo trong tương lai. Tên tuyến dùng 二号线, không dùng 两.",
+      "tone_tip_vi": "先 (xiān, thanh 1 ngang cao) và 线 (xiàn, thanh 4 rơi) cùng âm nhưng khác thanh, phân biệt rõ để không nghe nhầm.",
+      "vocab_focus": [
+        {
+          "zh": "号线",
+          "pinyin": "hào xiàn",
+          "meaning_vi": "tuyến số"
+        },
+        {
+          "zh": "换",
+          "pinyin": "huàn",
+          "meaning_vi": "đổi, chuyển"
+        },
+        {
+          "zh": "坐",
+          "pinyin": "zuò",
+          "meaning_vi": "đi (tàu, xe)"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-11",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGV01X9",
+      "level_tag": "HSK3",
+      "title_vi": "Lời khuyên khi bị cảm",
+      "topic_category": "health_advice",
+      "key_sentence_zh": "你感冒了，应该多喝水，好好休息。",
+      "pinyin": "Nǐ gǎnmào le, yīnggāi duō hē shuǐ, hǎohǎo xiūxi.",
+      "meaning_vi": "Bạn bị cảm rồi, nên uống nhiều nước, nghỉ ngơi cho tốt.",
+      "grammar_note_vi": "应该 (yīnggāi) + động từ diễn tả lời khuyên 'nên'. Phủ định là 不应该. 多 + động từ nghĩa là 'làm nhiều hơn'.",
+      "tone_tip_vi": "你感冒 có 你 và 感 đều thanh 3 nên 你 đọc gần thanh 2. 息 trong 休息 đọc thanh nhẹ: xiūxi.",
+      "vocab_focus": [
+        {
+          "zh": "感冒",
+          "pinyin": "gǎnmào",
+          "meaning_vi": "bị cảm"
+        },
+        {
+          "zh": "应该",
+          "pinyin": "yīnggāi",
+          "meaning_vi": "nên"
+        },
+        {
+          "zh": "休息",
+          "pinyin": "xiūxi",
+          "meaning_vi": "nghỉ ngơi"
+        }
+      ]
+    },
+    {
+      "id": "zh-sit-12",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGGIVT0",
+      "level_tag": "HSK3",
+      "title_vi": "Hẹn đi chơi nếu trời đẹp",
+      "topic_category": "making_plans",
+      "key_sentence_zh": "如果明天不下雨，我们就去外滩走走。",
+      "pinyin": "Rúguǒ míngtiān bú xià yǔ, wǒmen jiù qù Wàitān zǒuzou.",
+      "meaning_vi": "Nếu mai không mưa, chúng mình sẽ đi dạo Bến Thượng Hải.",
+      "grammar_note_vi": "如果… 就… (rúguǒ… jiù…) là 'nếu... thì...'. 就 đứng sau chủ ngữ của vế sau (我们就去). Động từ lặp lại như 走走 làm hành động nhẹ nhàng, 'đi dạo một chút'.",
+      "tone_tip_vi": "不 đứng trước 下 (thanh 4) đổi thành thanh 2: bú xià. Chữ 走 thứ hai trong 走走 đọc nhẹ.",
+      "vocab_focus": [
+        {
+          "zh": "如果",
+          "pinyin": "rúguǒ",
+          "meaning_vi": "nếu"
+        },
+        {
+          "zh": "下雨",
+          "pinyin": "xià yǔ",
+          "meaning_vi": "mưa"
+        },
+        {
+          "zh": "外滩",
+          "pinyin": "Wàitān",
+          "meaning_vi": "Bến Thượng Hải (The Bund)"
+        }
+      ]
+    },
+    {
+      "id": "zh-extra-01",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASG69RR8",
+      "level_tag": "HSK3",
+      "title_vi": "Khám bệnh: kể triệu chứng kéo dài",
+      "topic_category": "hospital",
+      "key_sentence_zh": "我咳嗽了三天了。",
+      "pinyin": "Wǒ késou le sān tiān le.",
+      "meaning_vi": "Tôi bị ho ba ngày rồi (và vẫn còn ho).",
+      "grammar_note_vi": "Mẫu động từ + 了 + thời lượng + 了 diễn tả việc bắt đầu từ trước và đến giờ vẫn tiếp diễn. Nếu bỏ 了 cuối câu, câu chỉ kể việc đã ho ba ngày, không nhấn mạnh là vẫn còn.",
+      "tone_tip_vi": "嗽 trong 咳嗽 đọc thanh nhẹ: késou. Hai chữ 了 đều đọc nhẹ, ngắn.",
+      "vocab_focus": [
+        {
+          "zh": "咳嗽",
+          "pinyin": "késou",
+          "meaning_vi": "ho"
+        },
+        {
+          "zh": "医院",
+          "pinyin": "yīyuàn",
+          "meaning_vi": "bệnh viện"
+        },
+        {
+          "zh": "看病",
+          "pinyin": "kànbìng",
+          "meaning_vi": "đi khám bệnh"
+        }
+      ]
+    },
+    {
+      "id": "zh-extra-02",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGZH7K3",
+      "level_tag": "HSK2",
+      "title_vi": "Thuê nhà: hỏi giá và chi phí điện nước",
+      "topic_category": "renting",
+      "key_sentence_zh": "房租一个月多少钱？包不包水电？",
+      "pinyin": "Fángzū yí ge yuè duōshao qián? Bāo bu bāo shuǐdiàn?",
+      "meaning_vi": "Tiền thuê một tháng bao nhiêu? Có bao gồm điện nước không?",
+      "grammar_note_vi": "Câu hỏi chính phản (động từ + 不 + động từ) như 包不包 thay cho câu hỏi với 吗. Câu đã dùng dạng này thì không thêm 吗 ở cuối.",
+      "tone_tip_vi": "不 kẹp giữa 包不包 đọc thanh nhẹ: bāo bu bāo. 一 trước 个 (gốc thanh 4) đọc thành thanh 2: yí ge.",
+      "vocab_focus": [
+        {
+          "zh": "房租",
+          "pinyin": "fángzū",
+          "meaning_vi": "tiền thuê nhà"
+        },
+        {
+          "zh": "包",
+          "pinyin": "bāo",
+          "meaning_vi": "bao gồm"
+        },
+        {
+          "zh": "水电",
+          "pinyin": "shuǐdiàn",
+          "meaning_vi": "điện nước"
+        }
+      ]
+    },
+    {
+      "id": "zh-extra-03",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASG2UB2B",
+      "level_tag": "HSK3",
+      "title_vi": "Ngân hàng: mở tài khoản",
+      "topic_category": "bank",
+      "key_sentence_zh": "请把护照给我看一下。",
+      "pinyin": "Qǐng bǎ hùzhào gěi wǒ kàn yíxià.",
+      "meaning_vi": "Vui lòng đưa hộ chiếu cho tôi xem một chút.",
+      "grammar_note_vi": "Câu chữ 把: Chủ ngữ + 把 + tân ngữ + động từ + thành phần khác. Tân ngữ (护照) là vật xác định, được đưa lên trước động từ để nhấn mạnh việc xử lý nó. Sau động từ phải có thêm thành phần như 给我, 一下.",
+      "tone_tip_vi": "请 và 把 đều thanh 3 nên 请 đọc gần thanh 2: qíng bǎ. 一下 đọc yíxià vì 下 là thanh 4.",
+      "vocab_focus": [
+        {
+          "zh": "护照",
+          "pinyin": "hùzhào",
+          "meaning_vi": "hộ chiếu"
+        },
+        {
+          "zh": "开户",
+          "pinyin": "kāihù",
+          "meaning_vi": "mở tài khoản"
+        },
+        {
+          "zh": "银行卡",
+          "pinyin": "yínhángkǎ",
+          "meaning_vi": "thẻ ngân hàng"
+        }
+      ]
+    },
+    {
+      "id": "zh-extra-04",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGQGV3P",
+      "level_tag": "HSK2",
+      "title_vi": "Phỏng vấn xin việc: kể kinh nghiệm",
+      "topic_category": "job_interview",
+      "key_sentence_zh": "我以前做过两年销售工作。",
+      "pinyin": "Wǒ yǐqián zuòguo liǎng nián xiāoshòu gōngzuò.",
+      "meaning_vi": "Trước đây tôi từng làm công việc bán hàng hai năm.",
+      "grammar_note_vi": "Động từ + 过 diễn tả kinh nghiệm đã từng làm. Phủ định dùng 没(有) + động từ + 过, ví dụ 我没做过.",
+      "tone_tip_vi": "过 đọc thanh nhẹ: zuòguo. 我以 là hai thanh 3 liền nhau nên 我 đọc gần thanh 2.",
+      "vocab_focus": [
+        {
+          "zh": "以前",
+          "pinyin": "yǐqián",
+          "meaning_vi": "trước đây"
+        },
+        {
+          "zh": "销售",
+          "pinyin": "xiāoshòu",
+          "meaning_vi": "bán hàng, sales"
+        },
+        {
+          "zh": "工作",
+          "pinyin": "gōngzuò",
+          "meaning_vi": "công việc"
+        }
+      ]
+    },
+    {
+      "id": "zh-extra-05",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGLQKD2",
+      "level_tag": "HSK2",
+      "title_vi": "Mua vé tàu cao tốc",
+      "topic_category": "high_speed_rail",
+      "key_sentence_zh": "我要买一张明天上午去上海的高铁票。",
+      "pinyin": "Wǒ yào mǎi yì zhāng míngtiān shàngwǔ qù Shànghǎi de gāotiě piào.",
+      "meaning_vi": "Tôi muốn mua một vé tàu cao tốc đi Thượng Hải sáng mai.",
+      "grammar_note_vi": "Cụm từ + 的 + danh từ: cả cụm 明天上午去上海 đứng trước 的 để bổ nghĩa cho 高铁票. Tiếng Trung đặt phần bổ nghĩa trước danh từ, ngược với tiếng Việt.",
+      "tone_tip_vi": "一 trước 张 (thanh 1) đọc thành thanh 4: yì zhāng. 买 thanh 3 khác 卖 (mài, thanh 4, bán).",
+      "vocab_focus": [
+        {
+          "zh": "张",
+          "pinyin": "zhāng",
+          "meaning_vi": "tấm (lượng từ cho vé)"
+        },
+        {
+          "zh": "高铁",
+          "pinyin": "gāotiě",
+          "meaning_vi": "tàu cao tốc"
+        },
+        {
+          "zh": "票",
+          "pinyin": "piào",
+          "meaning_vi": "vé"
+        }
+      ]
+    },
+    {
+      "id": "zh-extra-06",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGNQUC1",
+      "level_tag": "HSK2",
+      "title_vi": "Giao tiếp công sở: báo cáo tiến độ",
+      "topic_category": "office",
+      "key_sentence_zh": "这份报告我已经写完了。",
+      "pinyin": "Zhè fèn bàogào wǒ yǐjīng xiěwán le.",
+      "meaning_vi": "Bản báo cáo này tôi đã viết xong rồi.",
+      "grammar_note_vi": "Bổ ngữ kết quả 完 đứng sau động từ để nói đã làm xong: 写完, 做完. Phủ định là 没写完.",
+      "tone_tip_vi": "我已 là hai thanh 3 liền nhau nên 我 đọc gần thanh 2. 写 cũng thanh 3 nhưng đứng trước 完 (thanh 2) nên chỉ đọc nửa thanh 3, thấp.",
+      "vocab_focus": [
+        {
+          "zh": "份",
+          "pinyin": "fèn",
+          "meaning_vi": "bản (lượng từ cho tài liệu)"
+        },
+        {
+          "zh": "报告",
+          "pinyin": "bàogào",
+          "meaning_vi": "báo cáo"
+        },
+        {
+          "zh": "写完",
+          "pinyin": "xiěwán",
+          "meaning_vi": "viết xong"
+        }
+      ]
+    },
+    {
+      "id": "zh-extra-07",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGHFPGG",
+      "level_tag": "HSK3",
+      "title_vi": "Hỏi thủ tục làm visa",
+      "topic_category": "procedures",
+      "key_sentence_zh": "办签证除了护照以外，还需要什么材料？",
+      "pinyin": "Bàn qiānzhèng chúle hùzhào yǐwài, hái xūyào shénme cáiliào?",
+      "meaning_vi": "Làm visa ngoài hộ chiếu ra còn cần giấy tờ gì nữa?",
+      "grammar_note_vi": "除了…以外，还… nghĩa là 'ngoài... ra, còn...' (thêm vào). Nếu vế sau dùng 都 thì nghĩa là 'trừ... ra'. 以外 có thể lược bỏ.",
+      "tone_tip_vi": "么 trong 什么 đọc thanh nhẹ: shénme. 签 (qiān, thanh 1) dễ đọc nhầm thành thanh 4.",
+      "vocab_focus": [
+        {
+          "zh": "签证",
+          "pinyin": "qiānzhèng",
+          "meaning_vi": "visa, thị thực"
+        },
+        {
+          "zh": "材料",
+          "pinyin": "cáiliào",
+          "meaning_vi": "hồ sơ, giấy tờ"
+        },
+        {
+          "zh": "需要",
+          "pinyin": "xūyào",
+          "meaning_vi": "cần"
+        }
+      ]
+    },
+    {
+      "id": "zh-extra-08",
+      "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGQGJXT",
+      "level_tag": "HSK3",
+      "title_vi": "Bàn kế hoạch đi chơi",
+      "topic_category": "planning",
+      "key_sentence_zh": "为了不迟到，我们早上七点出发吧。",
+      "pinyin": "Wèile bù chídào, wǒmen zǎoshang qī diǎn chūfā ba.",
+      "meaning_vi": "Để không bị muộn, sáng mai chúng mình xuất phát lúc 7 giờ nhé.",
+      "grammar_note_vi": "为了 + mục đích đặt ở đầu câu, vế sau là hành động để đạt mục đích. 吧 cuối câu biến câu thành lời đề nghị.",
+      "tone_tip_vi": "不 trước 迟 (thanh 2) vẫn giữ thanh 4: bù chídào. 上 trong 早上 đọc nhẹ: zǎoshang.",
+      "vocab_focus": [
+        {
+          "zh": "为了",
+          "pinyin": "wèile",
+          "meaning_vi": "để, vì (mục đích)"
+        },
+        {
+          "zh": "迟到",
+          "pinyin": "chídào",
+          "meaning_vi": "đến muộn"
+        },
+        {
+          "zh": "出发",
+          "pinyin": "chūfā",
+          "meaning_vi": "xuất phát"
+        }
+      ]
+    }
+  ],
+  "writing_radicals": [
+    {
+      "glyph": "亻",
+      "name_vi": "Bộ Nhân đứng (biến thể của 人)",
+      "origin_vi": "Hình người đứng nhìn nghiêng; khi làm bộ bên trái chữ viết thành 亻.",
+      "stroke_order_rule_vi": "Viết nét phẩy trước, sau đó nét sổ thẳng.",
+      "examples_ja": [
+        "休(やす)む",
+        "体(からだ)",
+        "住(す)む"
+      ],
+      "examples_zh": [
+        "休息 (xiūxi)",
+        "你 (nǐ)",
+        "住 (zhù)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/亻"
+    },
+    {
+      "glyph": "氵",
+      "name_vi": "Bộ Thủy ba chấm (biến thể của 水)",
+      "origin_vi": "Từ chữ 水 vẽ dòng nước chảy; ở bên trái chữ rút gọn thành ba nét chấm.",
+      "stroke_order_rule_vi": "Viết hai chấm từ trên xuống, nét cuối là nét hất từ dưới lên phải.",
+      "examples_ja": [
+        "海(うみ)",
+        "酒(さけ)",
+        "泳(およ)ぐ"
+      ],
+      "examples_zh": [
+        "海 (hǎi)",
+        "汉语 (Hànyǔ)",
+        "洗手间 (xǐshǒujiān)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/氵"
+    },
+    {
+      "glyph": "口",
+      "name_vi": "Bộ Khẩu",
+      "origin_vi": "Hình cái miệng mở.",
+      "stroke_order_rule_vi": "Nét sổ trái trước, rồi nét ngang gập, đóng khung bằng nét ngang dưới cùng (vào trước, đóng cửa sau).",
+      "examples_ja": [
+        "名前(なまえ)",
+        "右(みぎ)",
+        "味(あじ)"
+      ],
+      "examples_zh": [
+        "吃 (chī)",
+        "喝 (hē)",
+        "叫 (jiào)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/口"
+    },
+    {
+      "glyph": "木",
+      "name_vi": "Bộ Mộc",
+      "origin_vi": "Hình cái cây có cành ở trên và rễ ở dưới.",
+      "stroke_order_rule_vi": "Ngang trước, sổ sau; rồi phẩy trái trước, mác phải sau.",
+      "examples_ja": [
+        "林(はやし)",
+        "森(もり)",
+        "机(つくえ)"
+      ],
+      "examples_zh": [
+        "桌子 (zhuōzi)",
+        "椅子 (yǐzi)",
+        "树 (shù)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/木"
+    },
+    {
+      "glyph": "扌",
+      "name_vi": "Bộ Thủ tài gảy (biến thể của 手)",
+      "origin_vi": "Từ chữ 手 vẽ bàn tay; ở bên trái chữ viết thành 扌, thường gặp trong động từ chỉ hành động tay.",
+      "stroke_order_rule_vi": "Nét ngang, rồi nét sổ móc, cuối cùng nét hất lên phải.",
+      "examples_ja": [
+        "持(も)つ",
+        "打(う)つ",
+        "押(お)す"
+      ],
+      "examples_zh": [
+        "打电话 (dǎ diànhuà)",
+        "找 (zhǎo)",
+        "推 (tuī)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/扌"
+    },
+    {
+      "glyph": "心",
+      "name_vi": "Bộ Tâm",
+      "origin_vi": "Hình quả tim; chữ có bộ này thường liên quan cảm xúc, suy nghĩ.",
+      "stroke_order_rule_vi": "Chấm bên trái, nét nằm móc, rồi hai chấm còn lại từ trái sang phải.",
+      "examples_ja": [
+        "思(おも)う",
+        "急(いそ)ぐ",
+        "意味(いみ)"
+      ],
+      "examples_zh": [
+        "想 (xiǎng)",
+        "您 (nín)",
+        "意思 (yìsi)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/心"
+    },
+    {
+      "glyph": "日",
+      "name_vi": "Bộ Nhật",
+      "origin_vi": "Hình mặt trời; chữ có bộ này thường liên quan thời gian, ánh sáng.",
+      "stroke_order_rule_vi": "Sổ trái, ngang gập, ngang giữa, rồi nét ngang đáy đóng lại cuối cùng.",
+      "examples_ja": [
+        "明(あか)るい",
+        "時間(じかん)",
+        "晴(は)れ"
+      ],
+      "examples_zh": [
+        "明天 (míngtiān)",
+        "时间 (shíjiān)",
+        "晚上 (wǎnshang)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/日"
+    },
+    {
+      "glyph": "女",
+      "name_vi": "Bộ Nữ",
+      "origin_vi": "Hình người phụ nữ quỳ, hai tay đan trước người.",
+      "stroke_order_rule_vi": "Nét phẩy gập (く), nét phẩy, rồi nét ngang cuối cùng.",
+      "examples_ja": [
+        "姉(あね)",
+        "妹(いもうと)",
+        "好(す)き"
+      ],
+      "examples_zh": [
+        "妈妈 (māma)",
+        "姐姐 (jiějie)",
+        "好 (hǎo)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/女"
+    },
+    {
+      "glyph": "宀",
+      "name_vi": "Bộ Miên",
+      "origin_vi": "Hình mái nhà; chữ có bộ này thường liên quan nhà cửa, che chở.",
+      "stroke_order_rule_vi": "Chấm trên đầu, chấm trái, rồi nét ngang móc phủ mái.",
+      "examples_ja": [
+        "家(いえ)",
+        "安(やす)い",
+        "字(じ)"
+      ],
+      "examples_zh": [
+        "家 (jiā)",
+        "安全 (ānquán)",
+        "汉字 (Hànzì)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/宀"
+    },
+    {
+      "glyph": "言",
+      "name_vi": "Bộ Ngôn (Trung giản thể viết 讠)",
+      "origin_vi": "Liên quan lời nói; tiếng Nhật giữ dạng đầy đủ 言 (7 nét), tiếng Trung giản thể rút thành 讠 (2 nét).",
+      "stroke_order_rule_vi": "Dạng 言: chấm, ngang, hai ngang ngắn, rồi bộ 口 bên dưới. Dạng 讠: chấm, rồi nét ngang gập hất.",
+      "examples_ja": [
+        "話(はな)す",
+        "読(よ)む",
+        "日本語(にほんご)"
+      ],
+      "examples_zh": [
+        "说话 (shuōhuà)",
+        "读 (dú)",
+        "语言 (yǔyán)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/言"
+    },
+    {
+      "glyph": "糸",
+      "name_vi": "Bộ Mịch (Trung giản thể viết 纟)",
+      "origin_vi": "Hình bó tơ sợi; chữ có bộ này liên quan sợi, dây, màu sắc. Tiếng Nhật dùng 糸 (6 nét), giản thể dùng 纟 (3 nét).",
+      "stroke_order_rule_vi": "Dạng 纟: hai nét phẩy gập, rồi nét hất. Dạng 糸: hai nét phẩy gập, chấm, sổ, rồi hai chấm hai bên.",
+      "examples_ja": [
+        "紙(かみ)",
+        "線(せん)",
+        "紅茶(こうちゃ)"
+      ],
+      "examples_zh": [
+        "红色 (hóngsè)",
+        "给 (gěi)",
+        "练习 (liànxí)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/糸"
+    },
+    {
+      "glyph": "火",
+      "name_vi": "Bộ Hỏa (dưới đáy chữ viết 灬)",
+      "origin_vi": "Hình ngọn lửa; khi nằm dưới chữ thường viết thành bốn chấm 灬.",
+      "stroke_order_rule_vi": "Dạng 火: chấm trái, phẩy phải, phẩy dài, rồi mác. Dạng 灬: bốn chấm từ trái sang phải.",
+      "examples_ja": [
+        "焼(や)く",
+        "炒(いた)める",
+        "点(てん)"
+      ],
+      "examples_zh": [
+        "炒饭 (chǎofàn)",
+        "点 (diǎn)",
+        "热 (rè)"
+      ],
+      "source_url": "https://en.wiktionary.org/wiki/火"
+    }
+  ],
+  "extra_stories": [
+    {
+      "chapter_id": "ja_kyoto_train_ryokan",
+      "language": "ja",
+      "level": "JLPT N5-N4",
+      "title_vi": "Đi tàu ở Kyoto và nhận phòng ryokan",
+      "setting_vi": "Bạn đến ga Kyoto, muốn đi tàu JR tuyến Sagano đến ga Saga-Arashiyama rồi đi taxi đến ryokan đã đặt. Tên ryokan 桂川 là hư cấu.",
+      "start_node": "n1",
+      "nodes": [
+        {
+          "node_id": "n1",
+          "speaker": "{駅員|えきいん} (nhân viên nhà ga)",
+          "line": "どちらまで{行|い}かれますか。",
+          "translation_vi": "Quý khách đi đến đâu ạ?",
+          "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/06.html",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "すみません、この{電車|でんしゃ}は{嵯峨嵐山|さがあらしやま}に{行|い}きますか。",
+              "translation_vi": "Xin lỗi, tàu này có đi Saga-Arashiyama không ạ?",
+              "next_node": "n2",
+              "score": 100,
+              "feedback_vi": "Rất tốt! Đúng mẫu この電車は〜に行きますか trong bài #6 của NHK để xác nhận điểm đến."
+            },
+            {
+              "choice_id": "b",
+              "text": "{嵯峨嵐山|さがあらしやま}、{行|い}きますか。",
+              "translation_vi": "Saga-Arashiyama, đi không ạ?",
+              "next_node": "n2",
+              "score": 60,
+              "feedback_vi": "Người nghe vẫn hiểu, nhưng nên nói đủ この電車は〜に để câu tự nhiên và rõ hơn."
+            },
+            {
+              "choice_id": "c",
+              "text": "{嵐山|あらしやま}、どこ？",
+              "translation_vi": "Arashiyama, ở đâu?",
+              "next_node": "n2",
+              "score": 30,
+              "feedback_vi": "Quá cộc lốc với nhân viên. Thêm すみません và dùng thể です/ます."
+            }
+          ]
+        },
+        {
+          "node_id": "n2",
+          "speaker": "{運転手|うんてんしゅ} (tài xế taxi)",
+          "line": "どちらまでですか。",
+          "translation_vi": "Quý khách đi đâu ạ?",
+          "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/15.html",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "{旅館|りょかん}「{桂川|かつらがわ}」までお{願|ねが}いします。",
+              "translation_vi": "Làm ơn cho tôi đến ryokan Katsuragawa.",
+              "next_node": "n3",
+              "score": 100,
+              "feedback_vi": "Chuẩn! 〜までお願いします là mẫu nói điểm đến với tài xế trong bài #15 của NHK."
+            },
+            {
+              "choice_id": "b",
+              "text": "{旅館|りょかん}「{桂川|かつらがわ}」、お{願|ねが}いします。",
+              "translation_vi": "Ryokan Katsuragawa, làm ơn.",
+              "next_node": "n3",
+              "score": 60,
+              "feedback_vi": "Tài xế hiểu được, nhưng thêm まで để nói rõ đó là điểm đến."
+            },
+            {
+              "choice_id": "c",
+              "text": "{旅館|りょかん}に{行|い}け。",
+              "translation_vi": "Đi đến ryokan đi.",
+              "next_node": "n3",
+              "score": 30,
+              "feedback_vi": "行け là thể mệnh lệnh, rất thô lỗ. Hãy dùng 〜までお願いします."
+            }
+          ]
+        },
+        {
+          "node_id": "n3",
+          "speaker": "フロント (lễ tân ryokan)",
+          "line": "いらっしゃいませ。ご{予約|よやく}のお{名前|なまえ}をお{願|ねが}いします。",
+          "translation_vi": "Xin chào quý khách. Xin cho biết tên người đặt phòng ạ.",
+          "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/02.html",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "グエンです。{今日|きょう}から{二泊|にはく}で{予約|よやく}しています。",
+              "translation_vi": "Tôi là Nguyễn. Tôi đã đặt hai đêm từ hôm nay.",
+              "next_node": "n4",
+              "score": 100,
+              "feedback_vi": "Rất tốt! Nói tên theo mẫu 〜です (bài #2 của NHK) và nói rõ số đêm giúp lễ tân tìm đặt phòng nhanh."
+            },
+            {
+              "choice_id": "b",
+              "text": "グエンです。{予約|よやく}あります。",
+              "translation_vi": "Tôi là Nguyễn. Có đặt phòng.",
+              "next_node": "n4",
+              "score": 60,
+              "feedback_vi": "Đủ để lễ tân tìm, nhưng 予約しています tự nhiên hơn 予約あります."
+            },
+            {
+              "choice_id": "c",
+              "text": "{予約|よやく}？たぶんしました。",
+              "translation_vi": "Đặt phòng á? Chắc là đặt rồi.",
+              "next_node": "n4",
+              "score": 30,
+              "feedback_vi": "Không nói tên và nghe không chắc chắn. Hãy nói tên trước."
+            }
+          ]
+        },
+        {
+          "node_id": "n4",
+          "speaker": "フロント (lễ tân ryokan)",
+          "line": "{夕食|ゆうしょく}は{六時|ろくじ}からでございます。{何|なに}かご{質問|しつもん}はありますか。",
+          "translation_vi": "Bữa tối bắt đầu từ 6 giờ ạ. Quý khách có câu hỏi gì không?",
+          "source_url": "https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/41.html",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "{大浴場|だいよくじょう}は{夜|よる}{何時|なんじ}まで{使|つか}うことができますか。",
+              "translation_vi": "Nhà tắm chung có thể dùng đến mấy giờ tối ạ?",
+              "next_node": "end",
+              "score": 100,
+              "feedback_vi": "Xuất sắc! 〜ことができますか là mẫu hỏi khả năng trong bài #41 của NHK, lịch sự và rõ ràng."
+            },
+            {
+              "choice_id": "b",
+              "text": "お{風呂|ふろ}、{何時|なんじ}までですか。",
+              "translation_vi": "Bồn tắm, đến mấy giờ ạ?",
+              "next_node": "end",
+              "score": 60,
+              "feedback_vi": "Lễ tân hiểu, nhưng câu hơi ngắn. Thử dùng 〜ことができますか."
+            },
+            {
+              "choice_id": "c",
+              "text": "お{風呂|ふろ}、{入|はい}れる？",
+              "translation_vi": "Tắm được không?",
+              "next_node": "end",
+              "score": 30,
+              "feedback_vi": "Thể thông thường, không hợp khi nói với lễ tân. Dùng thể です/ます."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "zh_beijing_hospital_pharmacy",
+      "language": "zh",
+      "level": "HSK2-3",
+      "title_vi": "Đi khám bệnh và mua thuốc ở Bắc Kinh",
+      "setting_vi": "Bạn bị sốt và đau họng, đến quầy đăng ký khám (挂号处) của một bệnh viện ở Bắc Kinh, sau đó ra nhà thuốc.",
+      "start_node": "n1",
+      "nodes": [
+        {
+          "node_id": "n1",
+          "speaker": "护士 (y tá)",
+          "line": "您好，您要挂哪个科？",
+          "pinyin": "Nín hǎo, nín yào guà nǎge kē?",
+          "translation_vi": "Chào anh/chị, anh/chị muốn đăng ký khám khoa nào?",
+          "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGPM3MY",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "我有点儿发烧，嗓子也疼，应该挂哪个科？",
+              "pinyin": "Wǒ yǒudiǎnr fāshāo, sǎngzi yě téng, yīnggāi guà nǎge kē?",
+              "translation_vi": "Tôi hơi sốt, họng cũng đau, nên đăng ký khoa nào ạ?",
+              "next_node": "n2",
+              "score": 100,
+              "feedback_vi": "Rất tốt! 有点儿 + tính từ nói triệu chứng khó chịu, và hỏi lại khoa nào giúp y tá chỉ đúng."
+            },
+            {
+              "choice_id": "b",
+              "text": "我发烧。",
+              "pinyin": "Wǒ fāshāo.",
+              "translation_vi": "Tôi bị sốt.",
+              "next_node": "n2",
+              "score": 60,
+              "feedback_vi": "Y tá hiểu, nhưng nên kể thêm triệu chứng như 嗓子疼."
+            },
+            {
+              "choice_id": "c",
+              "text": "医生在哪儿？",
+              "pinyin": "Yīshēng zài nǎr?",
+              "translation_vi": "Bác sĩ ở đâu?",
+              "next_node": "n2",
+              "score": 30,
+              "feedback_vi": "Chưa trả lời câu hỏi về khoa. Ở bệnh viện Trung Quốc cần đăng ký (挂号) trước khi gặp bác sĩ."
+            }
+          ]
+        },
+        {
+          "node_id": "n2",
+          "speaker": "医生 (bác sĩ)",
+          "line": "你这样多长时间了？",
+          "pinyin": "Nǐ zhèyàng duō cháng shíjiān le?",
+          "translation_vi": "Bạn bị thế này bao lâu rồi?",
+          "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASGJ36VN",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "我发烧两天了，昨天晚上三十八度五。",
+              "pinyin": "Wǒ fāshāo liǎng tiān le, zuótiān wǎnshang sānshíbā dù wǔ.",
+              "translation_vi": "Tôi sốt hai ngày rồi, tối qua 38,5 độ.",
+              "next_node": "n3",
+              "score": 100,
+              "feedback_vi": "Chuẩn! Động từ + thời lượng + 了 nói thời gian kéo dài, kèm nhiệt độ cụ thể rất có ích cho bác sĩ."
+            },
+            {
+              "choice_id": "b",
+              "text": "两天。",
+              "pinyin": "Liǎng tiān.",
+              "translation_vi": "Hai ngày.",
+              "next_node": "n3",
+              "score": 60,
+              "feedback_vi": "Đúng ý nhưng quá ngắn. Nói cả câu 发烧两天了 sẽ tự nhiên hơn."
+            },
+            {
+              "choice_id": "c",
+              "text": "很长时间了。",
+              "pinyin": "Hěn cháng shíjiān le.",
+              "translation_vi": "Lâu lắm rồi.",
+              "next_node": "n3",
+              "score": 30,
+              "feedback_vi": "Quá mơ hồ, bác sĩ cần con số cụ thể."
+            }
+          ]
+        },
+        {
+          "node_id": "n3",
+          "speaker": "医生 (bác sĩ)",
+          "line": "这个药一天吃三次，一次两片，饭后吃。",
+          "pinyin": "Zhège yào yì tiān chī sān cì, yí cì liǎng piàn, fàn hòu chī.",
+          "translation_vi": "Thuốc này ngày uống ba lần, mỗi lần hai viên, uống sau bữa ăn.",
+          "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASG5AODR",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "一天三次，一次两片，饭后吃，对吗？",
+              "pinyin": "Yì tiān sān cì, yí cì liǎng piàn, fàn hòu chī, duì ma?",
+              "translation_vi": "Ngày ba lần, mỗi lần hai viên, sau bữa ăn, đúng không ạ?",
+              "next_node": "n4",
+              "score": 100,
+              "feedback_vi": "Xuất sắc! Nhắc lại liều dùng với lượng từ động tác 次 để xác nhận là thói quen an toàn."
+            },
+            {
+              "choice_id": "b",
+              "text": "好的，谢谢医生。",
+              "pinyin": "Hǎo de, xièxie yīshēng.",
+              "translation_vi": "Vâng, cảm ơn bác sĩ.",
+              "next_node": "n4",
+              "score": 60,
+              "feedback_vi": "Lịch sự, nhưng nên nhắc lại liều để chắc mình nghe đúng."
+            },
+            {
+              "choice_id": "c",
+              "text": "一次三片吗？",
+              "pinyin": "Yí cì sān piàn ma?",
+              "translation_vi": "Mỗi lần ba viên ạ?",
+              "next_node": "n4",
+              "score": 30,
+              "feedback_vi": "Nghe nhầm rồi: 三次 là ba lần, 两片 là hai viên. Phân biệt 次 (lần) và 片 (viên)."
+            }
+          ]
+        },
+        {
+          "node_id": "n4",
+          "speaker": "药店店员 (nhân viên nhà thuốc)",
+          "line": "您还需要别的吗？",
+          "pinyin": "Nín hái xūyào bié de ma?",
+          "translation_vi": "Anh/chị còn cần gì khác không?",
+          "source_url": "https://resources.allsetlearning.com/chinese/grammar/ASG6SPYK",
+          "choices": [
+            {
+              "choice_id": "a",
+              "text": "我还想买一盒口罩，可以用支付宝付钱吗？",
+              "pinyin": "Wǒ hái xiǎng mǎi yì hé kǒuzhào, kěyǐ yòng Zhīfùbǎo fù qián ma?",
+              "translation_vi": "Tôi muốn mua thêm một hộp khẩu trang, trả bằng Alipay được không?",
+              "next_node": "end",
+              "score": 100,
+              "feedback_vi": "Rất tốt! 还想 + động từ nói muốn mua thêm, 可以…吗 hỏi xin phép thanh toán một cách lịch sự."
+            },
+            {
+              "choice_id": "b",
+              "text": "口罩，一盒。",
+              "pinyin": "Kǒuzhào, yì hé.",
+              "translation_vi": "Khẩu trang, một hộp.",
+              "next_node": "end",
+              "score": 60,
+              "feedback_vi": "Nhân viên hiểu, nhưng nói cả câu 我想买一盒口罩 sẽ lịch sự hơn."
+            },
+            {
+              "choice_id": "c",
+              "text": "给我口罩！",
+              "pinyin": "Gěi wǒ kǒuzhào!",
+              "translation_vi": "Đưa tôi khẩu trang!",
+              "next_node": "end",
+              "score": 30,
+              "feedback_vi": "Nghe như ra lệnh. Thêm 请 hoặc dùng 我想买…."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

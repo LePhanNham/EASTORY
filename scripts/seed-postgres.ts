@@ -729,6 +729,285 @@ async function main() {
       [demoLearnerId, demoAdminId]
     );
 
+    // 15. Crawled Cultural Situations (NHK World VI & AllSet Learning) + Writing Radicals (Wiktionary)
+    const nhkPath = path.join(process.cwd(), "src/data/nhk-vi-lessons.json");
+    if (fs.existsSync(nhkPath)) {
+      const nhkLessons = JSON.parse(fs.readFileSync(nhkPath, "utf8")) as Array<{
+        lesson_number: number;
+        title_vi: string;
+        source_url: string;
+        setting_vi: string;
+        topic_category: string;
+        key_phrase_ja: string;
+        key_phrase_romaji_or_kana: string;
+        key_phrase_vi: string;
+        grammar_point: string;
+        cultural_tip_vi: string;
+        vocab_focus: Array<{ ja: string; reading: string; meaning_vi: string }>;
+      }>;
+
+      for (const item of nhkLessons) {
+        const id = `nhk-ja-${String(item.lesson_number).padStart(2, "0")}`;
+        await client.query(
+          `insert into cultural_situations
+            (id, language_code, seq_number, title_vi, topic_category, level_tag, setting_vi, key_phrase, key_reading, key_meaning_vi, grammar_note_vi, tip_vi, vocab_focus, source_name, source_url)
+           values ($1,'ja',$2,$3,$4,'Sơ cấp (NHK)',$5,$6,$7,$8,$9,$10,$11::jsonb,'NHK World Tiếng Việt',$12)
+           on conflict (id) do update set
+             title_vi = excluded.title_vi,
+             topic_category = excluded.topic_category,
+             setting_vi = excluded.setting_vi,
+             key_phrase = excluded.key_phrase,
+             key_reading = excluded.key_reading,
+             key_meaning_vi = excluded.key_meaning_vi,
+             grammar_note_vi = excluded.grammar_note_vi,
+             tip_vi = excluded.tip_vi,
+             vocab_focus = excluded.vocab_focus,
+             source_url = excluded.source_url`,
+          [
+            id,
+            item.lesson_number,
+            item.title_vi.replace(/\.$/, ""),
+            item.topic_category,
+            item.setting_vi,
+            item.key_phrase_ja,
+            item.key_phrase_romaji_or_kana,
+            item.key_phrase_vi,
+            item.grammar_point,
+            item.cultural_tip_vi,
+            JSON.stringify(
+              item.vocab_focus.map((v) => ({
+                term: v.ja,
+                reading: v.reading,
+                meaning_vi: v.meaning_vi,
+              }))
+            ),
+            item.source_url,
+          ]
+        );
+      }
+    }
+
+    const zhRadPath = path.join(process.cwd(), "src/data/grok-zh-radicals.json");
+    if (fs.existsSync(zhRadPath)) {
+      const zhTopicLabel: Record<string, string> = {
+        greetings_introductions: "Giao tiếp",
+        ordering_food: "Ẩm thực",
+        shopping_prices: "Mua sắm",
+        shopping_bargaining: "Mua sắm",
+        time_and_schedule: "Thời gian",
+        asking_directions: "Di chuyển",
+        taxi_transport: "Di chuyển",
+        metro_transfer: "Di chuyển",
+        high_speed_rail: "Di chuyển",
+        payment: "Mua sắm",
+        cafe_choices: "Ẩm thực",
+        health_advice: "Sức khỏe",
+        hospital: "Sức khỏe",
+        renting: "Đời sống",
+        bank: "Mua sắm",
+        job_interview: "Công việc",
+        office: "Công việc",
+        procedures: "Đời sống",
+        making_plans: "Kế hoạch",
+        planning: "Kế hoạch",
+      };
+
+      const raw = JSON.parse(fs.readFileSync(zhRadPath, "utf8")) as {
+        zh_situations: Array<{
+          id: string;
+          source_url: string;
+          level_tag: string;
+          title_vi: string;
+          topic_category: string;
+          key_sentence_zh: string;
+          pinyin: string;
+          meaning_vi: string;
+          grammar_note_vi: string;
+          tone_tip_vi: string;
+          vocab_focus: Array<{ zh: string; pinyin: string; meaning_vi: string }>;
+        }>;
+        writing_radicals: Array<{
+          glyph: string;
+          name_vi: string;
+          origin_vi: string;
+          stroke_order_rule_vi: string;
+          examples_ja: string[];
+          examples_zh: string[];
+          source_url: string;
+        }>;
+        extra_stories?: Array<{
+          chapter_id: string;
+          language: "ja" | "zh";
+          level: string;
+          title_vi: string;
+          setting_vi: string;
+          nodes: Array<{
+            node_id: string;
+            speaker: string;
+            line: string;
+            pinyin?: string;
+            reading?: string;
+            translation_vi: string;
+            choices: Array<{
+              choice_id: string;
+              text: string;
+              pinyin?: string;
+              reading?: string;
+              translation_vi: string;
+              next_node: string;
+              score: number;
+              feedback_vi: string;
+            }>;
+          }>;
+        }>;
+      };
+
+      for (const [idx, s] of raw.zh_situations.entries()) {
+        await client.query(
+          `insert into cultural_situations
+            (id, language_code, seq_number, title_vi, topic_category, level_tag, setting_vi, key_phrase, key_reading, key_meaning_vi, grammar_note_vi, tip_vi, vocab_focus, source_name, source_url)
+           values ($1,'zh',$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,'AllSet Learning',$13)
+           on conflict (id) do update set
+             title_vi = excluded.title_vi,
+             topic_category = excluded.topic_category,
+             level_tag = excluded.level_tag,
+             key_phrase = excluded.key_phrase,
+             key_reading = excluded.key_reading,
+             key_meaning_vi = excluded.key_meaning_vi,
+             grammar_note_vi = excluded.grammar_note_vi,
+             tip_vi = excluded.tip_vi,
+             vocab_focus = excluded.vocab_focus,
+             source_url = excluded.source_url`,
+          [
+            s.id,
+            idx + 1,
+            s.title_vi,
+            zhTopicLabel[s.topic_category] ?? "Giao tiếp",
+            s.level_tag,
+            `Ngữ cảnh ${s.level_tag} thực tế`,
+            s.key_sentence_zh,
+            s.pinyin,
+            s.meaning_vi,
+            s.grammar_note_vi,
+            s.tone_tip_vi,
+            JSON.stringify(
+              s.vocab_focus.map((v) => ({
+                term: v.zh,
+                reading: v.pinyin,
+                meaning_vi: v.meaning_vi,
+              }))
+            ),
+            s.source_url,
+          ]
+        );
+      }
+
+      for (const [idx, r] of raw.writing_radicals.entries()) {
+        await client.query(
+          `insert into writing_radicals
+            (glyph, name_vi, origin_vi, stroke_order_rule_vi, examples_ja, examples_zh, source_url, order_index)
+           values ($1,$2,$3,$4,$5::jsonb,$6::jsonb,$7,$8)
+           on conflict (glyph) do update set
+             name_vi = excluded.name_vi,
+             origin_vi = excluded.origin_vi,
+             stroke_order_rule_vi = excluded.stroke_order_rule_vi,
+             examples_ja = excluded.examples_ja,
+             examples_zh = excluded.examples_zh,
+             source_url = excluded.source_url,
+             order_index = excluded.order_index`,
+          [
+            r.glyph,
+            r.name_vi,
+            r.origin_vi,
+            r.stroke_order_rule_vi,
+            JSON.stringify(r.examples_ja),
+            JSON.stringify(r.examples_zh),
+            r.source_url,
+            idx + 1,
+          ]
+        );
+      }
+
+      for (const [cIdx, ch] of (raw.extra_stories ?? []).entries()) {
+        const storyId = ch.language === "ja" ? "story-ja-tokyo" : "story-zh-beijing";
+        const chapId = `chap-grok-${ch.chapter_id}`;
+        await client.query(
+          `insert into story_chapters (id, story_id, chapter_number, title, setting_location, mission_objective, xp_reward)
+           values ($1, $2, $3, $4, $5, $6, 95)
+           on conflict (id) do update set title = excluded.title, setting_location = excluded.setting_location, mission_objective = excluded.mission_objective`,
+          [
+            chapId,
+            storyId,
+            cIdx + 8,
+            `${ch.title_vi} (${ch.level})`,
+            ch.setting_vi,
+            ch.setting_vi,
+          ]
+        );
+
+        const endNodeId = `${chapId}-end`;
+        for (const [nIdx, n] of ch.nodes.entries()) {
+          const nid = `${chapId}-${n.node_id}`;
+          await client.query(
+            `insert into dialogue_nodes (id, chapter_id, order_index, speaker_name, speaker_role, text_native, text_reading, text_vi, is_ending, next_node_id)
+             values ($1,$2,$3,$4,'npc',$5,$6,$7,false,null)
+             on conflict (id) do update set text_native = excluded.text_native, text_reading = excluded.text_reading, text_vi = excluded.text_vi`,
+            [
+              nid,
+              chapId,
+              nIdx + 1,
+              n.speaker,
+              n.line,
+              n.reading ?? n.pinyin ?? null,
+              n.translation_vi,
+            ]
+          );
+
+          for (const choice of n.choices) {
+            const targetNodeId =
+              choice.next_node === "end"
+                ? endNodeId
+                : `${chapId}-${choice.next_node}`;
+            await client.query(
+              `insert into dialogue_choices (id, node_id, choice_text_native, choice_text_reading, choice_text_vi, next_node_id, is_optimal, feedback_vi)
+               values ($1,$2,$3,$4,$5,$6,$7,$8)
+               on conflict (id) do update set choice_text_native = excluded.choice_text_native, choice_text_reading = excluded.choice_text_reading, feedback_vi = excluded.feedback_vi, is_optimal = excluded.is_optimal`,
+              [
+                `${nid}-${choice.choice_id}`,
+                nid,
+                choice.text,
+                choice.reading ?? choice.pinyin ?? null,
+                choice.translation_vi,
+                targetNodeId,
+                choice.score >= 80,
+                choice.feedback_vi,
+              ]
+            );
+          }
+        }
+
+        await client.query(
+          `insert into dialogue_nodes (id, chapter_id, order_index, speaker_name, speaker_role, text_native, text_reading, text_vi, is_ending, next_node_id)
+           values ($1,$2,$3,'Bạn','player',$4,$5,$6,true,null)
+           on conflict (id) do nothing`,
+          [
+            endNodeId,
+            chapId,
+            ch.nodes.length + 1,
+            ch.language === "ja"
+              ? "ありがとうございました！失礼します。"
+              : "非常感谢！再见！",
+            ch.language === "ja"
+              ? "arigatou gozaimashita! shitsurei shimasu."
+              : "Fēicháng gǎnxiè! Zàijiàn!",
+            ch.language === "ja"
+              ? "Em xin cảm ơn rất nhiều! Em xin phép ạ."
+              : "Cảm ơn bạn rất nhiều! Tạm biệt!",
+          ]
+        );
+      }
+    }
+
     await client.query("COMMIT");
     console.log("PostgreSQL seed completed successfully!");
   } catch (err) {

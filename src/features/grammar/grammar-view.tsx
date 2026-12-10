@@ -156,18 +156,18 @@ export function GrammarView({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-border bg-surface p-6">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
+      <div className="border-b border-border pb-5">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="space-y-1.5">
             <Badge variant={activeLanguage}>
-              {isJa ? "Tiếng Nhật · N5–N2 (Tham khảo)" : "Tiếng Trung"}
+              {isJa ? "Tiếng Nhật N5–N2 (Tham khảo)" : "Tiếng Trung"}
             </Badge>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
               {isJa ? "Ngữ pháp & Kanji (N5 → N2)" : "Ngữ pháp Tiếng Trung"}
             </h1>
-            <p className="text-sm text-muted">
+            <p className="text-sm text-muted max-w-2xl">
               {isJa
-                ? "403 mẫu ngữ pháp kèm ví dụ Furigana ruby và 979 chữ Kanji N5–N2 có thứ tự nét viết động."
+                ? "405 mẫu ngữ pháp kèm ví dụ Furigana ruby và 979 chữ Kanji N5–N2 có thứ tự nét viết động."
                 : "Tổng hợp mẫu câu ngữ pháp cốt lõi tiếng Trung."}
             </p>
           </div>

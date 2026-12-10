@@ -79,32 +79,32 @@ function UnitStoryColumn({
   return (
     <div className="space-y-4">
       <div className="space-y-1">
-        <div className="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-widest text-muted">
+        <div className="flex items-center justify-between text-xs text-muted">
           <span>
-            CHẶNG {String(unitIndex + 1).padStart(2, "0")} · ~{unit.estimated_minutes}P
+            Chặng {unitIndex + 1}, ước tính {unit.estimated_minutes} phút
           </span>
-          <span className="text-foreground font-semibold">
+          <span className="font-medium text-foreground tabular-nums">
             {unitDone}/{unit.lessons.length} bài
           </span>
         </div>
         <h2 className="font-display text-xl sm:text-2xl font-semibold text-foreground">
           {unit.title}
         </h2>
-        <p className="text-xs text-muted leading-relaxed">{unit.description}</p>
+        <p className="text-sm text-muted leading-relaxed">{unit.description}</p>
       </div>
 
       {meta ? (
-        <div className="border border-border bg-surface rounded-[2px] overflow-hidden">
-          <div className="border-b border-border bg-background/60 px-4 py-2.5 flex items-center justify-between gap-2">
-            <span className="font-mono-tech text-[10px] uppercase tracking-wider text-primary flex items-center gap-1.5 truncate">
-              <MapPin className="h-3 w-3 shrink-0" />
-              Tập {meta.episode_number} · {meta.location}
+        <div className="rounded-xl border border-border bg-surface overflow-hidden">
+          <div className="border-b border-border bg-surface-subtle/50 px-4 py-2.5 flex items-center justify-between gap-2">
+            <span className="text-xs font-medium text-foreground flex items-center gap-1.5 truncate">
+              <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
+              Tập {meta.episode_number}: {meta.location}
             </span>
             {tab === "dialogue" ? (
               <button
                 type="button"
                 onClick={playDialogueSequence}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline cursor-pointer shrink-0"
               >
                 <Volume2 className="h-3.5 w-3.5" />
                 Nghe đoạn
@@ -112,40 +112,40 @@ function UnitStoryColumn({
             ) : null}
           </div>
 
-          <div className="flex border-b border-border text-xs bg-surface-subtle/30">
+          <div className="flex border-b border-border text-xs">
             <button
               type="button"
               onClick={() => setTab("dialogue")}
               className={cn(
-                "flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2 font-medium border-b-2 transition-colors cursor-pointer",
+                "flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-2 font-medium border-b-2 transition-colors cursor-pointer",
                 tab === "dialogue"
-                  ? "border-primary text-foreground bg-surface"
+                  ? "border-primary text-primary bg-surface"
                   : "border-transparent text-muted hover:text-foreground"
               )}
             >
-              <MessageSquareQuote className="h-3.5 w-3.5 text-primary" />
+              <MessageSquareQuote className="h-3.5 w-3.5" />
               Hội thoại nhập vai
             </button>
             <button
               type="button"
               onClick={() => setTab("culture")}
               className={cn(
-                "flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2 font-medium border-b-2 transition-colors cursor-pointer",
+                "flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-2 font-medium border-b-2 transition-colors cursor-pointer",
                 tab === "culture"
-                  ? "border-primary text-foreground bg-surface"
+                  ? "border-primary text-primary bg-surface"
                   : "border-transparent text-muted hover:text-foreground"
               )}
             >
-              <Compass className="h-3.5 w-3.5 text-primary" />
+              <Compass className="h-3.5 w-3.5" />
               Góc văn hóa bản xứ
             </button>
             <button
               type="button"
               onClick={() => setTab("trap")}
               className={cn(
-                "flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-2 font-medium border-b-2 transition-colors cursor-pointer",
+                "flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-2 font-medium border-b-2 transition-colors cursor-pointer",
                 tab === "trap"
-                  ? "border-primary text-foreground bg-surface"
+                  ? "border-primary text-primary bg-surface"
                   : "border-transparent text-muted hover:text-foreground"
               )}
             >
@@ -161,13 +161,13 @@ function UnitStoryColumn({
                   <div
                     key={i}
                     className={cn(
-                      "py-2.5 first:pt-0 last:pb-0 flex items-start justify-between gap-2 transition-colors",
-                      playingIdx === i && "bg-primary-soft/30 -mx-2 px-2"
+                      "py-3 first:pt-0 last:pb-0 flex items-start justify-between gap-2 transition-colors",
+                      playingIdx === i && "bg-primary-soft/30 -mx-2 px-2 rounded-lg"
                     )}
                   >
                     <div className="space-y-0.5 flex-1 min-w-0">
                       <div className="flex items-baseline gap-2 flex-wrap">
-                        <span className="font-mono-tech text-[10px] font-semibold uppercase tracking-wider text-primary">
+                        <span className="text-xs font-semibold text-primary">
                           {line.speaker}:
                         </span>
                         <span
@@ -192,7 +192,7 @@ function UnitStoryColumn({
                         ) : (
                           <TonePinyinText pinyin={line.reading} />
                         )}{" "}
-                        · <span className="text-foreground/90">“{line.vi}”</span>
+                        <span className="text-foreground/90">— “{line.vi}”</span>
                       </p>
                     </div>
                     <button
@@ -204,7 +204,7 @@ function UnitStoryColumn({
                           languageCode
                         );
                       }}
-                      className="p-1.5 text-muted hover:text-foreground cursor-pointer shrink-0"
+                      className="p-1.5 text-muted hover:text-foreground cursor-pointer shrink-0 rounded-md hover:bg-surface-subtle"
                       aria-label={`Nghe câu của ${line.speaker}`}
                     >
                       <Volume2 className="h-3.5 w-3.5" />
@@ -215,7 +215,7 @@ function UnitStoryColumn({
             ) : null}
 
             {tab === "culture" ? (
-              <div className="space-y-2.5 text-xs">
+              <div className="space-y-3 text-xs leading-relaxed">
                 <p className="font-semibold text-sm text-foreground">
                   <FuriganaText
                     text={meta.cultural_spotlight.title_vi}
@@ -223,14 +223,14 @@ function UnitStoryColumn({
                     className="font-sans leading-snug"
                   />
                 </p>
-                <p className="text-muted leading-relaxed">
+                <p className="text-muted">
                   <FuriganaText
                     text={meta.cultural_spotlight.insight_vi}
                     showFurigana={showFurigana}
                     className="font-sans leading-relaxed"
                   />
                 </p>
-                <div className="space-y-1.5 border-t border-border pt-2">
+                <div className="space-y-1.5 border-t border-border pt-2.5">
                   <p>
                     <span className="font-semibold text-success">
                       Nên làm trong thực tế:{" "}
@@ -256,7 +256,7 @@ function UnitStoryColumn({
             ) : null}
 
             {tab === "trap" ? (
-              <div className="space-y-2 text-xs">
+              <div className="space-y-2.5 text-xs leading-relaxed">
                 <p className="font-semibold text-sm text-foreground">
                   <FuriganaText
                     text={meta.vietnamese_trap.trap_title_vi}
@@ -264,11 +264,11 @@ function UnitStoryColumn({
                     className="font-sans leading-snug"
                   />
                 </p>
-                <div className="border-l-2 border-danger pl-3 py-0.5">
+                <div className="rounded-lg border border-danger/30 bg-danger-soft/40 p-3">
                   <p className="text-[11px] font-semibold text-danger">
                     Hay dịch word-by-word:
                   </p>
-                  <p className={cn("text-sm", isJa ? "font-ja" : "font-zh")}>
+                  <p className={cn("text-sm mt-0.5", isJa ? "font-ja" : "font-zh")}>
                     {isJa ? (
                       <FuriganaText
                         text={meta.vietnamese_trap.wrong_example}
@@ -279,11 +279,11 @@ function UnitStoryColumn({
                     )}
                   </p>
                 </div>
-                <div className="border-l-2 border-success pl-3 py-0.5">
+                <div className="rounded-lg border border-success/30 bg-success-soft/40 p-3">
                   <p className="text-[11px] font-semibold text-success">
                     Bản xứ nói thật:
                   </p>
-                  <p className={cn("text-sm font-medium", isJa ? "font-ja" : "font-zh")}>
+                  <p className={cn("text-sm font-medium mt-0.5", isJa ? "font-ja" : "font-zh")}>
                     {isJa ? (
                       <FuriganaText
                         text={meta.vietnamese_trap.right_example}
@@ -294,7 +294,7 @@ function UnitStoryColumn({
                     )}
                   </p>
                 </div>
-                <p className="text-muted leading-relaxed">
+                <p className="text-muted">
                   <FuriganaText
                     text={meta.vietnamese_trap.why_vi}
                     showFurigana={showFurigana}
@@ -421,8 +421,8 @@ export function JourneyView({
 
   return (
     <div className="space-y-6">
-      {/* Compact Course Level Tabs */}
-      <div className="flex items-center gap-1 overflow-x-auto border-b border-border pb-2">
+      {/* Level Pill Switcher */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
         {data.courses.map((course) => {
           const lessons = course.units.flatMap((u) => u.lessons);
           const done = lessons.filter(
@@ -441,14 +441,14 @@ export function JourneyView({
                 setSelectedUnitIndex(0);
               }}
               className={cn(
-                "inline-flex items-center gap-2 rounded-[2px] px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer",
+                "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer",
                 isSelected
-                  ? "bg-foreground text-surface"
-                  : "text-muted hover:bg-surface-subtle hover:text-foreground"
+                  ? "border-primary bg-primary text-white"
+                  : "border-border bg-surface text-muted hover:text-foreground"
               )}
             >
               <span>{course.level_label}</span>
-              <span className="font-mono-tech text-[10px] opacity-70">
+              <span className="tabular-nums opacity-75">
                 {done}/{lessons.length}
               </span>
             </button>
@@ -456,22 +456,16 @@ export function JourneyView({
         })}
       </div>
 
-      {/* Streamlined Masthead */}
+      {/* Clean Course Header */}
       <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
-        <div className="space-y-1 max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px] text-muted">
-            <span className="text-foreground font-semibold uppercase">
+        <div className="space-y-1.5 max-w-2xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant={activeCourse.language_code}>
               {activeCourse.language_code === "ja" ? "Tiếng Nhật" : "Tiếng Trung"}
-            </span>
-            <span>·</span>
-            <span>{activeCourse.level_label}</span>
-            <span>·</span>
-            <span className="text-success font-medium">{coursePct}% hoàn thành</span>
+            </Badge>
+            <Badge variant="success">{coursePct}% hoàn thành</Badge>
             {activeCourse.is_demo ? (
-              <>
-                <span>·</span>
-                <span>Nội dung tham khảo</span>
-              </>
+              <Badge variant="outline">Nội dung tham khảo</Badge>
             ) : null}
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight">
@@ -501,7 +495,7 @@ export function JourneyView({
         </div>
       </div>
 
-      {/* Unit Pill Stepper — keeps viewport focused on ONE unit at a time */}
+      {/* Unit Pill Stepper */}
       <div className="flex flex-wrap items-center gap-2">
         {activeCourse.units.map((unit, uIdx) => {
           const uDone = unit.lessons.filter(
@@ -516,17 +510,16 @@ export function JourneyView({
               type="button"
               onClick={() => setSelectedUnitIndex(uIdx)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-[2px] border px-3 py-1.5 text-xs transition-colors cursor-pointer",
+                "inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs transition-colors cursor-pointer",
                 isCurrent
-                  ? "border-primary bg-primary-soft/50 text-foreground font-medium"
+                  ? "border-primary bg-primary-soft/60 text-primary font-medium"
                   : "border-border bg-surface text-muted hover:text-foreground"
               )}
             >
-              <span className="font-mono-tech text-[10px] text-primary">
-                {String(uIdx + 1).padStart(2, "0")}
+              <span className="truncate max-w-[200px]">
+                {uIdx + 1}. {unit.title}
               </span>
-              <span className="truncate max-w-[190px]">{unit.title}</span>
-              <span className="font-mono-tech text-[10px] opacity-70">
+              <span className="tabular-nums opacity-75">
                 {uDone}/{unit.lessons.length}
               </span>
             </button>
@@ -534,7 +527,7 @@ export function JourneyView({
         })}
       </div>
 
-      {/* Focused Single-Unit Two-Column Workspace */}
+      {/* Focused Single-Unit Workspace */}
       {activeUnit ? (
         <section className="grid gap-6 lg:grid-cols-12 items-start">
           <div className="lg:col-span-5">
@@ -547,7 +540,7 @@ export function JourneyView({
             />
           </div>
 
-          <div className="lg:col-span-7 border border-border bg-surface divide-y divide-border rounded-[2px]">
+          <div className="lg:col-span-7 rounded-xl border border-border bg-surface divide-y divide-border overflow-hidden">
             {activeUnit.lessons.map((lesson, lIdx) => {
               const status = lesson.progress.status;
               const meta = STATUS_META[status];
@@ -564,17 +557,14 @@ export function JourneyView({
                   key={lesson.id}
                   className={cn(
                     "p-4 transition-colors space-y-2.5",
-                    isLocked
-                      ? "bg-surface-subtle/40 opacity-75"
-                      : "hover:bg-background/60",
-                    status === "available" && "border-l-2 border-l-primary"
+                    isLocked && "bg-surface-subtle/40 opacity-75"
                   )}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono-tech text-[11px] font-semibold text-muted">
-                          {String(safeUnitIdx + 1).padStart(2, "0")}.{lIdx + 1}
+                        <span className="text-xs font-medium text-muted tabular-nums">
+                          Bài {safeUnitIdx + 1}.{lIdx + 1}
                         </span>
                         <Badge variant={meta.badge}>
                           {status === "mastered" ? (
@@ -584,8 +574,8 @@ export function JourneyView({
                           ) : null}
                           {meta.label}
                         </Badge>
-                        <span className="font-mono-tech text-[11px] text-muted">
-                          +{lesson.xp_reward} XP ·{" "}
+                        <span className="text-xs text-muted tabular-nums">
+                          +{lesson.xp_reward} XP,{" "}
                           {lesson.progress.best_score > 0
                             ? `${lesson.progress.best_score}%`
                             : `${lesson.estimated_minutes} phút`}
@@ -610,7 +600,7 @@ export function JourneyView({
                             {lesson.grammar_preview!
                               .slice(0, 2)
                               .map((g) => g.pattern)
-                              .join(" · ")}
+                              .join(", ")}
                           </span>
                         </p>
                       ) : null}
@@ -623,7 +613,7 @@ export function JourneyView({
                           onClick={() =>
                             setExpandedVocabLessonId(showVocab ? null : lesson.id)
                           }
-                          className="hidden sm:inline-flex items-center gap-1 text-[11px] text-muted hover:text-foreground px-2 py-1 border border-border rounded-[2px] cursor-pointer"
+                          className="hidden sm:inline-flex items-center gap-1 text-xs text-muted hover:text-foreground px-2.5 py-1 border border-border rounded-lg cursor-pointer"
                         >
                           Từ ({lesson.vocab_preview!.length})
                           {showVocab ? (
@@ -671,7 +661,7 @@ export function JourneyView({
                           onClick={() =>
                             speakText(vp.term, activeCourse.language_code)
                           }
-                          className="inline-flex items-center gap-1 border border-border bg-background px-2 py-0.5 rounded-[2px] text-[11px] hover:border-primary/60 cursor-pointer"
+                          className="inline-flex items-center gap-1 border border-border bg-background px-2.5 py-1 rounded-full text-xs hover:border-primary/60 cursor-pointer"
                         >
                           <Volume2 className="h-3 w-3 text-primary shrink-0" />
                           <span

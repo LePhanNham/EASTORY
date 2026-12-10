@@ -8,3 +8,6 @@ Dữ liệu từ vựng, Kanji và khung ngữ pháp trong `src/data/` được 
    - Tổng hợp từ [evanclan/OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0) cùng giáo trình và bài tập tiếng Việt được biên soạn cho Eastory.
 3. **Từ vựng tiếng Trung (HSK 1–3 tham khảo):**
    - Tổng hợp từ [drkameleon/complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (MIT License) kết hợp dữ liệu tiếng Việt do Eastory biên soạn.
+4. **Tình huống thực tế & Bộ thủ chữ Hán (Grok Bot crawl tham khảo):**
+   - [NHK World Tiếng Việt — Cùng nhau học tiếng Nhật](https://www3.nhk.or.jp/nhkworld/lesson/vi/lessons/) (`nhk-vi-lessons.json`, trọn bộ 48 bài học tình huống kèm link gốc từng bài).
+   - [AllSet Learning Chinese Grammar Wiki](https://resources.allsetlearning.com/chinese/grammar/Grammar_Points_by_Level) & [Wiktionary Radicals](https://en.wiktionary.org/) (`grok-zh-radicals.json`, 20 tình huống HSK 1–3, 12 bộ thủ viết chữ & 2 chương Story Mode phân nhánh mở rộng).
