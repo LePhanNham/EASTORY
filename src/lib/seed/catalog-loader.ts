@@ -338,6 +338,110 @@ function buildKanaLessonExercises(lessonId: string): Exercise[] {
     order_index: exercises.length + 1,
   });
 
+  // 5. Extra Match Pairs (items 3-5)
+  const pairItems2 = items.slice(3, 6);
+  if (pairItems2.length === 3) {
+    exercises.push({
+      id: `${lessonId}-ex-match-2`,
+      lesson_id: lessonId,
+      exercise_type: "match_pairs",
+      prompt: "Ghép tiếp các chữ Kana còn lại trong bài với Romaji:",
+      options: pairItems2.map((p, i) => ({
+        id: `m2-${i}`,
+        label: p.kana,
+        value: p.kana,
+        match_pair_key: p.romaji,
+        is_correct: true,
+      })),
+      correct_answer: {
+        pairs: pairItems2.map((p) => ({ left: p.kana, right: p.romaji })),
+      },
+      accepted_answers: [],
+      explanation: pairItems2.map((p) => `${p.kana} = ${p.romaji}`).join(", "),
+      difficulty: 1,
+      knowledge_tags: ["kana"],
+      xp_reward: 15,
+      order_index: exercises.length + 1,
+    });
+  }
+
+  // 6. Extra Listen & Choose (item 5 or 2)
+  const listenItem2 = items[Math.min(5, items.length - 1)];
+  const listenOther2 = items.filter((x) => x.kana !== listenItem2.kana).slice(0, 2);
+  exercises.push({
+    id: `${lessonId}-ex-listen-2`,
+    lesson_id: lessonId,
+    exercise_type: "listen_choose",
+    prompt: "Nghe lại và chọn chữ Kana tương ứng:",
+    prompt_native: listenItem2.kana,
+    options: [
+      { id: "kl2-0", label: listenItem2.kana, value: listenItem2.kana, is_correct: true },
+      ...listenOther2.map((o, i) => ({
+        id: `kl2-${i + 1}`,
+        label: o.kana,
+        value: o.kana,
+        is_correct: false,
+      })),
+    ],
+    correct_answer: { values: [listenItem2.kana] },
+    accepted_answers: [],
+    explanation: `Âm vừa nghe là '${listenItem2.kana}' (${listenItem2.romaji}) — ${listenItem2.hint}.`,
+    difficulty: 1,
+    audio_text: listenItem2.kana,
+    knowledge_tags: ["kana", "listening"],
+    xp_reward: 10,
+    order_index: exercises.length + 1,
+  });
+
+  // 7. Extra Match Pairs (items 6-8)
+  const pairItems3 = items.slice(6, 9);
+  if (pairItems3.length === 3) {
+    exercises.push({
+      id: `${lessonId}-ex-match-3`,
+      lesson_id: lessonId,
+      exercise_type: "match_pairs",
+      prompt: "Ghép nhóm chữ Kana nâng cao trong bài với Romaji:",
+      options: pairItems3.map((p, i) => ({
+        id: `m3-${i}`,
+        label: p.kana,
+        value: p.kana,
+        match_pair_key: p.romaji,
+        is_correct: true,
+      })),
+      correct_answer: {
+        pairs: pairItems3.map((p) => ({ left: p.kana, right: p.romaji })),
+      },
+      accepted_answers: [],
+      explanation: pairItems3.map((p) => `${p.kana} = ${p.romaji}`).join(", "),
+      difficulty: 1,
+      knowledge_tags: ["kana"],
+      xp_reward: 15,
+      order_index: exercises.length + 1,
+    });
+  }
+
+  // 8. Extra Fill Blank (middle item)
+  const fillItem2 = items[Math.floor(items.length / 2)];
+  if (fillItem2 && fillItem2.kana !== fillItem.kana) {
+    exercises.push({
+      id: `${lessonId}-ex-fill-2`,
+      lesson_id: lessonId,
+      exercise_type: "fill_blank",
+      prompt: `Nhập cách đọc Romaji của '${fillItem2.kana}':`,
+      prompt_native: fillItem2.kana,
+      options: [],
+      correct_answer: { values: [fillItem2.romaji] },
+      accepted_answers: [fillItem2.romaji],
+      explanation: `'${fillItem2.kana}' đọc là '${fillItem2.romaji}'. ${fillItem2.hint}.`,
+      hint: fillItem2.hint,
+      difficulty: 1,
+      audio_text: fillItem2.kana,
+      knowledge_tags: ["kana", "typing"],
+      xp_reward: 12,
+      order_index: exercises.length + 1,
+    });
+  }
+
   return exercises;
 }
 
@@ -1122,8 +1226,18 @@ function buildRichTheoryMarkdown(
   isKana: boolean
 ): string {
   if (isKana) {
-    const kanaTable = KANA_FULL_TABLES[bpLesson.id] ?? "";
-    return `### Kiến thức nhập môn\n${bpLesson.focus_summary_vi}\n\n${kanaTable}`.trim();
+    const kanaRow = KANA_LESSONS_ROWS.find((r) => r.id === bpLesson.id);
+    const itemsTable =
+      kanaRow && kanaRow.items.length > 0
+        ? `### Bảng chữ cái chi tiết trong bài (${kanaRow.items.length} mục)\n| Chữ Kana | Romaji | Mẹo nhớ & Lưu ý phát âm |\n| --- | --- | --- |\n` +
+          kanaRow.items
+            .map(
+              (it) =>
+                `| **${escapeMdCell(it.kana)}** | \`${escapeMdCell(it.romaji)}\` | ${escapeMdCell(it.hint)} |`
+            )
+            .join("\n")
+        : KANA_FULL_TABLES[bpLesson.id] ?? "";
+    return `### Kiến thức nhập môn\n${bpLesson.focus_summary_vi}\n\n${itemsTable}`.trim();
   }
 
   const parts: string[] = [

@@ -35,6 +35,7 @@ import {
   AnimatedNumber,
   HairlineProgress,
 } from "@/components/motion/editorial-motion";
+import { KanaReferenceBoard } from "@/components/learning/kana-reference-board";
 import { HankoStamp } from "@/components/signature/hanko-stamp";
 import { EastoryOrbitCanvas } from "@/components/three/eastory-orbit-canvas";
 import { Badge } from "@/components/ui/badge";
@@ -677,6 +678,15 @@ export function DashboardView({
           </CardContent>
         </Card>
       </section>
+      {/* Full Kana Reference Board for Japanese Learners */}
+      {activeLanguage === "ja" && (
+        <KanaReferenceBoard
+          collapsible
+          defaultCollapsed={false}
+          defaultScript="both"
+          subtitle="Tra cứu nhanh toàn bộ 214 chữ Bảng mềm (Hiragana) & Bảng cứng (Katakana) — bấm để nghe phát âm."
+        />
+      )}
     </div>
   );
 }

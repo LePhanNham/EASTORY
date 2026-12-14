@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { FuriganaText } from "@/components/learning/furigana-text";
+import { KanaReferenceBoard } from "@/components/learning/kana-reference-board";
 import { PitchAccentChart } from "@/components/learning/pitch-accent-chart";
 import { RichTheoryCard } from "@/components/learning/rich-theory-card";
 import { TonePinyinText } from "@/components/learning/tone-pinyin-text";
@@ -382,6 +383,18 @@ export function LessonPlayer({
                 showFurigana={showFurigana}
               />
             </div>
+
+            {detail.lesson.id.startsWith("lesson-ja-kana") && (
+              <div className="rounded-xl border border-border bg-surface-subtle/30 p-4">
+                <KanaReferenceBoard
+                  collapsible
+                  defaultCollapsed={false}
+                  defaultScript="both"
+                  title="Bảng tra cứu chữ cái xuyên suốt bài Nhập môn"
+                  subtitle="Đối chiếu Bảng mềm (Hiragana) & Bảng cứng (Katakana) ngay trong lúc học — bấm vào chữ để nghe."
+                />
+              </div>
+            )}
 
             {/* Vocabulary Preview */}
             {detail.vocabulary.length > 0 ? (
