@@ -1048,16 +1048,115 @@ export function getStaticCatalog(): StaticCatalog {
                   5
                 );
 
-          const grammarSection =
-            lessonGrammar.length > 0
-              ? `\n\n### Trọng tâm ngữ pháp (${bpCourse.vocab_level_tag})\n` +
-                lessonGrammar
-                  .map(
-                    (g) =>
-                      `- **${g.pattern}** (${g.reading || ""}): ${g.title_vi}${g.formation ? ` — *${g.formation}*` : ""}`
-                  )
-                  .join("\n")
-              : "";
+function escapeMdCell(s: string): string {
+  return String(s || "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ").trim();
+}
+
+const KANA_FULL_TABLES: Record<string, string> = {
+  "lesson-ja-kana-1": `### Bảng 5 Nguyên âm nền tảng (Hiragana & Katakana)
+| Hiragana (Mềm) | Katakana (Cứng) | Romaji | Phát âm & Mẹo nhớ |
+| --- | --- | --- | --- |
+| あ | ア | a | Đọc như "a" tiếng Việt, miệng mở tự nhiên |
+| い | イ | i | Đọc như "i" ngắn, dứt khoát |
+| う | ウ | u | Môi thả lỏng, không chu môi như "u" Việt |
+| え | エ | e | Đọc như "ê/e" nhẹ, gọn |
+| お | オ | o | Đọc như "ô" tròn môi |`,
+  "lesson-ja-kana-2": `### Bảng đầy đủ Hàng K (か行) & Hàng S (さ行)
+| Hiragana | Katakana | Romaji | Lưu ý phát âm |
+| --- | --- | --- | --- |
+| か / き / く / け / こ | カ / キ / ク / ケ / コ | ka / ki / ku / ke / ko | Âm K nhẹ, không bật hơi mạnh |
+| さ / し / す / せ / そ | サ / シ / ス / セ / ソ | sa / **shi** / su / se / so | **し (shi)** đọc cong lưỡi nhẹ như "si/xi", không đọc là "si" cứng |`,
+  "lesson-ja-kana-3": `### Bảng đầy đủ Hàng T (た行) & Hàng N (な行)
+| Hiragana | Katakana | Romaji | Lưu ý phát âm |
+| --- | --- | --- | --- |
+| た / ち / つ / て / と | タ / チ / ツ / テ / ト | ta / **chi** / **tsu** / te / to | **ち (chi)** như "chi"; **つ (tsu)** bật hơi nhẹ đầu lưỡi (ts + u) |
+| な / に / ぬ / ね / の | ナ / ニ / ヌ / ネ / ノ | na / ni / nu / ne / no | **の (no)** là trợ từ sở hữu ("của") xuất hiện liên tục |`,
+  "lesson-ja-kana-4": `### Bảng đầy đủ Hàng H · M · Y · R · W · N & Tổng hợp 46 chữ Hiragana
+| Hàng | A | I | U | E | O |
+| --- | --- | --- | --- | --- | --- |
+| **H** | は (ha/wa) | ひ (hi) | ふ (fu) | へ (he/e) | ほ (ho) |
+| **M** | ま (ma) | み (mi) | む (mu) | め (me) | も (mo) |
+| **Y** | や (ya) | — | ゆ (yu) | — | よ (yo) |
+| **R** | ら (ra) | り (ri) | る (ru) | れ (re) | ろ (ro) |
+| **W / N** | わ (wa) | — | ん (n) | — | を (wo/o) |
+
+- **Lưu ý:** **は** khi làm trợ từ chủ đề đọc là *wa*; **へ** khi làm trợ từ chỉ hướng đọc là *e*; **を** làm trợ từ tân ngữ đọc là *o*.`,
+  "lesson-ja-kana-5": `### Bảng đầy đủ Biến âm Dakuten (゛) & Handakuten (゜)
+| Nhóm | A | I | U | E | O |
+| --- | --- | --- | --- | --- | --- |
+| **G (か+゛)** | が (ga) | ぎ (gi) | ぐ (gu) | げ (ge) | ご (go) |
+| **Z (さ+゛)** | ざ (za) | じ (**ji**) | ず (zu) | ぜ (ze) | ぞ (zo) |
+| **D (た+゛)** | だ (da) | ぢ (ji) | づ (zu) | で (de) | ど (do) |
+| **B (は+゛)** | ば (ba) | び (bi) | ぶ (bu) | べ (be) | ぼ (bo) |
+| **P (は+゜)** | ぱ (pa) | ぴ (pi) | ぷ (pu) | ぺ (pe) | ぽ (po) |`,
+  "lesson-ja-kana-6": `### Bảng Âm ghép (Yōon), Âm ngắt (っ) & Trường âm
+| Dạng ghép | Ví dụ tiêu biểu | Romaji | Nghĩa tiếng Việt |
+| --- | --- | --- | --- |
+| **き/し/ち + ゃ・ゅ・ょ** | きゃ / しゃ / ちゃ | kya / sha / cha | Ghép âm i + y (viết nhỏ ゃゅょ) |
+| **Âm ngắt (っ nhỏ)** | きって / ざっし | kitte / zasshi | Gấp đôi phụ âm sau, ngắt nhịp 1 phách (tem thư / tạp chí) |
+| **Trường âm** | おかあさん / せんせい | okaasan / sensei | Kéo dài nguyên âm gấp đôi (mẹ / giáo viên) |`,
+  "lesson-ja-kana-7": `### Bảng chữ cứng Katakana cơ bản (Hàng ア・カ・サ・タ・ナ)
+| Hàng | A | I | U | E | O |
+| --- | --- | --- | --- | --- | --- |
+| **∅** | ア (a) | イ (i) | ウ (u) | エ (e) | オ (o) |
+| **K** | カ (ka) | キ (ki) | ク (ku) | ケ (ke) | コ (ko) |
+| **S** | サ (sa) | シ (**shi**) | ス (su) | セ (se) | ソ (so) |
+| **T** | タ (ta) | チ (**chi**) | ツ (**tsu**) | テ (te) | ト (to) |
+| **N** | ナ (na) | ニ (ni) | ヌ (nu) | ネ (ne) | ノ (no) |`,
+  "lesson-ja-kana-8": `### Bảng Katakana mở rộng (Hàng ハ・マ・ヤ・ラ・ワ) & Phân biệt nét dễ nhầm
+| Hàng | A | I | U | E | O |
+| --- | --- | --- | --- | --- | --- |
+| **H** | ハ (ha) | ヒ (hi) | フ (fu) | ヘ (he) | ホ (ho) |
+| **M** | マ (ma) | ミ (mi) | ム (mu) | メ (me) | モ (mo) |
+| **Y / R** | ヤ (ya) / ラ (ra) | リ (ri) | ユ (yu) / ル (ru) | レ (re) | ヨ (yo) / ロ (ro) |
+| **W / N / ー** | ワ (wa) | — | ン (n) | — | ヲ (wo) · ー (trường âm) |
+
+- **Mẹo phân biệt cặp dễ nhầm:** **シ (shi)** 2 chấm đứng thẳng từ dưới lên; **ツ (tsu)** 2 chấm nằm ngang từ trên xuống. Tương tự **ン (n)** hất lên, **ソ (so)** phẩy xuống. Mở **Writing Studio** để xem trọn bộ bảng mềm & bảng cứng kèm phát âm.`,
+};
+
+function buildRichTheoryMarkdown(
+  bpLesson: { id: string; focus_summary_vi: string },
+  levelTag: string,
+  lessonVocab: VocabularyItem[],
+  lessonGrammar: GrammarPoint[],
+  isKana: boolean
+): string {
+  if (isKana) {
+    const kanaTable = KANA_FULL_TABLES[bpLesson.id] ?? "";
+    return `### Kiến thức nhập môn\n${bpLesson.focus_summary_vi}\n\n${kanaTable}`.trim();
+  }
+
+  const parts: string[] = [
+    `### Kiến thức trọng tâm & Bối cảnh\n${bpLesson.focus_summary_vi}`,
+  ];
+
+  if (lessonGrammar.length > 0) {
+    parts.push(`### Bảng phân tích Ngữ pháp (${levelTag})`);
+    const rows = lessonGrammar.map((g) => {
+      const ex = g.examples?.[0];
+      const exStr = ex ? `${ex.native} (${ex.vi})` : "—";
+      const explain = g.nuance_vi || g.explanation_vi || g.title_vi;
+      return `| **${escapeMdCell(g.pattern)}** | ${escapeMdCell(g.formation || "—")} | ${escapeMdCell(g.title_vi)} — ${escapeMdCell(explain)} | ${escapeMdCell(exStr)} |`;
+    });
+    parts.push(
+      `| Mẫu câu | Cấu trúc | Ý nghĩa & Giải thích | Ví dụ |\n| --- | --- | --- | --- |\n${rows.join("\n")}`
+    );
+  }
+
+  if (lessonVocab.length > 0) {
+    const preview = lessonVocab.slice(0, 12);
+    parts.push(`### Bảng tổng hợp Từ vựng cốt lõi (${preview.length}/${lessonVocab.length} từ)`);
+    const vRows = preview.map(
+      (v) =>
+        `| **${escapeMdCell(v.term)}** | ${escapeMdCell(v.reading_primary)} | ${escapeMdCell(v.han_viet || "—")} | ${escapeMdCell(v.meaning_vi)} |`
+    );
+    parts.push(
+      `| Từ vựng | Cách đọc | Hán-Việt | Nghĩa tiếng Việt |\n| --- | --- | --- | --- |\n${vRows.join("\n")}`
+    );
+  }
+
+  return parts.join("\n\n");
+}
 
           const xpReward = bpLesson.lesson_type === "checkpoint" ? 45 : 30;
           lessons.push({
@@ -1066,7 +1165,13 @@ export function getStaticCatalog(): StaticCatalog {
             title: bpLesson.title,
             description: bpLesson.description,
             lesson_type: bpLesson.lesson_type,
-            theory_markdown: `### Kiến thức trọng tâm\n${bpLesson.focus_summary_vi}${grammarSection}`,
+            theory_markdown: buildRichTheoryMarkdown(
+              bpLesson,
+              bpCourse.vocab_level_tag,
+              lessonVocab,
+              lessonGrammar,
+              isKana
+            ),
             xp_reward: xpReward,
             estimated_minutes: 7,
             order_index: orderIndex,

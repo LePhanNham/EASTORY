@@ -76,15 +76,107 @@ export function RichTheoryCard({
   languageCode: LanguageCode;
   showFurigana?: boolean;
 }) {
-  const lines = markdown
-    .split(/\r?\n/)
-    .map((l) => l.trimEnd())
-    .filter((l, idx, arr) => !(l === "" && arr[idx - 1] === ""));
+  const rawLines = markdown.split(/\r?\n/).map((l) => l.trimEnd());
+  type Block =
+    | { type: "line"; line: string }
+    | { type: "table"; headers: string[]; rows: string[][] };
+
+  const blocks: Block[] = [];
+  let i = 0;
+  while (i < rawLines.length) {
+    const cur = rawLines[i].trim();
+    const next = (rawLines[i + 1] ?? "").trim();
+    if (
+      cur.startsWith("|") &&
+      cur.endsWith("|") &&
+      next.startsWith("|") &&
+      /^\|[\s:|-]+\|$/.test(next)
+    ) {
+      const parseRow = (row: string) =>
+        row
+          .slice(1, -1)
+          .split("|")
+          .map((c) => c.trim());
+      const headers = parseRow(cur);
+      const rows: string[][] = [];
+      i += 2;
+      while (i < rawLines.length) {
+        const rLine = rawLines[i].trim();
+        if (!rLine.startsWith("|") || !rLine.endsWith("|")) break;
+        rows.push(parseRow(rLine));
+        i++;
+      }
+      blocks.push({ type: "table", headers, rows });
+      continue;
+    }
+    if (cur !== "" || blocks[blocks.length - 1]?.type !== "line" || (blocks[blocks.length - 1] as { type: "line"; line: string })?.line !== "") {
+      blocks.push({ type: "line", line: rawLines[i] });
+    }
+    i++;
+  }
 
   return (
     <div className="space-y-2.5 text-sm leading-relaxed text-foreground/90">
-      {lines.map((line, idx) => {
-        const trimmed = line.trim();
+      {blocks.map((block, idx) => {
+        if (block.type === "table") {
+          return (
+            <div
+              key={idx}
+              className="my-2 overflow-x-auto rounded-lg border border-border bg-surface"
+            >
+              <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                <thead className="bg-surface-subtle text-muted">
+                  <tr>
+                    {block.headers.map((h, hIdx) => (
+                      <th
+                        key={hIdx}
+                        className="border-b border-border px-3 py-2 font-semibold whitespace-nowrap"
+                      >
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/70">
+                  {block.rows.map((row, rIdx) => (
+                    <tr key={rIdx} className="hover:bg-surface-subtle/50">
+                      {row.map((cell, cIdx) => {
+                        const cleanSpeak = stripFuriganaMarkup(cell);
+                        const canSpeak = cIdx === 0 && hasAsianScript(cleanSpeak);
+                        return (
+                          <td key={cIdx} className="px-3 py-2 align-top">
+                            <div className="flex items-center gap-1.5">
+                              <span>
+                                {renderInlineFormatted(
+                                  cell,
+                                  languageCode,
+                                  showFurigana
+                                )}
+                              </span>
+                              {canSpeak ? (
+                                <button
+                                  type="button"
+                                  onClick={() => speakText(cleanSpeak, languageCode)}
+                                  className="shrink-0 rounded p-0.5 text-muted hover:bg-surface-subtle hover:text-foreground cursor-pointer"
+                                  aria-label={`Nghe ${cleanSpeak}`}
+                                  title="Nghe phát âm"
+                                >
+                                  <Volume2 className="h-3 w-3" />
+                                </button>
+                              ) : null}
+                            </div>
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+
+        const trimmed = block.line.trim();
         if (!trimmed) {
           return <div key={idx} className="h-1" />;
         }
