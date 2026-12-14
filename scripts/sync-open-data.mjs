@@ -18,7 +18,7 @@ function cleanViMeaning(raw) {
 }
 
 async function syncJapaneseVocabulary() {
-  const levels = [5, 4, 3, 2];
+  const levels = [5, 4, 3, 2, 1];
   for (const lvl of levels) {
     const url = `https://raw.githubusercontent.com/meiiie/hoc-tieng-nhat/main/data/n${lvl}.json`;
     console.log(`Fetching Japanese N${lvl} vocabulary from meiiie/hoc-tieng-nhat...`);
@@ -55,22 +55,25 @@ async function syncJapaneseKanjiAndKana() {
   ]);
 
   const kanjiList = Object.entries(kanjiObj)
-    .filter(([, meta]) => [5, 4, 3, 2].includes(meta.level))
-    .map(([glyph, meta]) => ({
-      glyph,
-      level: `N${meta.level}`,
-      level_tag: `JLPT-N${meta.level}-ref`,
-      han_viet: Array.isArray(meta.hv) ? meta.hv.join(", ") : "",
-      onyomi: Array.isArray(meta.on) ? meta.on.join("・") : "",
-      kunyomi: Array.isArray(meta.kun) ? meta.kun.join("・") : "",
-      stroke_count: meta.strokeCount ?? null,
-    }));
+    .filter(([, meta]) => [5, 4, 3, 2, 1].includes(meta.level) || meta.grade || meta.strokeCount)
+    .map(([glyph, meta]) => {
+      const lvl = [5, 4, 3, 2, 1].includes(meta.level) ? meta.level : 1;
+      return {
+        glyph,
+        level: `N${lvl}`,
+        level_tag: `JLPT-N${lvl}-ref`,
+        han_viet: Array.isArray(meta.hv) ? meta.hv.join(", ") : "",
+        onyomi: Array.isArray(meta.on) ? meta.on.join("・") : "",
+        kunyomi: Array.isArray(meta.kun) ? meta.kun.join("・") : "",
+        stroke_count: meta.strokeCount ?? null,
+      };
+    });
 
   fs.writeFileSync(
     path.join(DATA_DIR, "kanji-ja.json"),
     JSON.stringify(kanjiList)
   );
-  console.log(`Saved ${kanjiList.length} Kanji (N5-N2)`);
+  console.log(`Saved ${kanjiList.length} Kanji (N5-N1)`);
 
   const kanaList = kanaArr.map((k) => ({
     id: k.id,
@@ -87,7 +90,7 @@ async function syncJapaneseKanjiAndKana() {
 }
 
 async function syncOpenJlptGrammar() {
-  const levels = ["n5", "n4", "n3", "n2"];
+  const levels = ["n5", "n4", "n3", "n2", "n1"];
   const allGrammar = [];
   for (const lvl of levels) {
     const url = `https://raw.githubusercontent.com/evanclan/OpenJLPT/main/data/json/grammar/${lvl}.json`;

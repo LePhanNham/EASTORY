@@ -45,6 +45,7 @@ export default function ExamCenterPage() {
     activeLanguage === "ja" ? "JLPT-N5-ref" : "HSK1-ref"
   );
   const [mode, setMode] = useState<"practice" | "timed_mock">("timed_mock");
+  const [selectedPaper, setSelectedPaper] = useState<string>("paper-1");
   const [started, setStarted] = useState(false);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -62,13 +63,15 @@ export default function ExamCenterPage() {
         : "HSK1-ref";
 
   const { data, isLoading, refetch } = useQuery<{
+    papers?: Array<{ id: string; title: string; questionCount: number }>;
+    activePaper?: string | null;
     questions: ExamQuestion[];
     history: ExamHistoryItem[];
   }>({
-    queryKey: ["exam-center", activeLanguage, effectiveLevel],
+    queryKey: ["exam-center", activeLanguage, effectiveLevel, selectedPaper],
     queryFn: async () => {
       const res = await fetch(
-        `/api/exam?language=${activeLanguage}&level=${effectiveLevel}`
+        `/api/exam?language=${activeLanguage}&level=${effectiveLevel}&paper=${encodeURIComponent(selectedPaper)}`
       );
       if (!res.ok) throw new Error("Không tải được đề luyện thi");
       return res.json();
@@ -184,13 +187,47 @@ export default function ExamCenterPage() {
                       key={lvl}
                       size="sm"
                       variant={effectiveLevel === lvl ? "default" : "outline"}
-                      onClick={() => setLevel(lvl)}
+                      onClick={() => {
+                        setLevel(lvl);
+                        setSelectedPaper("paper-1");
+                      }}
                     >
                       {lvl.replace("JLPT-", "").replace("-ref", "")}
                     </Button>
                   ))}
                 </div>
               </div>
+
+              {(data?.papers?.length ?? 0) > 0 && (
+                <div className="space-y-2">
+                  <p className="text-sm font-medium">
+                    Chọn bộ đề chuẩn cấu trúc JLPT (Mondai 1–4)
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {data?.papers?.map((p) => (
+                      <Button
+                        key={p.id}
+                        size="sm"
+                        variant={
+                          (data?.activePaper ?? selectedPaper) === p.id
+                            ? "default"
+                            : "outline"
+                        }
+                        onClick={() => setSelectedPaper(p.id)}
+                      >
+                        {p.title.replace(/^Đề chuẩn JLPT N\d — /, "")} ({p.questionCount} câu)
+                      </Button>
+                    ))}
+                    <Button
+                      size="sm"
+                      variant={selectedPaper === "random" ? "default" : "outline"}
+                      onClick={() => setSelectedPaper("random")}
+                    >
+                      Ngẫu nhiên 20 câu
+                    </Button>
+                  </div>
+                </div>
+              )}
 
               <div className="space-y-2">
                 <p className="text-sm font-medium">Chế độ làm bài</p>
@@ -235,7 +272,7 @@ export default function ExamCenterPage() {
                     setAnswers({});
                     setSubmitted(false);
                     setEarnedXp(null);
-                    setTimeLeft(300);
+                    setTimeLeft(Math.max(300, questions.length * 45));
                     setStartTs(Date.now());
                     setStarted(true);
                   }}

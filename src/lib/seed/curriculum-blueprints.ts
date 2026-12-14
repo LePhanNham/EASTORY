@@ -814,7 +814,308 @@ export const JAPANESE_BLUEPRINT_COURSES: BlueprintCourse[] = [
       },
     ],
   },
+  {
+    id: "course-ja-5",
+    language_code: "ja",
+    slug: "japanese-n1-advanced",
+    title: "Khóa 5: Tiếng Nhật Cao Cấp — Khung JLPT N1 (Tham khảo)",
+    description: "Chinh phục văn phong học thuật, báo chí chuyên sâu, văn bản pháp lý/hành chính và biểu đạt sắc thái tinh tế bậc cao (3.400+ từ vựng & 120+ mẫu ngữ pháp N1).",
+    level_label: "JLPT N1 (Tham khảo)",
+    curriculum_version: "2026.2-ref",
+    is_demo: false,
+    order_index: 6,
+    vocab_level_tag: "JLPT-N1-ref",
+    units: [
+      {
+        id: "unit-ja-n1-1",
+        title: "Unit 1: Văn phong Trang trọng & Kết nối Mệnh đề Cao cấp",
+        description: "Các mẫu câu văn viết trang trọng: 〜にあって・〜をもって・〜いかんにかかわらず・〜をよそに.",
+        theme_slug: "n1_formal_clauses",
+        estimated_minutes: 40,
+        lessons: [
+          {
+            id: "lesson-ja-n1-u1-1",
+            title: "Trong bối cảnh 〜にあって & Bằng phương tiện 〜をもって",
+            description: "Diễn đạt bối cảnh đặc biệt và phương tiện/mốc thời gian trang trọng.",
+            lesson_type: "theory",
+            focus_summary_vi: "N + にあって (trong tình huống/hoàn cảnh đặc biệt); N + をもって (bằng/tính đến mốc thời gian).",
+          },
+          {
+            id: "lesson-ja-n1-u1-2",
+            title: "Bất chấp 〜いかんにかかわらず・〜をよそに",
+            description: "Nhấn mạnh hành động không bị ảnh hưởng bởi điều kiện hay ánh nhìn xung quanh.",
+            lesson_type: "practice",
+            focus_summary_vi: "理由のいかんにかかわらず (bất kể lý do gì); 周囲の心配をよそに (bất chấp sự lo lắng của mọi người).",
+          },
+          {
+            id: "lesson-ja-n1-u1-3",
+            title: "Không thể không 〜ざるを得ない・〜ずにはおかない・〜ないではおかない",
+            description: "Tất yếu khách quan và sự thúc đẩy cảm xúc mạnh mẽ.",
+            lesson_type: "checkpoint",
+            focus_summary_vi: "V-nai + ずにはおかない (chắc chắn sẽ khiến người ta phải...); 感動させずにはおかない.",
+          },
+        ],
+      },
+      {
+        id: "unit-ja-n1-2",
+        title: "Unit 2: Sắc thái Cảm xúc, Nuối tiếc & Phán đoán Tinh tế",
+        description: "Biểu đạt nội tâm tinh tế: 〜てやまない・〜極まる・〜極まりない・〜ものがある・〜に堪えない.",
+        theme_slug: "n1_emotion_nuance",
+        estimated_minutes: 40,
+        lessons: [
+          {
+            id: "lesson-ja-n1-u2-1",
+            title: "Vô cùng 〜極まる・〜極まりない & Hết lòng mong mỏi 〜てやまない",
+            description: "Nhấn mạnh mức độ tột cùng trong bài phát biểu và thư từ trang trọng.",
+            lesson_type: "theory",
+            focus_summary_vi: "失礼極まりない (vô cùng thất lễ); 成功を願ってやまない (hết lòng cầu chúc thành công).",
+          },
+          {
+            id: "lesson-ja-n1-u2-2",
+            title: "Quả thực đáng 〜に堪えない・〜に値する & Có nét 〜ものがある",
+            description: "Đánh giá giá trị, sự đáng tiếc hoặc cảm xúc sâu sắc.",
+            lesson_type: "practice",
+            focus_summary_vi: "遺憾に堪えない (vô cùng đáng tiếc); 見るに堪えない (không nỡ nhìn); 胸を打つものがある.",
+          },
+          {
+            id: "lesson-ja-n1-u2-3",
+            title: "Phủ định hoàn toàn 〜べくもない・〜ようがない & Tổng ôn sắc thái N1",
+            description: "Khẳng định sự bất khả thi một cách trang nhã.",
+            lesson_type: "checkpoint",
+            focus_summary_vi: "V-ru + べくもない (không thể nào... được, riêng する→すべくもない).",
+          },
+        ],
+      },
+      {
+        id: "unit-ja-n1-3",
+        title: "Unit 3: Điều kiện Giả định, Nhượng bộ & Nghịch lý N1",
+        description: "Cấu trúc lập luận phức tạp: 〜たところで・〜ようと・〜であれ・〜ないまでも・〜ともなると.",
+        theme_slug: "n1_conditionals",
+        estimated_minutes: 45,
+        lessons: [
+          {
+            id: "lesson-ja-n1-u3-1",
+            title: "Dù có làm cũng vô ích 〜たところで & Cho dù 〜であれ・〜ようと",
+            description: "Diễn đạt sự vô ích và giả định nhượng bộ rộng.",
+            lesson_type: "theory",
+            focus_summary_vi: "今さら謝ったところで許されない (bây giờ có xin lỗi cũng chẳng được tha thứ).",
+          },
+          {
+            id: "lesson-ja-n1-u3-2",
+            title: "Tuy không đến mức 〜ないまでも & Một khi đã đạt tầm 〜ともなると",
+            description: "Nhượng bộ chừng mực và quy luật tất yếu ở cấp độ cao.",
+            lesson_type: "practice",
+            focus_summary_vi: "満点とは言わないまでも合格点は取れる; プロともなると厳しい.",
+          },
+          {
+            id: "lesson-ja-n1-u3-3",
+            title: "Ngay cả khi 〜てまで・〜てすら & Tổng ôn lập luận N1",
+            description: "Nhấn mạnh mức độ cực đoan và ví dụ tiêu biểu.",
+            lesson_type: "checkpoint",
+            focus_summary_vi: "借金してまで買う (vay nợ để mua bằng được); 子供ですら知っている.",
+          },
+        ],
+      },
+      {
+        id: "unit-ja-n1-4",
+        title: "Unit 4: Thời điểm Tức thì, Quá trình & Kết cục N1",
+        description: "Diễn đạt diễn biến thời gian chính xác: 〜や否や・〜が早いか・〜なり・〜そばから・〜に至るまで.",
+        theme_slug: "n1_temporal_flow",
+        estimated_minutes: 40,
+        lessons: [
+          {
+            id: "lesson-ja-n1-u4-1",
+            title: "Vừa mới... lập tức 〜や否や・〜が早いか・〜なり",
+            description: "Phân biệt sắc thái hành động nối tiếp tức thì trong văn viết và tường thuật.",
+            lesson_type: "theory",
+            focus_summary_vi: "ベルが鳴るや否や飛び出した (vừa reo chuông là lao ra ngay).",
+          },
+          {
+            id: "lesson-ja-n1-u4-2",
+            title: "Hễ cứ... lại 〜そばから & Cho đến tận 〜に至るまで",
+            description: "Lặp đi lặp lại không kịp giữ và phạm vi bao quát toàn diện.",
+            lesson_type: "practice",
+            focus_summary_vi: "覚えるそばから忘れてしまう (cứ nhớ xong lại quên ngay); 細部に至るまで.",
+          },
+          {
+            id: "lesson-ja-n1-u4-3",
+            title: "Đúng lúc sắp 〜んばかりに & Tổng ôn diễn biến N1",
+            description: "Miêu tả trạng thái như sắp sửa xảy ra ngay trước mắt.",
+            lesson_type: "checkpoint",
+            focus_summary_vi: "泣き出さんばかりの顔 (gương mặt như sắp bật khóc).",
+          },
+        ],
+      },
+      {
+        id: "unit-ja-n1-5",
+        title: "Unit 5: Đọc hiểu Báo chí, Kinh tế & Học thuật JLPT N1",
+        description: "Tổng hợp từ vựng Hán tự chuyên sâu và cấu trúc văn bản nghị luận N1: 〜を禁じ得ない・〜に即して・〜を踏まえて.",
+        theme_slug: "n1_academic_reading",
+        estimated_minutes: 45,
+        lessons: [
+          {
+            id: "lesson-ja-n1-u5-1",
+            title: "Dựa trên thực tế 〜に即して・〜を踏まえて",
+            description: "Cấu trúc nền tảng trong báo cáo nghiên cứu và phân tích chính sách.",
+            lesson_type: "theory",
+            focus_summary_vi: "現状に即して対策を立てる; 調査結果を踏まえて議論する.",
+          },
+          {
+            id: "lesson-ja-n1-u5-2",
+            title: "Không kìm được 〜を禁じ得ない & Xứng tầm 〜に足る",
+            description: "Đánh giá độ tin cậy và biểu đạt cảm xúc mạnh trong bình luận.",
+            lesson_type: "practice",
+            focus_summary_vi: "驚きを禁じ得ない (không khỏi kinh ngạc); 信頼に足る人物.",
+          },
+          {
+            id: "lesson-ja-n1-u5-3",
+            title: "Checkpoint Tổng kết N1 — Đọc hiểu & Phản xạ Cao cấp",
+            description: "Kiểm tra tổng hợp từ vựng, Hán tự và ngữ pháp cấp độ N1.",
+            lesson_type: "checkpoint",
+            focus_summary_vi: "Tổng hợp toàn bộ cấu trúc và từ vựng học thuật, kinh tế, xã hội cấp độ N1.",
+          },
+        ],
+      },
+    ],
+  },
 ];
+
+// Mở rộng lộ trình chuyên sâu theo đúng dung lượng dữ liệu N5–N1 (tương ứng ~300+ bài học)
+const LEVEL_EXTRA_UNITS: Record<
+  string,
+  {
+    prefix: string;
+    lessonsPerUnit: number;
+    themes: Array<{ slug: string; title: string; focus: string }>;
+  }
+> = {
+  "course-ja-1": {
+    prefix: "n5",
+    lessonsPerUnit: 3,
+    themes: [
+      { slug: "n5_daily_routine", title: "Sinh hoạt hàng ngày & Thói quen", focus: "Động từ sinh hoạt, tần suất, giờ giấc và trạng từ cơ bản." },
+      { slug: "n5_shopping_food", title: "Đi chợ, Nhà hàng & Gọi món", focus: "Từ vựng ẩm thực, đơn vị đếm, hỏi giá và yêu cầu lịch sự." },
+      { slug: "n5_health_weather", title: "Sức khỏe, Cơ thể & Thời tiết bốn mùa", focus: "Tính từ -i/-na, mô tả triệu chứng, thời tiết và lời khuyên." },
+      { slug: "n5_review_exam", title: "Tổng ôn N5 — Phản xạ & Đọc hiểu Sơ cấp", focus: "Tổng hợp trợ từ, thể て/ない/た và luyện đề tham khảo N5." },
+    ],
+  },
+  "course-ja-2": {
+    prefix: "n4",
+    lessonsPerUnit: 3,
+    themes: [
+      { slug: "n4_giving_receiving", title: "Cho & Nhận (あげる・もらう・くれる)", focus: "Phân biệt chiều hành động và sự biết ơn trong giao tiếp Nhật." },
+      { slug: "n4_conditionals", title: "Câu điều kiện (〜たら・〜ば・〜と・〜なら)", focus: "Phân biệt 4 mẫu câu điều kiện cốt lõi ở trình độ N4." },
+      { slug: "n4_passive_causative", title: "Thể Bị động & Sai khiến (られる・させる)", focus: "Chuyển đổi động từ và ngữ cảnh lịch sự trong công việc/gia đình." },
+      { slug: "n4_keigo_basic", title: "Kính ngữ & Khiêm nhường ngữ Sơ cấp", focus: "Tôn kính ngữ và khiêm nhường ngữ cơ bản khi gặp khách và cấp trên." },
+      { slug: "n4_conjecture", title: "Phỏng đoán & Truyền đạt (〜そうだ・〜ようだ・〜らしい)", focus: "Diễn đạt thông tin nghe được, dự đoán và suy luận." },
+      { slug: "n4_review_exam", title: "Tổng ôn N4 — Đọc hiểu & Hội thoại Sơ-Trung cấp", focus: "Hệ thống toàn bộ 50 bài Minna no Nihongo & mẫu N4." },
+    ],
+  },
+  "course-ja-3": {
+    prefix: "n3",
+    lessonsPerUnit: 4,
+    themes: [
+      { slug: "n3_workplace", title: "Môi trường Công sở & Báo cáo Công việc", focus: "Từ vựng văn phòng, trao đổi tiến độ và xử lý sự cố." },
+      { slug: "n3_city_life", title: "Đời sống Đô thị, Thuê nhà & Thủ tục", focus: "Thủ tục hành chính, hợp đồng thuê nhà và dịch vụ công." },
+      { slug: "n3_media_tech", title: "Tin tức, Công nghệ & Mạng xã hội", focus: "Đọc hiểu bản tin ngắn, diễn đạt ý kiến và xu hướng số." },
+      { slug: "n3_relationships", title: "Quan hệ Xã hội, Giao tiếp & Thuyết phục", focus: "Từ chối khéo, đề xuất giải pháp và bày tỏ quan điểm." },
+      { slug: "n3_culture_travel", title: "Văn hóa Nhật Bản, Lễ hội & Du lịch", focus: "Phong tục địa phương, đặt phòng và trải nghiệm văn hóa." },
+      { slug: "n3_cause_effect", title: "Nguyên nhân, Mục đích & Kết quả N3", focus: "〜せいで・〜おかげで・〜ために・〜ように và sắc thái." },
+      { slug: "n3_contrast_concession", title: "Tương phản & Nhượng bộ Trung cấp", focus: "〜のに・〜ものの・〜くせに・〜わりに trong hội thoại." },
+      { slug: "n3_time_aspect", title: "Diễn biến Thời gian & Trạng thái Hành động", focus: "〜ところだ・〜ばかりだ・〜つつある・〜一方だ." },
+      { slug: "n3_emotion_attitude", title: "Cảm xúc, Thái độ & Đánh giá Chủ quan", focus: "〜てたまらない・〜わけにはいかない・〜べきだ." },
+      { slug: "n3_compound_verbs", title: "Động từ ghép & Cụm từ Thông dụng N3", focus: "Động từ ghép với 〜出す・〜始める・〜続ける・〜直す." },
+      { slug: "n3_reading_dokkai", title: "Đọc hiểu Đoạn văn Trung cấp (Dokkai N3)", focus: "Phân tích mạch văn, đại từ chỉ thị và ý chính tác giả." },
+      { slug: "n3_review_exam", title: "Tổng ôn N3 — Chuyển tiếp Trung cấp", focus: "Ôn tập toàn diện 1.700+ từ vựng và 110+ mẫu ngữ pháp N3." },
+    ],
+  },
+  "course-ja-4": {
+    prefix: "n2",
+    lessonsPerUnit: 4,
+    themes: [
+      { slug: "n2_business_email", title: "Email Thương mại & Đàm phán Đối tác", focus: "Kính ngữ doanh nghiệp, thư từ chuẩn mực và xử lý khiếu nại." },
+      { slug: "n2_economy_finance", title: "Kinh tế, Tài chính & Thị trường Lao động", focus: "Từ vựng kinh tế vĩ mô, biến động giá cả và báo cáo tài chính." },
+      { slug: "n2_science_env", title: "Khoa học, Môi trường & Biến đổi Khí hậu", focus: "Văn phong khoa học phổ thông, số liệu và giải pháp bền vững." },
+      { slug: "n2_society_law", title: "Xã hội Hiện đại, Dân số & Quy định Pháp luật", focus: "Vấn đề già hóa dân số, phúc lợi và quy phạm xã hội." },
+      { slug: "n2_psychology", title: "Tâm lý Con người, Giáo dục & Nghệ thuật", focus: "Từ vựng trừu tượng về tư duy, cảm xúc và giáo dục." },
+      { slug: "n2_formal_particles", title: "Ngữ pháp Văn viết & Trợ từ Kết nối N2", focus: "〜にあたり・〜において・〜をめぐって・〜に伴って." },
+      { slug: "n2_extent_limit", title: "Giới hạn, Phạm vi & Mức độ Tột cùng N2", focus: "〜に限らず・〜はおろか・〜ばかりに・〜に至るまで." },
+      { slug: "n2_assumption_condition", title: "Giả định & Điều kiện Phức tạp N2", focus: "〜としたら・〜ものなら・〜ないことには・〜限り." },
+      { slug: "n2_tendency_inevitability", title: "Khuynh hướng & Tính tất yếu N2", focus: "〜がちだ・〜気味だ・〜ざるを得ない・〜かねない." },
+      { slug: "n2_compound_nouns", title: "Từ ghép Hán tự & Phó từ Học thuật N2", focus: "Mở rộng vốn Hán tự chuyên sâu và phó từ nhấn mạnh." },
+      { slug: "n2_reading_dokkai", title: "Đọc hiểu Nghị luận & Phỏng vấn N2", focus: "Chiến thuật đọc nhanh văn bản dài và tìm luận điểm chính." },
+      { slug: "n2_review_exam", title: "Tổng ôn N2 — Chinh phục Trình độ Làm việc", focus: "Hệ thống hóa 1.800+ từ vựng và toàn bộ ngữ pháp N2." },
+    ],
+  },
+  "course-ja-5": {
+    prefix: "n1",
+    lessonsPerUnit: 5,
+    themes: [
+      { slug: "n1_politics_policy", title: "Chính trị, Chính sách Công & Ngoại giao", focus: "Thuật ngữ hành chính, cải cách và nghị sự quốc tế." },
+      { slug: "n1_macroeconomics", title: "Kinh tế Vĩ mô, Đầu tư & Quản trị Chiến lược", focus: "Phân tích doanh nghiệp, chu kỳ kinh tế và toàn cầu hóa." },
+      { slug: "n1_law_ethics", title: "Pháp lý, Đạo đức Nghề nghiệp & Quyền lợi", focus: "Ngôn ngữ điều khoản, trách nhiệm pháp lý và tranh luận." },
+      { slug: "n1_philosophy", title: "Triết học, Tư tưởng & Lịch sử Văn hóa", focus: "Khái niệm trừu tượng, bình luận văn hóa và tư duy phản biện." },
+      { slug: "n1_literature", title: "Văn học Hiện đại & Biểu đạt Tu từ", focus: "Ẩn dụ, sắc thái văn chương và từ láy nâng cao." },
+      { slug: "n1_science_med", title: "Y học, Công nghệ Sinh học & Vũ trụ", focus: "Thuật ngữ nghiên cứu, thí nghiệm và báo cáo học thuật." },
+      { slug: "n1_media_critique", title: "Phê bình Truyền thông & Dư luận Xã hội", focus: "Phân tích lập luận báo chí và góc nhìn đa chiều." },
+      { slug: "n1_formal_connectors", title: "Liên từ & Cấu trúc Văn bản Học thuật N1", focus: "〜をもって・〜にあって・〜を踏まえて・〜に即して." },
+      { slug: "n1_concession_extreme", title: "Nhượng bộ Tuyệt đối & Bất chấp N1", focus: "〜いかんにかかわらず・〜をよそに・〜であれ・〜たところで." },
+      { slug: "n1_emotion_formal", title: "Cảm xúc Trang trọng & Đánh giá Cao cấp", focus: "〜極まる・〜てやまない・〜に堪えない・〜を禁じ得ない." },
+      { slug: "n1_impossibility", title: "Phủ định & Bất khả thi Trang nhã N1", focus: "〜べくもない・〜ようがない・〜まじき・〜ないではおかない." },
+      { slug: "n1_temporal_instant", title: "Thời điểm Tức thì & Chuỗi Biến cố N1", focus: "〜や否や・〜が早いか・〜なり・〜そばから." },
+      { slug: "n1_idioms_proverbs", title: "Thành ngữ, Quán dụng ngữ & Tục ngữ (Kanyouku)", focus: "Thành ngữ 4 chữ (Yojijukugo) và quán dụng ngữ thường gặp." },
+      { slug: "n1_keigo_mastery", title: "Kính ngữ Tối cao & Giao tiếp Ngoại giao", focus: "Kính ngữ kép, văn phong nghi lễ và diễn văn trang trọng." },
+      { slug: "n1_vocab_abstract", title: "Từ vựng Trừu tượng & Hán tự Cao cấp (Phần 1)", focus: "Nhóm từ Hán-Nhật hai chữ và phó từ học thuật N1." },
+      { slug: "n1_vocab_precision", title: "Từ vựng Chuyên ngành & Sắc thái Tinh tế (Phần 2)", focus: "Phân biệt từ đồng nghĩa Hán tự và động từ phức N1." },
+      { slug: "n1_dokkai_long", title: "Đọc hiểu Văn bản Dài & So sánh Luận điểm", focus: "Phân tích bài luận đa đoạn và so sánh hai quan điểm đối lập." },
+      { slug: "n1_review_mastery", title: "Tổng ôn N1 — Thành thạo Toàn diện", focus: "Tổng kết 3.400+ từ vựng và 120+ mẫu ngữ pháp N1." },
+    ],
+  },
+};
+
+for (const course of JAPANESE_BLUEPRINT_COURSES) {
+  const spec = LEVEL_EXTRA_UNITS[course.id];
+  if (!spec) continue;
+  const startUnitNum = course.units.length + 1;
+  spec.themes.forEach((theme, idx) => {
+    const unitNum = startUnitNum + idx;
+    const unitId = `unit-ja-${spec.prefix}-${unitNum}`;
+    const lessons: BlueprintLesson[] = [];
+    for (let l = 1; l <= spec.lessonsPerUnit; l++) {
+      const lessonType: BlueprintLesson["lesson_type"] =
+        l === 1
+          ? "theory"
+          : l === spec.lessonsPerUnit
+            ? "checkpoint"
+            : l === spec.lessonsPerUnit - 1
+              ? "review"
+              : "practice";
+      const phaseLabel =
+        lessonType === "theory"
+          ? "Kiến thức cốt lõi & Từ vựng"
+          : lessonType === "practice"
+            ? "Luyện tập Ngữ cảnh & Mẫu câu"
+            : lessonType === "review"
+              ? "Tổng hợp & Phân biệt sắc thái"
+              : "Kiểm tra Hoàn thành Chặng";
+      lessons.push({
+        id: `lesson-ja-${spec.prefix}-u${unitNum}-${l}`,
+        title: `${theme.title} — Phần ${l}: ${phaseLabel}`,
+        description: `${theme.focus} (Chặng ${unitNum}, Bài ${l}/${spec.lessonsPerUnit}).`,
+        lesson_type: lessonType,
+        focus_summary_vi: `${theme.focus} Trọng tâm phần ${l}: ${phaseLabel}.`,
+      });
+    }
+    course.units.push({
+      id: unitId,
+      title: `Unit ${unitNum}: ${theme.title}`,
+      description: theme.focus,
+      theme_slug: theme.slug,
+      estimated_minutes: spec.lessonsPerUnit * 15,
+      lessons,
+    });
+  });
+}
 
 export const CHINESE_BLUEPRINT_COURSES: BlueprintCourse[] = [
   {

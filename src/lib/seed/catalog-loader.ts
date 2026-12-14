@@ -56,6 +56,20 @@ export interface StaticCatalog {
   lessonGrammarIds: Map<string, string[]>;
 }
 
+interface ViGrammarEntry {
+  id: string;
+  pattern: string;
+  level: string;
+  title_vi: string;
+  formation_vi?: string;
+  explanation_vi: string;
+  examples?: Array<{
+    native: string;
+    reading: string;
+    vi: string;
+  }>;
+}
+
 interface GrokUnitStoriesFile {
   units?: UnitEpisodeMeta[];
 }
@@ -143,7 +157,7 @@ function matchLessonVocabulary(
 ): VocabularyItem[] {
   if (pool.length === 0) return [];
   const scored = pool.map((v, idx) => {
-    let score = usedIds.has(v.id) ? -5 : 2;
+    let score = usedIds.has(v.id) ? -50 : 25;
     const hay = `${v.term} ${v.reading_primary} ${v.meaning_vi} ${v.han_viet ?? ""} ${v.example_native ?? ""}`.toLowerCase();
     for (const kw of keywords) {
       if (kw && hay.includes(kw)) score += 6;
@@ -616,6 +630,139 @@ function buildVocabDrivenExercises(
     });
   }
 
+  // 7. Extra Multiple Choice (word 3 in lesson)
+  if (lessonVocab.length > 7) {
+    const wExtra = lessonVocab[7];
+    const dExtra = pickDistractors(wExtra, 3);
+    exercises.push({
+      id: `${lessonId}-ex-7`,
+      lesson_id: lessonId,
+      exercise_type: "multiple_choice",
+      prompt: `Từ '${wExtra.term}' (${wExtra.reading_primary}) có nghĩa tiếng Việt là gì?`,
+      prompt_native: wExtra.term,
+      prompt_reading: wExtra.reading_primary,
+      options: [
+        { id: "ex7-0", label: wExtra.meaning_vi, value: wExtra.id, is_correct: true },
+        ...dExtra.map((d, idx) => ({
+          id: `ex7-${idx + 1}`,
+          label: d.meaning_vi,
+          value: d.id,
+          is_correct: false,
+        })),
+      ],
+      correct_answer: { values: [wExtra.id] },
+      accepted_answers: [],
+      explanation: `${wExtra.term} (${wExtra.reading_primary}) nghĩa là "${wExtra.meaning_vi}".`,
+      difficulty: levelDifficulty,
+      audio_text: wExtra.term,
+      knowledge_tags: [levelTag, "vocab_recall"],
+      vocabulary_id: wExtra.id,
+      xp_reward: 10,
+      order_index: exercises.length + 1,
+    });
+  }
+
+  // 8. Extra Match Pairs (words 8-10 in lesson)
+  const pairWords2 = lessonVocab.slice(8, 11);
+  if (pairWords2.length === 3) {
+    exercises.push({
+      id: `${lessonId}-ex-8`,
+      lesson_id: lessonId,
+      exercise_type: "match_pairs",
+      prompt: "Ghép thêm cặp từ vựng mở rộng trong bài với nghĩa tiếng Việt:",
+      options: pairWords2.map((pw, idx) => ({
+        id: `mp2-${idx}`,
+        label: pw.term,
+        value: pw.term,
+        match_pair_key: pw.meaning_vi,
+        is_correct: true,
+      })),
+      correct_answer: {
+        pairs: pairWords2.map((pw) => ({ left: pw.term, right: pw.meaning_vi })),
+      },
+      accepted_answers: [],
+      explanation: pairWords2
+        .map((pw) => `${pw.term} (${pw.reading_primary}) = ${pw.meaning_vi}`)
+        .join(" | "),
+      difficulty: levelDifficulty,
+      knowledge_tags: [levelTag, "vocab_matching"],
+      vocabulary_id: pairWords2[0].id,
+      xp_reward: 15,
+      order_index: exercises.length + 1,
+    });
+  }
+
+  // 9. Extra Listen & Choose (word 11 in lesson)
+  if (lessonVocab.length > 11) {
+    const wListen2 = lessonVocab[11];
+    const dListen2 = pickDistractors(wListen2, 2);
+    exercises.push({
+      id: `${lessonId}-ex-9`,
+      lesson_id: lessonId,
+      exercise_type: "listen_choose",
+      prompt: "Nghe lại từ vựng trọng tâm và chọn nghĩa đúng:",
+      prompt_native: wListen2.term,
+      prompt_reading: wListen2.reading_primary,
+      options: [
+        { id: "l2-0", label: wListen2.meaning_vi, value: wListen2.id, is_correct: true },
+        ...dListen2.map((d, idx) => ({
+          id: `l2-${idx + 1}`,
+          label: d.meaning_vi,
+          value: d.id,
+          is_correct: false,
+        })),
+      ],
+      correct_answer: { values: [wListen2.id] },
+      accepted_answers: [],
+      explanation: `Từ phát âm là ${wListen2.term} (${wListen2.reading_primary}) — "${wListen2.meaning_vi}".`,
+      difficulty: levelDifficulty,
+      audio_text: wListen2.term,
+      knowledge_tags: [levelTag, "listening"],
+      vocabulary_id: wListen2.id,
+      xp_reward: 10,
+      order_index: exercises.length + 1,
+    });
+  }
+
+  // 10. Extra Grammar Drill (grammarPoints[1])
+  if (grammarPoints[1]) {
+    const g2 = grammarPoints[1];
+    const wrongG2 = otherGrammarPool
+      .filter((og) => og.id !== g2.id && og.title_vi !== g2.title_vi)
+      .slice(0, 2);
+    exercises.push({
+      id: `${lessonId}-ex-10`,
+      lesson_id: lessonId,
+      exercise_type: "multiple_choice",
+      prompt: `Mẫu ngữ pháp '${g2.pattern}' (${g2.level_tag}) dùng để diễn đạt ý nào?`,
+      prompt_native: g2.examples[0]?.native ?? g2.pattern,
+      prompt_reading: g2.examples[0]?.reading ?? g2.reading ?? null,
+      options: [
+        { id: "g2-0", label: g2.title_vi, value: "correct", is_correct: true },
+        {
+          id: "g2-1",
+          label: wrongG2[0]?.title_vi ?? "Diễn tả hành động đã kết thúc hoàn toàn",
+          value: "wrong_1",
+          is_correct: false,
+        },
+        {
+          id: "g2-2",
+          label: wrongG2[1]?.title_vi ?? "Dùng để phủ định hoàn toàn mệnh đề trước",
+          value: "wrong_2",
+          is_correct: false,
+        },
+      ],
+      correct_answer: { values: ["correct"] },
+      accepted_answers: [],
+      explanation: `${g2.pattern}: ${g2.nuance_vi || g2.explanation_vi}`,
+      difficulty: levelDifficulty,
+      knowledge_tags: [levelTag, "grammar"],
+      challenge_tag: "Ngữ pháp trọng tâm",
+      xp_reward: 15,
+      order_index: exercises.length + 1,
+    });
+  }
+
   return exercises;
 }
 
@@ -629,11 +776,21 @@ export function getStaticCatalog(): StaticCatalog {
   const jaN4 = readJsonSafe<VocabularyItem[]>("vocab-ja-n4.json", []);
   const jaN3 = readJsonSafe<VocabularyItem[]>("vocab-ja-n3.json", []);
   const jaN2 = readJsonSafe<VocabularyItem[]>("vocab-ja-n2.json", []);
+  const jaN1 = readJsonSafe<VocabularyItem[]>("vocab-ja-n1.json", []);
   const kanjiJa = readJsonSafe<KanjiEntry[]>("kanji-ja.json", []);
   const rawGrammarJa = readJsonSafe<RawOpenGrammar[]>(
     "grammar-ja-openjlpt.json",
     []
   );
+  const viGrammarFull = readJsonSafe<ViGrammarEntry[]>(
+    "grammar-ja-vi-full.json",
+    []
+  );
+  const extraGrammarVi = readJsonSafe<GrammarPoint[]>(
+    "grammar-ja-extra-vi.json",
+    []
+  );
+  const viGrammarById = new Map(viGrammarFull.map((v) => [v.id, v]));
   const zhHsk = readJsonSafe<VocabularyItem[]>("vocab-zh-hsk.json", []);
   const grokStories = readJsonSafe<GrokUnitStoriesFile>("grok-unit-stories.json", {});
   const grokStoriesP1 = readJsonSafe<GrokUnitStoriesFile>("grok-units-part1.json", {});
@@ -668,6 +825,7 @@ export function getStaticCatalog(): StaticCatalog {
   const clusterList = grokCross.grammar_clusters_vi ?? [];
 
   const grammarJa: GrammarPoint[] = rawGrammarJa.map((g) => {
+    const viEntry = viGrammarById.get(g.id);
     const gStem = normalizePatternStem(g.pattern);
     const upg = upgradeList.find((u) => {
       const uStem = normalizePatternStem(u.pattern_match);
@@ -678,14 +836,16 @@ export function getStaticCatalog(): StaticCatalog {
       return cStem && (gStem === cStem || gStem.includes(cStem));
     });
 
-    const baseExplanation = g.formation
-      ? `Cấu trúc ghép: ${g.formation}. ${g.notes_en ? `Ghi chú gốc: ${g.notes_en}` : ""}`
-      : g.notes_en || g.meaning_en;
+    const baseExplanation = viEntry?.explanation_vi
+      ? (g.formation ? `Cấu trúc: ${g.formation}. ${viEntry.explanation_vi}` : viEntry.explanation_vi)
+      : g.formation
+        ? `Cấu trúc ghép: ${g.formation}. ${g.notes_en ? `Ghi chú gốc: ${g.notes_en}` : ""}`
+        : g.notes_en || g.meaning_en;
 
-    const examples = g.examples.map((ex) => ({
+    const examples = g.examples.map((ex, idx) => ({
       native: ex.native,
       reading: ex.reading,
-      vi: ex.en,
+      vi: viEntry?.examples?.[idx]?.vi || ex.en,
     }));
     if (upg?.example_native && upg?.example_vi) {
       examples.unshift({
@@ -707,8 +867,8 @@ export function getStaticCatalog(): StaticCatalog {
       pattern: g.pattern,
       reading: g.reading,
       romaji: g.romaji,
-      formation: clu?.formation_vi || g.formation,
-      title_vi: upg?.title_vi || clu?.meaning_vi || g.meaning_en,
+      formation: clu?.formation_vi || viEntry?.formation_vi || g.formation,
+      title_vi: upg?.title_vi || clu?.meaning_vi || viEntry?.title_vi || g.meaning_en,
       explanation_vi: upg?.nuance_vi || clu?.nuance_diff_vi || baseExplanation,
       notes_en: g.notes_en,
       register_tag: upg?.register_tag ?? null,
@@ -726,6 +886,7 @@ export function getStaticCatalog(): StaticCatalog {
     ...jaN4,
     ...jaN3,
     ...jaN2,
+    ...jaN1,
     ...zhHsk,
   ].map((v) => {
     const t = classifyVocabularyTopic({
@@ -742,7 +903,11 @@ export function getStaticCatalog(): StaticCatalog {
     };
   });
 
-  const allGrammar: GrammarPoint[] = [...SEED_GRAMMAR, ...grammarJa];
+  const allGrammar: GrammarPoint[] = [
+    ...SEED_GRAMMAR,
+    ...grammarJa,
+    ...extraGrammarVi,
+  ];
 
   const courses: Course[] = [];
   const units: Unit[] = [];
@@ -766,16 +931,19 @@ export function getStaticCatalog(): StaticCatalog {
     "JLPT-N4-ref": jaN4,
     "JLPT-N3-ref": jaN3,
     "JLPT-N2-ref": jaN2,
+    "JLPT-N1-ref": jaN1,
     "HSK1-ref": zhHsk.filter((v) => v.level_tag === "HSK1-ref"),
     "HSK2-ref": zhHsk.filter((v) => v.level_tag === "HSK2-ref"),
     "HSK3-ref": zhHsk.filter((v) => v.level_tag === "HSK3-ref"),
   };
 
+  const jaGrammarPool = [...grammarJa, ...extraGrammarVi];
   const grammarPoolByLevel: Record<string, GrammarPoint[]> = {
-    "JLPT-N5-ref": grammarJa.filter((g) => g.level_tag === "JLPT-N5-ref"),
-    "JLPT-N4-ref": grammarJa.filter((g) => g.level_tag === "JLPT-N4-ref"),
-    "JLPT-N3-ref": grammarJa.filter((g) => g.level_tag === "JLPT-N3-ref"),
-    "JLPT-N2-ref": grammarJa.filter((g) => g.level_tag === "JLPT-N2-ref"),
+    "JLPT-N5-ref": jaGrammarPool.filter((g) => g.level_tag === "JLPT-N5-ref"),
+    "JLPT-N4-ref": jaGrammarPool.filter((g) => g.level_tag === "JLPT-N4-ref"),
+    "JLPT-N3-ref": jaGrammarPool.filter((g) => g.level_tag === "JLPT-N3-ref"),
+    "JLPT-N2-ref": jaGrammarPool.filter((g) => g.level_tag === "JLPT-N2-ref"),
+    "JLPT-N1-ref": jaGrammarPool.filter((g) => g.level_tag === "JLPT-N1-ref"),
   };
 
   const processBlueprints = (blueprints: BlueprintCourse[]) => {
@@ -796,6 +964,11 @@ export function getStaticCatalog(): StaticCatalog {
 
       const levelVocabPool = vocabPoolByLevel[bpCourse.vocab_level_tag] ?? [];
       const levelGrammarPool = grammarPoolByLevel[bpCourse.vocab_level_tag] ?? [];
+      const totalCourseLessons = bpCourse.units.reduce((acc, u) => acc + u.lessons.length, 0);
+      const vocabPerLesson = Math.min(
+        35,
+        Math.max(20, Math.ceil(levelVocabPool.length / Math.max(1, totalCourseLessons)))
+      );
       const usedVocabIds = new Set<string>();
       const usedGrammarIds = new Set<string>();
 
@@ -861,7 +1034,7 @@ export function getStaticCatalog(): StaticCatalog {
           );
           const lessonVocab = isKana
             ? []
-            : matchLessonVocabulary(levelVocabPool, unitKeywords, usedVocabIds, 10);
+            : matchLessonVocabulary(levelVocabPool, unitKeywords, usedVocabIds, vocabPerLesson);
 
           const lessonGrammar =
             isKana || bpCourse.language_code === "zh"
@@ -872,7 +1045,7 @@ export function getStaticCatalog(): StaticCatalog {
                   bpLesson.title,
                   bpLesson.focus_summary_vi,
                   usedGrammarIds,
-                  4
+                  5
                 );
 
           const grammarSection =

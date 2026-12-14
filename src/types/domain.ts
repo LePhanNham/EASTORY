@@ -216,6 +216,12 @@ export interface KanjiEntry {
   onyomi: string;
   kunyomi: string;
   stroke_count: number | null;
+  meaning_vi?: string;
+  examples?: Array<{
+    word: string;
+    reading: string;
+    meaning_vi: string;
+  }>;
 }
 
 export interface ExerciseOption {

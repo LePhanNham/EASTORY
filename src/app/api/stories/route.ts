@@ -1,8 +1,83 @@
+import fs from "node:fs";
+import path from "node:path";
 import { NextResponse } from "next/server";
 import { requireSession } from "@/lib/api/helpers";
 import { getPgPool } from "@/lib/db/pool";
 import { isPostgresConfigured } from "@/lib/env";
 import type { LanguageCode } from "@/types/domain";
+
+interface RawJaStoryFile {
+  stories?: Array<{
+    id: string;
+    language_code: "ja";
+    level: string;
+    level_tag: string;
+    title_ja: string;
+    title_vi: string;
+    summary_vi: string;
+    source_name?: string;
+    lines: Array<{
+      speaker: string;
+      native: string;
+      reading?: string;
+      vi: string;
+    }>;
+  }>;
+}
+
+function loadFallbackStories(languageCode: LanguageCode) {
+  if (languageCode === "ja") {
+    const jaPath = path.join(process.cwd(), "src/data/ja-stories-full.json");
+    if (!fs.existsSync(jaPath)) return [];
+    const parsed = JSON.parse(fs.readFileSync(jaPath, "utf8")) as RawJaStoryFile;
+    const rawStories = parsed.stories ?? [];
+    if (rawStories.length === 0) return [];
+
+    // Group stories by JLPT level (N5, N4, N3, N2, N1)
+    const levels = ["N5", "N4", "N3", "N2", "N1"];
+    return levels
+      .map((lvl) => {
+        const items = rawStories.filter((s) => s.level === lvl);
+        if (items.length === 0) return null;
+        return {
+          id: `story-ja-${lvl.toLowerCase()}`,
+          language_code: "ja" as const,
+          title: `Đọc hiểu & Tình huống Nhật Bản — ${lvl}`,
+          synopsis: `Tuyển tập ${items.length} bài đọc thực tế trình độ ${lvl} (kèm phiên âm, dịch nghĩa tiếng Việt & phát âm).`,
+          chapters: items.map((item, idx) => {
+            const nodes = item.lines.map((line, nIdx) => {
+              const nodeId = `${item.id}-node-${nIdx + 1}`;
+              const isEnding = nIdx === item.lines.length - 1;
+              return {
+                id: nodeId,
+                speaker_name: line.speaker || "Người kể chuyện",
+                speaker_role: item.source_name || "Đọc hiểu thực tế",
+                text_native: line.native,
+                text_reading: line.reading || null,
+                text_vi: line.vi,
+                is_ending: isEnding,
+                next_node_id: isEnding ? null : `${item.id}-node-${nIdx + 2}`,
+                choices: [],
+              };
+            });
+            return {
+              id: item.id,
+              chapter_number: idx + 1,
+              title: `${item.title_ja} — ${item.title_vi}`,
+              setting_location: `Nhật Bản (${lvl})`,
+              mission_objective: item.summary_vi,
+              xp_reward: 35,
+              completed: false,
+              nodes,
+            };
+          }),
+        };
+      })
+      .filter(Boolean);
+  }
+
+  return [];
+}
 
 export async function GET(req: Request) {
   const { ctx, error } = await requireSession();
@@ -16,7 +91,10 @@ export async function GET(req: Request) {
       : ctx.profile.active_language_code;
 
   if (!isPostgresConfigured()) {
-    return NextResponse.json({ languageCode, stories: [] });
+    return NextResponse.json({
+      languageCode,
+      stories: loadFallbackStories(languageCode),
+    });
   }
 
   const pool = getPgPool();
@@ -53,5 +131,11 @@ export async function GET(req: Request) {
       })),
   }));
 
-  return NextResponse.json({ languageCode, stories: hydrated });
+  const extraStories =
+    languageCode === "ja" ? loadFallbackStories("ja") : [];
+
+  return NextResponse.json({
+    languageCode,
+    stories: [...hydrated, ...extraStories],
+  });
 }
